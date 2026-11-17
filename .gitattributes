@@ -2,8 +2,8 @@
 * text=auto
 
 # Unity text files
-*.unity      text eol=lf lockable
-*.prefab     text eol=lf lockable
+*.unity      text eol=lf
+*.prefab     text eol=lf
 *.asset      text eol=lf
 *.mat        text eol=lf
 *.anim       text eol=lf
@@ -12,6 +12,9 @@
 
 # Code
 *.cs text diff=csharp
+
+# Locking: only the shared game scenes (not sandboxes, not prefabs)
+Assets/_Project/Scenes/*.unity lockable
 
 # Binary files: stored in normal Git, never converted
 *.png   binary
