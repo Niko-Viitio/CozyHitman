@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57e7f262bb14e8d43b7c00d4a1e5a327, type: 3}
+  m_Name: Config_Default
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleConfig
+  maxSpeed: 30
+  restLength: 0.4
+  wheelRadius: 0.35
+  springStrength: 30000
+  damperStrength: 2500
