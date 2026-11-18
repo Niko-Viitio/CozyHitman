@@ -109,6 +109,13 @@ git push -u origin feature/5-police-patrol
 - Pull request into develop, with "Closes #5" in the description
 - After the merge, the issue closes by itself and the milestone progress updates
 
+### Don't forget the documentation!
+If your task has introduced some not yet acknowledged features or techical details (such as classes, methods, properties) that
+**other developers should be aware about to work with**, it is worth creating a techincal document for it within `/Docs` directory.
+
+It's the best to save your documentation in some mutable text format, such as `.txt` or `.md`,
+so if there are gonna be any changes, it will be easy & quick to update your documentation.
+
 ### Found a bug but can't fix it now?
 Create an issue with the bug label: what happened, steps to reproduce, and what should have happened.
 
