@@ -1,5 +1,5 @@
 The whole NPC Framework is done within an `NPC` namespace, so i can save some space on class names, while not messing with other same-called classes in the future.
-`List` and `Dictionary` are from `System.Generic.Collections`.
+`List` and `Dictionary` are from `System.Collections.Generic`.
 `Action` is from `System`.
 
 Markdown editors recommended for reading this. Try Obsidian, for example.
@@ -10,7 +10,7 @@ Markdown editors recommended for reading this. Try Obsidian, for example.
 Designed to be a singleton, this is a script that you'd like to use to create new NPCs on the map.
 
 ## Properties
-### _\[SerializedField\]_ _private_ `GameObject` prefab
+### _\[SerializeField\]_ _private_ `GameObject` prefab
 A prefab to be set before running the scene. Used for instantiating new NPCs.
 ### _private_ `List<NonPlayableCharacter>` instances
 All NPCs created by this NPCManager.
@@ -66,6 +66,27 @@ A data-driven class used by `NonPlayableCharacter` to store information about ch
 ### _public_ `AppearanceManager` appearance
 ### _public_ `Role` role
 
+## Methods
+### _public_ `void` Generate(`NonPlayableCharacter` character)
+Creates a random persona for `character`.
+### _public_ Persona(`NonPlayableCharacter` character, `Role` _role = Role.Citizen, `AppearanceManager` _appearance = null) _(constructor)_
+Creates persona for given `character` with given `role` and given `_appearance`. If `_appearance` is not set, it will be generated.
+
+# AppearanceManager
+> Inherits `Object`.
+
+## Properties
+### _public_ `Color` color
+Temporary test appearance property. Used to replace `Renderer`'s material.
+
+## Methods
+### _public_ `void` Generate(`NonPlayableCharacter` character)
+Creates a random appearance for given `character`.
+### _public_ AppearanceManager(`NonPlayableCharacter` character, `bool` dontGenerateRandom = false) _(constructor)_
+Creates a new appearance manager instance. Set `dontGenerateRandom` to true if you want to set up appearance manually.
+### _public_ `void` Apply(`NonPlayableCharacter` character)
+Applies properties to given `character`.
+
 # BehaviorManager
 > Inherits `Object`.
 
@@ -80,7 +101,7 @@ A pointer within `List<Task>`.
 ## Methods
 ### _public_ `Task?` GetCurrentTask()
 Returns current NPC's task or null.
-### _public_ `bool` StartNextTask(`bool` force = true)
+### _public_ `bool` TryStartNextTask(`bool` force = false)
 If current task can be completed (or if `force` flag is on), increases `currentTaskIndex` and returns true. Else, returns false and stays on this task.
 
 # Task
@@ -93,7 +114,7 @@ Base class for NPC tasks. It can be moving, fleeing, attacking a target, etc. As
 A flag for whether while doing this task the character should avoid other characters.
 
 ## Methods
-### _virtual_ _public_ `bool` CanBeCompleted()
+### _public_ _virtual_ `bool` CanBeCompleted()
 Returns whether this task's requirements were met. Must be overridden by inheriting classes.
 
 # MoveTask
