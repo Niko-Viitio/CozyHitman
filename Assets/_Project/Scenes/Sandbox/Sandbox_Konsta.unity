@@ -657,11 +657,19 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 934742760075672011, guid: 1c2f025a24cecf843a3e12e25588cc0c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2292132030304247518, guid: 1c2f025a24cecf843a3e12e25588cc0c, type: 3}
       propertyPath: m_Name
       value: PlayerMissionUI
       objectReference: {fileID: 0}
     - target: {fileID: 2381379290115339181, guid: 1c2f025a24cecf843a3e12e25588cc0c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646364440064377904, guid: 1c2f025a24cecf843a3e12e25588cc0c, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
