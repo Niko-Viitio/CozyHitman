@@ -3,21 +3,28 @@ using UnityEngine;
 
 public class PlayerUI : MonoBehaviour
 {
-    private int health;
-    [SerializeField] private TextMeshPro healthDisplay;
+    private int health = 100;
+    [SerializeField] private TextMeshProUGUI healthDisplay;
 
-    private float stamina;
-    [SerializeField] private TextMeshPro staminaDisplay;
+    private float stamina = 100;
+    [SerializeField] private TextMeshProUGUI staminaDisplay;
+
+    private void FixedUpdate()
+    {
+        AddToHealth(-1);
+    }
 
     public void AddToHealth(int healthValue)
     {
         health += healthValue;
-        if (healthDisplay != null) healthDisplay.text = health.ToString();
+        health = Mathf.Max(health, 0);
+        if (healthDisplay != null) healthDisplay.text = $"Health: {health.ToString("000")}";
     }
 
     public void AddToStamina(float staminaValue)
     {
         stamina += staminaValue;
-        if (staminaDisplay != null) staminaDisplay.text = stamina.ToString();
+        stamina = Mathf.Max(stamina, 0);
+        if (staminaDisplay != null) staminaDisplay.text = $"Stamina: {stamina.ToString("00.00")}%";
     }
 }
