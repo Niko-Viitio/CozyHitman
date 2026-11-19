@@ -8,6 +8,7 @@ public class VehicleSuspension : MonoBehaviour
     [Tooltip("Layers the wheels can stand on. Untick Vehicle!")]
     [SerializeField] private LayerMask groundMask = ~0;
 
+    //---KEEPING TRACK OF THE WHEELS STATE
     public struct WheelState
     {
         public bool grounded;
@@ -32,28 +33,31 @@ public class VehicleSuspension : MonoBehaviour
     {
         VehicleConfig cfg = controller.Config;
         Rigidbody rb = controller.Rb;
-        Vector3 up = transform.up;
-        float rayLength = cfg.restLength + cfg.wheelRadius;
+        Vector3 up = transform.up; //---DIRECTION OF THE FORCE IS UP --- RAYS IS DOWN SO -UP
+        float rayLength = cfg.restLength + cfg.wheelRadius; //---HOW FAR THE WHEEL CAN REACH
 
-        GroundedWheelCount = 0; 
+        GroundedWheelCount = 0; //---NO WHEELS ON THE GROUND BY DEFAULT
 
-        for (int i = 0; i < wheelPoints.Length; i++)
+        for (int i = 0; i < wheelPoints.Length; i++) //GOING THROUGH ALL OF THE WHEELS TO SET THE SUSPENSION FORCE
         {
             Transform point = wheelPoints[i];
             if (point == null) continue;
 
+            //---CHECKING IF THE SUSPENSION RAY HITS GROUND
             if (Physics.Raycast(point.position, -up, out RaycastHit hit, rayLength, groundMask, QueryTriggerInteraction.Ignore))
             {
+                //---CALCULATING THE FORCE UPWARDS TO MAKE THE SUSPENSION AGAINST GRAVITY
                 float springLength = hit.distance - cfg.wheelRadius;
                 float compression = cfg.restLength - springLength;
 
                 float springVelocity = Vector3.Dot(rb.GetPointVelocity(point.position), up);
                 float force = compression * cfg.springStrength - springVelocity * cfg.damperStrength;
 
-                force = Mathf.Max(force, 0f);
+                force = Mathf.Max(force, 0f); //---ONLY POSTIVE VALUES
 
-                rb.AddForceAtPosition(force * up, point.position);
+                rb.AddForceAtPosition(force * up, point.position); //ADDING THE FORCE TO THE WHEEL POINT
 
+                //---SETTING THE NEW WHEEL STATE
                 Wheels[i] = new WheelState
                 {
                     grounded = true,
@@ -62,11 +66,17 @@ public class VehicleSuspension : MonoBehaviour
                     contactNormal = hit.normal
                 };
 
+                //---INCREASING THE WHEELS ON GROUND INDEX
                 GroundedWheelCount++;
             }
             else 
             {
-                Wheels[i] = new WheelState { grounded = false, springLength = cfg.restLength };
+                //---WHEEL DOESNT TOUCH GROUND -- SET NEW STATE
+                Wheels[i] = new WheelState 
+                {
+                    grounded = false, 
+                    springLength = cfg.restLength 
+                };
             }
         }
 
@@ -74,7 +84,13 @@ public class VehicleSuspension : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
+
+    #if UNITY_EDITOR
+
         if (wheelPoints == null || !TryGetComponent(out VehicleController v) || v.Config == null) return;
+
+        VehicleConfig cfg = v.Config;
+        Vector3 up = transform.up;
 
         for (int i = 0; i < wheelPoints.Length; i++)
         {
@@ -82,14 +98,37 @@ public class VehicleSuspension : MonoBehaviour
             if (point == null) continue;
 
             bool hasState = Application.isPlaying && Wheels != null && i < Wheels.Length;
-            float length = hasState ? Wheels[i].springLength : v.Config.restLength;
             bool grounded = hasState && Wheels[i].grounded;
+            float length = hasState ? Wheels[i].springLength : cfg.restLength;
 
-            Vector3 wheelCentre = point.position - transform.up * length;
-            Gizmos.color = grounded ? Color.green : Color.yellow;
-            Gizmos.DrawLine(point.position, wheelCentre);
-            Gizmos.DrawWireSphere(wheelCentre, v.Config.wheelRadius);
+            Vector3 top = point.position;
+            Vector3 wheelCentre = top - up * length;
+            Vector3 rayEnd = top - up * (cfg.restLength + cfg.wheelRadius);
+
+            // How far the ray can reach: faint dotted line
+            UnityEditor.Handles.color = new Color(1f, 0.6f, 0f, 0.5f);
+            UnityEditor.Handles.DrawDottedLine(top, rayEnd, 3f);
+
+            // The spring: thick, green when grounded, yellow in the air
+            UnityEditor.Handles.color = grounded ? Color.green : Color.yellow;
+            UnityEditor.Handles.DrawAAPolyLine(6f, top, wheelCentre);
+
+            // The wheel: a circle facing sideways, like a real wheel
+            UnityEditor.Handles.DrawWireDisc(wheelCentre, transform.right, cfg.wheelRadius, 3f);
+
+            // The wheel point (top of the spring)
+            UnityEditor.Handles.SphereHandleCap(0, top, Quaternion.identity, 0.08f, EventType.Repaint);
+
+            // Where the ray touches the ground
+            if (grounded)
+            {
+                UnityEditor.Handles.color = Color.red;
+                UnityEditor.Handles.SphereHandleCap(0, Wheels[i].contactPoint, Quaternion.identity, 0.12f, EventType.Repaint);
+            }
         }
-    }
 
+    #endif
+
+    }
 }
+
