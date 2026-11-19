@@ -45,6 +45,10 @@ public class PlayerInventory : MonoBehaviour
         {
             SelectSlot(emptySlotIndex);
         }
+        else if (selectedSlotIndex == emptySlotIndex)
+        {
+            SelectedItemChanged?.Invoke(item);
+        }
 
         return true;
     }
