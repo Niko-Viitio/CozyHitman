@@ -1,0 +1,17 @@
+---CONTRACT MANAGER DOCS---
+
+CONTRACT STATES: States are enums which include [None, Started, InProgress, Failed, Done]. (None might be redundant)
+USAGE: Create new scriptable objects in the Unity Menu by Right Clicking somewhere in "Project" (Right now under Scripts -> Contracts -> ScriptableObjects)
+"Create" -> "ScriptableObjects" -> "ContractData" to create a new contract. Fill the target's information. Add the contract to the list in "ContractManager"
+prefab. ContractManager script has a list which holds the contracts given to it. It can then use the list to select, show and set the state of different
+contracts. 
+
+
+FUNCTIONS: 
+-SwitchContractState(ContractState newState): Switch case function. It takes a new state as a parameter and switches the case based on the "newState".
+-ShowContractData(ContractData targetInfoData): Handles the viewing of the scriptable object "ContractData".
+At the start just prints using TMPRO but can be modified to show elsewhere.
+-NextContract()/PreviousContract(): For now they are functions for button events. 
+-SetContractStateSelected()/SetContractStateFailed()/SetContractStateDone()/SetContractStateNone()/SetContractStateInProgress():
+Setter functions for state. Functionality is calls SwitchContractState("STATE CORRESPONDING FUNCTION NAME");.
+
