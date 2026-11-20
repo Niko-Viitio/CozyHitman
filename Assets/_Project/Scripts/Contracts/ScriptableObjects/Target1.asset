@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 900084752e77b344cb5495fa6e87c8f7, type: 3}
   m_Name: Target1
   m_EditorClassIdentifier: Assembly-CSharp::ContractData
-  targetName: 
+  targetName: TestTarget
   photo: {fileID: 0}
-  traits: []
-  hintText: 
-  baseFee: 0
-  bonus: 0
+  traits:
+  - Limp
+  - Walks slow
+  hintText: Usually drinks at the pub
+  baseFee: 50
+  bonus: 100
