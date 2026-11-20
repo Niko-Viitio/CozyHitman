@@ -1,0 +1,41 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Renderer))]
+public class InteractionTestButton : MonoBehaviour, IInteractable
+{
+    [SerializeField] private Color activeColor = Color.green;
+
+    private Renderer objectRenderer;
+    private MaterialPropertyBlock propertyBlock;
+    private bool isActive;
+
+    public string InteractionPrompt =>
+        isActive ? "E — Turn off" : "E — Turn on";
+
+    private void Awake()
+    {
+        objectRenderer = GetComponent<Renderer>();
+        propertyBlock = new MaterialPropertyBlock();
+    }
+
+    public void Interact()
+    {
+        isActive = !isActive;
+
+        objectRenderer.GetPropertyBlock(propertyBlock);
+
+        if (isActive)
+        {
+            propertyBlock.SetColor("_BaseColor", activeColor);
+            propertyBlock.SetColor("_Color", activeColor);
+        }
+        else
+        {
+            propertyBlock.Clear();
+        }
+
+        objectRenderer.SetPropertyBlock(propertyBlock);
+
+        Debug.Log($"Test button active: {isActive}", this);
+    }
+}

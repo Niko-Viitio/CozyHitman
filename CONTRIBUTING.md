@@ -59,5 +59,65 @@
 - Check the commit message before confirming the merge
 - Delete the branch after merging
 
+## Issues, milestones and branches
+Every programming task starts as a GitHub issue. The issue number then follows the work all the way:
+issue #5 → branch feature/5-... → pull request "Closes #5" → the issue closes automatically.
+
+### 1. Create the issue (before you start working)
+1. Repo → Issues → New issue
+2. Title: short and clear, e.g. "Police patrol AI"
+3. Description, for example:
+
+```
+## Goal
+What this task adds and why.
+
+## Tasks
+- [ ] First step
+- [ ] Second step
+
+## Done when
+How we know it works (e.g. "police walk their route in my sandbox").
+```
+
+4. Right sidebar:
+   - Assignees: yourself
+   - Labels: enhancement (new feature) or bug (something broken)
+   - Milestone: the current milestone
+5. Create it, and note the number (e.g. #5)
+
+- Check the existing issues first, so nobody does the same task twice
+- Keep tasks small: about 1-3 days of work. Split bigger features into several issues
+
+### 2. Create the branch, named after the issue
+```
+git switch develop
+git pull
+git switch -c feature/5-police-patrol
+git push -u origin feature/5-police-patrol
+```
+- Bugs use fix/ instead: fix/7-player-falls-through-floor
+- Lowercase, words joined with hyphens, no spaces
+- Optional: on the issue page, under Development, link your branch
+
+### 3. While working
+- Mention the issue in commit messages if you like: "Add patrol waypoints #5"
+- Tick the task checkboxes in the issue as you finish them
+- Questions about the task go as comments on the issue
+
+### 4. Finish with a pull request
+- Pull request into develop, with "Closes #5" in the description
+- After the merge, the issue closes by itself and the milestone progress updates
+
+### Don't forget the documentation!
+If your task has introduced some not yet acknowledged features or techical details (such as classes, methods, properties) that
+**other developers should be aware about to work with**, it is worth creating a techincal document for it within `/Docs` directory.
+
+It's the best to save your documentation in some mutable text format, such as `.txt` or `.md`,
+so if there are gonna be any changes, it will be easy & quick to update your documentation.
+
+### Found a bug but can't fix it now?
+Create an issue with the bug label: what happened, steps to reproduce, and what should have happened.
+
 ## Help
 Ask Jimi before force-unlocking a file, deleting someone else's branch, or if Git does something unexpected.
