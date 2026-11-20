@@ -37,7 +37,6 @@
 # Visual Studio cache directory
 .vs/
 
-# VS Code workspace files
 .vscode/
 
 # Gradle cache directory
@@ -110,5 +109,3 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
-
-*
