@@ -34,7 +34,7 @@ namespace NPC
             return index < instances.Count ? instances[index] : null;
         }
 
-        public NonPlayableCharacter SpawnAtRandomPosition([CanBeNull] Persona persona)
+        public NonPlayableCharacter SpawnAtRandomPosition(Persona persona = null)
         {
             Vector3 randomDirection = UnityEngine.Random.insideUnitSphere * randomSpawnRadius;
             NavMeshHit hit;
@@ -42,7 +42,7 @@ namespace NPC
             return Spawn(hit.position, persona);
         }
 
-        public NonPlayableCharacter SpawnAtRandomPosition(Vector3 centerPoint, float minOffsetRadius, float maxOffsetRadius, [CanBeNull] Persona persona)
+        public NonPlayableCharacter SpawnAtRandomPosition(Vector3 centerPoint, float minOffsetRadius, float maxOffsetRadius, Persona persona = null)
         {
             Vector3 randomDirection = UnityEngine.Random.insideUnitSphere * (
                 minOffsetRadius + Mathf.Sqrt(UnityEngine.Random.value) * (maxOffsetRadius - minOffsetRadius)
@@ -52,12 +52,7 @@ namespace NPC
             return Spawn(hit.position, persona);
         }
         
-        public NonPlayableCharacter Spawn(Transform parent, [CanBeNull] Persona persona)
-        {
-            return Spawn(parent.position, persona);
-        }
-        
-        public NonPlayableCharacter Spawn(Vector3 position, [CanBeNull] Persona persona)
+        public NonPlayableCharacter Spawn(Vector3 position, Persona persona = null)
         {
             NonPlayableCharacter instance = Instantiate(prefab, position, Quaternion.identity);
             instances.Add(instance);
