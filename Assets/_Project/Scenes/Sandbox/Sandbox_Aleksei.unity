@@ -275,6 +275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92b18efc92933cbc7a4fbc1009ff47ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC.PointOfInterest
+  offset: {x: 0, y: 0, z: 0}
   radius: 2
 --- !u!4 &218322004
 Transform:
@@ -320,6 +321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92b18efc92933cbc7a4fbc1009ff47ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC.PointOfInterest
+  offset: {x: 0, y: 0, z: 0}
   radius: 2
 --- !u!4 &401315585
 Transform:
@@ -611,6 +613,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92b18efc92933cbc7a4fbc1009ff47ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC.PointOfInterest
+  offset: {x: 0, y: 0, z: 0}
   radius: 2
 --- !u!4 &668640275
 Transform:
@@ -995,6 +998,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92b18efc92933cbc7a4fbc1009ff47ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC.PointOfInterest
+  offset: {x: 0, y: 0, z: 0}
   radius: 2
 --- !u!4 &884022734
 Transform:
@@ -1040,6 +1044,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92b18efc92933cbc7a4fbc1009ff47ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC.PointOfInterest
+  offset: {x: 0, y: 0, z: 0}
   radius: 2
 --- !u!4 &945429077
 Transform:
@@ -1301,6 +1306,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92b18efc92933cbc7a4fbc1009ff47ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC.PointOfInterest
+  offset: {x: 0, y: 0, z: 0}
   radius: 2
 --- !u!4 &1011919743
 Transform:
@@ -1665,6 +1671,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92b18efc92933cbc7a4fbc1009ff47ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC.PointOfInterest
+  offset: {x: 0, y: 0, z: 0}
   radius: 2
 --- !u!4 &1709396545
 Transform:
