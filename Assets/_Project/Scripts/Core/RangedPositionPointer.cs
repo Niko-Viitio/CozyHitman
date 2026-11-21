@@ -12,6 +12,16 @@ public class RangedPositionPointer : PositionPointer
         return radius;
     }
 
+    public Vector3 GetRandomLocalPointWithinSphere()
+    {
+        return Random.insideUnitSphere * (Mathf.Sqrt(Random.value) * GetRadius());
+    }
+
+    public Vector3 GetRandomPointWithinSphere()
+    {
+        return GetPoint() + GetRandomLocalPointWithinSphere();
+    }
+    
     private void OnDrawGizmosSelected()
     {
         //base.OnDrawGizmosSelected();
