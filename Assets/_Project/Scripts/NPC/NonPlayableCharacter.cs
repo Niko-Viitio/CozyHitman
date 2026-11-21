@@ -22,7 +22,7 @@ namespace NPC
             navAgent = GetComponent<NavMeshAgent>();
             navAgent.destination = Vector3.zero;
             persona ??= new(this);
-            behavior ??= new(this, 4);
+            behavior ??= new(this, 4, true);
             ApplyCurrentTask();
         }
 

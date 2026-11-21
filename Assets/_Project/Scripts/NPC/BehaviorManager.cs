@@ -21,7 +21,14 @@ namespace NPC
             Task currentTask = GetCurrentTask();
             if (currentTask == null) return false;
             if (!currentTask.CanBeCompleted(character)) return false;
-            currentTaskIndex++;
+            if (currentTask is GoToTask goToTask)
+            {
+                currentTaskIndex = goToTask.TaskIndex;
+            }
+            else
+            {
+                currentTaskIndex++;
+            }
             return true;
         }
         
@@ -30,7 +37,7 @@ namespace NPC
             tasks.AddRange(_tasks);
         }
         
-        public BehaviorManager(NonPlayableCharacter character, int generatedTasksAmount)
+        public BehaviorManager(NonPlayableCharacter character, int generatedTasksAmount, bool loop = false)
         {
             List<PointOfInterest> possiblePoints = Object.FindObjectsByType<PointOfInterest>(FindObjectsSortMode.None).ToList();
             for (int i = 0; i < generatedTasksAmount; i++)
@@ -38,6 +45,7 @@ namespace NPC
                 PointOfInterest point = possiblePoints[Random.Range(0, possiblePoints.Count)];
                 tasks.Add(new MoveTask(point.GetPoint(), point.GetRadius()));
             }
+            if (loop) tasks.Add(new GoToTask(0));
         }
     }
 }
