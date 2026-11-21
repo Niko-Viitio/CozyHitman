@@ -135,20 +135,9 @@ Creates persona for given `character` with given `role` and given `_appearance`.
 
 
 # PointOfInterest
-> Inherits `MonoBehavior`.
+> Inherits `RangedPositionPointer`.
 
 Component used for task generation for NPC. Add this script to those game objects that should be a point of interest for some NPCs.
-
-## Properties
-### _\[SerializeField\]_ _private_ `float` radius
-Estimate distance from the `gameObject`, on which the character will have visited this point of interest.
-
-## Methods
-### _public_ `Vector3` GetPoint()
-Returns game object's position.
-
-### _public_ `float` GetRadius()
-Returns `radius`.
 
 # Task
 > Inherits `Object`.
