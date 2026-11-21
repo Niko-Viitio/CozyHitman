@@ -4,7 +4,7 @@ namespace NPC
 {
     public class Persona
     {
-        public enum Role { Citizen, Police }
+        public enum Role { Citizen }
         
         private AppearanceManager appearance;
         private Role role;
