@@ -36,10 +36,7 @@ namespace NPC
 
         public NonPlayableCharacter SpawnAtRandomPosition(Persona persona = null)
         {
-            Vector3 randomDirection = UnityEngine.Random.insideUnitSphere * randomSpawnRadius;
-            NavMeshHit hit;
-            NavMesh.SamplePosition(randomDirection + transform.position, out hit, randomSpawnRadius, NavMesh.AllAreas);
-            return Spawn(hit.position, persona);
+            return SpawnAtRandomPosition(transform.position, 0f, randomSpawnRadius, persona);
         }
 
         public NonPlayableCharacter SpawnAtRandomPosition(Vector3 centerPoint, float minOffsetRadius, float maxOffsetRadius, Persona persona = null)
