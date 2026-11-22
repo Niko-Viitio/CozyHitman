@@ -106,7 +106,13 @@ Changes NPCs current behavior with an immediate evasion task (to get away from g
 ### _public_ `void` Scare(`Transform` scareObjectTransform, `float` distanceToGetAway)
 Alias of Scare(`GameObject` scareObject, `float` distanceToGetAway).
 ### _public_ `void` SwitchToRun()
+Changes current speed to `defaultRunSpeed`.
 ### _public_ `void` SwitchToWalk()
+Changes current speed to `defaultWalkSpeed`.
+### _public_ `List<Task>` GetTasks()
+Alias of `BehaviorManager.GetTasks()` for `behavior`.
+### _public_ `Task` GetCurrentTask()
+Alias of `BehaviorManager.GetCurrentTask()` for `behavior`.
 
 
 # NPCManager

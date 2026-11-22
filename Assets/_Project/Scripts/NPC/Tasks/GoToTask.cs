@@ -4,21 +4,21 @@ namespace NPC
 {
     public class GoToTask : Task
     {
-        public readonly int TaskIndex;
+        public readonly int TaskIndexDelta;
 
         public override bool CanBeCompleted(NonPlayableCharacter character)
         {
             return true;
         }
         
-        public GoToTask(int taskIndex)
+        public GoToTask(int taskIndexDelta)
         {
-            TaskIndex = taskIndex;
+            TaskIndexDelta = taskIndexDelta;
         }
 
         public override string ToString()
         {
-            return $"<GoToTask({TaskIndex})>";
+            return $"<GoToTask({TaskIndexDelta})>";
         }
     }
 }

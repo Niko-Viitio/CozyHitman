@@ -12,7 +12,7 @@ namespace NPC
         
         public BehaviorManager(NonPlayableCharacter character, List<Task> _tasks)
         {
-            tasks.AddRange(_tasks);
+            foreach (Task task in _tasks) AddTask(task);
         }
         
         public BehaviorManager(NonPlayableCharacter character, int generatedTasksAmount, bool loop = false)
@@ -23,7 +23,7 @@ namespace NPC
                 PointOfInterest point = possiblePoints[Random.Range(0, possiblePoints.Count)];
                 AddTask(new MoveTask(point));
             }
-            if (loop) AddTask(new GoToTask(0));
+            if (loop) AddTask(new GoToTask(-generatedTasksAmount));
         }
 
         [CanBeNull]
@@ -32,7 +32,7 @@ namespace NPC
             return currentTaskIndex < tasks.Count ? tasks[currentTaskIndex] : null;
         }
 
-        private List<Task> GetTasks()
+        public List<Task> GetTasks()
         {
             return new List<Task>(tasks);
         }
@@ -44,7 +44,7 @@ namespace NPC
             if (!currentTask.CanBeCompleted(character)) return false;
             if (currentTask is GoToTask goToTask)
             {
-                currentTaskIndex = goToTask.TaskIndex;
+                currentTaskIndex += goToTask.TaskIndexDelta;
             }
             else
             {
@@ -56,6 +56,7 @@ namespace NPC
         private void ClearTasks()
         {
             tasks.Clear();
+            currentTaskIndex = 0;
         }
 
         private void AddTask(Task task)

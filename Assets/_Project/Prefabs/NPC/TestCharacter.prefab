@@ -178,3 +178,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebed3b7c4e054b9c981491a087d7f204, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC.NonPlayableCharacter
+  defaultDistanceToGetAway: 50
+  defaultWalkSpeed: 3.5
+  defaultRunSpeed: 7

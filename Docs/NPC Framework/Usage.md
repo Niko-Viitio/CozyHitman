@@ -8,7 +8,7 @@ Make sure that the scene has a GameObject with an `NPC.NPCManager` script compon
 ## Interact with NPCs
 Everytime you need to evoke some sort of an effect on one specific NPC, you can retrieve `NPC.NonPlayableCharacter` using `GetComponent<>` on a target `GameObject`. IF you need to get all NPCs, use `NPC.NPCManager.GetAllInstances()` to get `List<NonPlayableCharacter>` of all currently active NPCs. You can also use `GetAllInstanceGameObjects()` to directly get `List<GameObject>` of all currently active NPCs.
 
-For example, if you want to cause mass panic from a gun shot, within your weapon script call `NPC.NPCManager.GetAllInstances()` and use `Scare()` on every element of a returned `List<NonPlayableCharacter>`.
+For example, if you want to cause mass panic from a gun shot, within your weapon script call `NPC.NPCManager.GetAllInstances()` and use `Scare()` on every element of a returned `List<NPC.NonPlayableCharacter>`.
 
 See `Reference.md` for more information on classes and methods they use.
 

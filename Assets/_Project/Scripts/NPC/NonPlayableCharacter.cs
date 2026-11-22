@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -11,9 +13,9 @@ namespace NPC
         private Persona persona;
         private BehaviorManager behavior;
         
-        [SerializeField] private float defaultDistanceToGetAway;
-        [SerializeField] private float defaultWalkSpeed;
-        [SerializeField] private float defaultRunSpeed;
+        [SerializeField] private float defaultDistanceToGetAway = 50f;
+        [SerializeField] private float defaultWalkSpeed = 3.5f; 
+        [SerializeField] private float defaultRunSpeed = 7f;
 
         private void Start()
         {
@@ -92,6 +94,17 @@ namespace NPC
         public void SwitchToWalk()
         {
             navAgent.speed = defaultWalkSpeed;
+        }
+
+        public List<Task> GetTasks()
+        {
+            return behavior.GetTasks();
+        }
+
+        [CanBeNull]
+        public Task GetCurrentTask()
+        {
+            return behavior.GetCurrentTask();
         }
     }
 }

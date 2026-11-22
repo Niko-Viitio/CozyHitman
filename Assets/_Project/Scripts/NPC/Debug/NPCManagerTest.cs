@@ -1,4 +1,4 @@
-using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,6 +7,8 @@ namespace NPC
     class NPCManagerTest : MonoBehaviour
     {
         [SerializeField] private NPCManager npcManager;
+        [SerializeField] private TMP_Text tasksData;
+        private NonPlayableCharacter selectedNPC;
 
         private void Start()
         {
@@ -21,14 +23,39 @@ namespace NPC
                 RaycastHit hit;
                 if (Physics.Raycast(ray, out hit))
                 {
-                    Vector3 scarePoint = hit.point;
-
-                    foreach (NonPlayableCharacter npc in npcManager.GetAllInstances())
+                    NonPlayableCharacter character = hit.collider.GetComponent<NonPlayableCharacter>();
+                    if (character)
                     {
-                        npc.Scare(scarePoint);
+                        selectedNPC = character;
                     }
+                    else
+                    {
+                        Vector3 scarePoint = hit.point;
+
+                        foreach (NonPlayableCharacter npc in npcManager.GetAllInstances())
+                        {
+                            npc.Scare(scarePoint);
+                        }
                     
-                    Debug.Log($"Scared all NPCs on {scarePoint}");
+                        Debug.Log($"Scared all NPCs on {scarePoint}");
+                    }
+                }
+            }
+
+            if (selectedNPC)
+            {
+                tasksData.text = "";
+                foreach (Task task in selectedNPC.GetTasks())
+                {
+                    tasksData.text += task + "\n";
+                }
+                if (tasksData.text == "")
+                {
+                    tasksData.text = "No tasks found";
+                }
+                else
+                {
+                    tasksData.text += $"\nCurrent: {selectedNPC.GetCurrentTask()}";
                 }
             }
         }
