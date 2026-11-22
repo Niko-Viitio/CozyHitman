@@ -53,7 +53,7 @@ public class ContractManager : MonoBehaviour
         targetTraits.text = "Traits: ";
         for(int i= 0; i <= targetInfoData.traits.Count - 1; i++)
         {
-            targetTraits.text += targetInfoData.traits[i] + " ";
+            targetTraits.text += targetInfoData.traits[i].traitName + " ";
           
         }
         targetHint.text = "Hints: " + targetInfoData.hintText;

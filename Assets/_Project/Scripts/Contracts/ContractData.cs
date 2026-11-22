@@ -7,7 +7,7 @@ public class ContractData : ScriptableObject
 {
     public string targetName;
     public RawImage photo;
-    public List<string> traits;
+    public List<TraitData> traits;
     //If traits should themselves add functionality.
     //public List<TraitData> traits
     [TextArea] public string hintText;
