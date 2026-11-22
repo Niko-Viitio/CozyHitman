@@ -31,7 +31,10 @@ namespace NPC
 
         private void RemoveDestroyedInstances()
         {
-            instances.RemoveAll(npc => !npc);
+            foreach (NonPlayableCharacter npc in instances)
+            {
+                if (!npc) Remove(npc);
+            }
         }
         
         public List<NonPlayableCharacter> GetAllInstances()
@@ -78,6 +81,7 @@ namespace NPC
                 instance.ApplyPersona(persona);
             }
             instance.SetNavMeshAgentAvoidancePriority(++lastNPCAvoidancePriority);
+            OnSpawnedInstance?.Invoke(instance);
             return instance;
         }
 
@@ -85,6 +89,7 @@ namespace NPC
         {
             if (instances.Contains(instance))
             {
+                OnRemovedInstance?.Invoke(instance);
                 instances.Remove(instance);
             }
             Destroy(instance.gameObject);
@@ -94,6 +99,7 @@ namespace NPC
         {
             foreach (NonPlayableCharacter instance in instances)
             {
+                OnRemovedInstance?.Invoke(instance);
                 Destroy(instance.gameObject);
             }
             instances.Clear();

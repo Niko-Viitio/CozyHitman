@@ -128,7 +128,9 @@ A prefab to be set before running the scene. Used for instantiating new NPCs.
 ### _private_ `List<NonPlayableCharacter>` instances
 All NPCs created by this NPCManager.
 ### _public_ _event_ `Action<NonPlayableCharacter>` OnSpawnedInstance
+An event that is invoked right after an instance have been spawned using this manager.
 ### _public_ _event_ `Action<NonPlayableCharacter>` OnRemovedInstance
+An event that is invoked right before an instance have been removed from this manager's `instances`.
 ### _\[SerializeField\]_ _private_ `int` minimumNPCAmount
 If there's less than `minimumNPCAmount` in `instances`, spawns new NPCs automatically if `autoSpawn` is `true`.
 ### _\[SerializeField\]_ _private_ `bool` autoSpawn
