@@ -15,9 +15,11 @@ namespace NPC
         public event Action<NonPlayableCharacter> OnRemovedInstance;
         [SerializeField] private int minimumNPCAmount = 10;
         [SerializeField] private bool autoSpawn = true;
+        private int lastNPCAvoidancePriority = -1;
 
         private void Update()
         {
+            RemoveDestroyedInstances();
             if (autoSpawn)
             {
                 if (instances.Count < minimumNPCAmount)
@@ -27,6 +29,11 @@ namespace NPC
             }
         }
 
+        private void RemoveDestroyedInstances()
+        {
+            instances.RemoveAll(npc => !npc);
+        }
+        
         public List<NonPlayableCharacter> GetAllInstances()
         {
             return instances;
@@ -70,6 +77,7 @@ namespace NPC
             {
                 instance.ApplyPersona(persona);
             }
+            instance.SetNavMeshAgentAvoidancePriority(++lastNPCAvoidancePriority);
             return instance;
         }
 

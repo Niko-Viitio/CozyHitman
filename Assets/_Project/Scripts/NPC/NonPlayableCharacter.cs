@@ -113,5 +113,10 @@ namespace NPC
         {
             return behavior.GetCurrentTask();
         }
+
+        public void SetNavMeshAgentAvoidancePriority(int priority)
+        {
+            navAgent.avoidancePriority = priority;
+        }
     }
 }

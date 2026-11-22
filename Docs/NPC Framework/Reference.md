@@ -113,6 +113,8 @@ Changes current speed to `defaultWalkSpeed`.
 Alias of `BehaviorManager.GetTasks()` for `behavior`.
 ### _public_ `Task` GetCurrentTask()
 Alias of `BehaviorManager.GetCurrentTask()` for `behavior`.
+### _public_ `voic` SetNavMeshAgentAvoidancePriority(`int` priority)
+Self-explainatory.
 
 
 # NPCManager
