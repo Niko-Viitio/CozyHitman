@@ -40,8 +40,20 @@ Creates an instance of `BehaviorManager` based on given tasks.
 Creates an instance of `BehaviorManager` and generates random tasks of given amount for it.
 ### _public_ `Task?` GetCurrentTask()
 Returns current NPC's task or null.
+### _public_ `List<Task>` GetTasks()
+Returns the unlinked copy of `tasks` (in other words, returns read-only `tasks`).
 ### _public_ `bool` TryStartNextTask(`bool` force = false)
 If current task can be completed (or if `force` flag is on), increases `currentTaskIndex` and returns true. Else, returns false and stays on this task.
+### _private_ `void` ClearTasks()
+Clears `tasks`.
+### _private_ `void` AddTask(`Task` task)
+Appends `task` to `tasks`.
+### _public_ `void` Scare(`Vector3` scarePoint, `float` distanceToGetAway)
+Replaces existing tasks with an immediate evasion task (to get away from given point as fast as possible).
+### _public_ `void` Scare(`GameObject` scareObject, `float` distanceToGetAway)
+Replaces existing tasks with an immediate evasion task (to get away from given object as fast as possible).
+### _public_ `void` Scare(`Transform` scareObjectTransform, `float` distanceToGetAway)
+Alias of Scare(`GameObject` scareObject, `float` distanceToGetAway).
 
 
 # MoveTask
@@ -77,12 +89,24 @@ Requires `NavMeshAgent` component.
 ### _private_ `NavMeshAgent` navAgent
 ### _private_ `Persona` persona
 ### _private_ `BehaviorManager` behavior
+### _\[SerializeField\]_ _private_ `float` defaultDistanceToGetAway
+When scared, this distance is used to estimate how far should this NPC run to evade its source of scare.
+### _\[SerializeField\]_ _private_ `float` defaultWalkSpeed
+Default speed of walking (used by `navAgent`).
+### _\[SerializeField\]_ _private_ `float` defaultRunSpeed
+Default speed of fleeing from a thread (used by `navAgent`).
 
 ## Methods
 ### _public_ `void` ApplyPersona(`Persona` newPersona)
 Overrides current `persona` with `newPersona` and reapplies all its settings.
-### _public_ `void` Move(`float` delta)
-Moves the character according to `behavior`.
+### _public_ `void` Scare(`Vector3` scarePoint, `float` distanceToGetAway)
+Changes NPCs current behavior with an immediate evasion task (to get away from given point as fast as possible).
+### _public_ `void` Scare(`GameObject` scareObject, `float` distanceToGetAway)
+Changes NPCs current behavior with an immediate evasion task (to get away from given object as fast as possible).
+### _public_ `void` Scare(`Transform` scareObjectTransform, `float` distanceToGetAway)
+Alias of Scare(`GameObject` scareObject, `float` distanceToGetAway).
+### _public_ `void` SwitchToRun()
+### _public_ `void` SwitchToWalk()
 
 
 # NPCManager

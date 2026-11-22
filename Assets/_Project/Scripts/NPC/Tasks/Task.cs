@@ -1,3 +1,5 @@
+// Base class for BehaviorManager tasks.
+
 using UnityEngine;
 
 namespace NPC
@@ -11,7 +13,7 @@ namespace NPC
             return true;
         }
         
-        public virtual Vector3? GetMovementPoint()
+        public virtual Vector3? GetMovementPoint(NonPlayableCharacter character)
         {
             return null;
         }

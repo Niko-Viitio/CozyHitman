@@ -1,3 +1,5 @@
+// Used by BehaviorManager to switch current task to given TaskIndex.
+
 namespace NPC
 {
     public class GoToTask : Task
@@ -12,6 +14,11 @@ namespace NPC
         public GoToTask(int taskIndex)
         {
             TaskIndex = taskIndex;
+        }
+
+        public override string ToString()
+        {
+            return $"<GoToTask({TaskIndex})>";
         }
     }
 }

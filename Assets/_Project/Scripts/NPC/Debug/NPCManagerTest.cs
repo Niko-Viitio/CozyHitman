@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace NPC
 {
@@ -9,6 +11,26 @@ namespace NPC
         private void Start()
         {
             Debug.LogWarning("NPCManagerTest exists in the scene. Do not use it production-wise.");
+        }
+
+        private void Update()
+        {
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+                RaycastHit hit;
+                if (Physics.Raycast(ray, out hit))
+                {
+                    Vector3 scarePoint = hit.point;
+
+                    foreach (NonPlayableCharacter npc in npcManager.GetAllInstances())
+                    {
+                        npc.Scare(scarePoint);
+                    }
+                    
+                    Debug.Log($"Scared all NPCs on {scarePoint}");
+                }
+            }
         }
 
         public void SpawnRandomNPCs(int amount)

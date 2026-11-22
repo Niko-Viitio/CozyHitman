@@ -1,3 +1,5 @@
+// Task for moving to a selected point.
+
 using UnityEngine;
 
 namespace NPC
@@ -7,20 +9,26 @@ namespace NPC
         private Vector3 TargetMovementPoint;
         private float AcceptableRadius;
 
-        public MoveTask(Vector3 pointOfInterest, float radius)
+        public MoveTask(Vector3 point, float radius)
         {
-            TargetMovementPoint = pointOfInterest;
+            TargetMovementPoint = point;
             AcceptableRadius = radius;
         }
 
-        public override Vector3? GetMovementPoint()
+        public MoveTask(PointOfInterest pointOfInterest)
+        {
+            TargetMovementPoint = pointOfInterest.GetPoint();
+            AcceptableRadius = pointOfInterest.GetRadius();
+        }
+
+        public override Vector3? GetMovementPoint(NonPlayableCharacter character)
         {
             return TargetMovementPoint;
         }
 
         public override bool CanBeCompleted(NonPlayableCharacter character)
         {
-            return (character.transform.position - TargetMovementPoint).magnitude <= AcceptableRadius;
+            return (character.transform.position - GetMovementPoint(character) ?? TargetMovementPoint).magnitude <= AcceptableRadius;
         }
         
         public override string ToString()

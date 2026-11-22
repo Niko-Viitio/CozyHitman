@@ -9,11 +9,32 @@ namespace NPC
     {
         private List<Task> tasks = new();
         private int currentTaskIndex;
+        
+        public BehaviorManager(NonPlayableCharacter character, List<Task> _tasks)
+        {
+            tasks.AddRange(_tasks);
+        }
+        
+        public BehaviorManager(NonPlayableCharacter character, int generatedTasksAmount, bool loop = false)
+        {
+            List<PointOfInterest> possiblePoints = Object.FindObjectsByType<PointOfInterest>(FindObjectsSortMode.None).ToList();
+            for (int i = 0; i < generatedTasksAmount; i++)
+            {
+                PointOfInterest point = possiblePoints[Random.Range(0, possiblePoints.Count)];
+                AddTask(new MoveTask(point));
+            }
+            if (loop) AddTask(new GoToTask(0));
+        }
 
         [CanBeNull]
         public Task GetCurrentTask()
         {
             return currentTaskIndex < tasks.Count ? tasks[currentTaskIndex] : null;
+        }
+
+        private List<Task> GetTasks()
+        {
+            return new List<Task>(tasks);
         }
 
         public bool TryStartNextTask(NonPlayableCharacter character, bool force = false)
@@ -31,21 +52,33 @@ namespace NPC
             }
             return true;
         }
-        
-        public BehaviorManager(NonPlayableCharacter character, List<Task> _tasks)
+
+        private void ClearTasks()
         {
-            tasks.AddRange(_tasks);
+            tasks.Clear();
+        }
+
+        private void AddTask(Task task)
+        {
+            tasks.Add(task);
         }
         
-        public BehaviorManager(NonPlayableCharacter character, int generatedTasksAmount, bool loop = false)
+        public void Scare(Vector3 scarePoint, float distanceToGetAway)
         {
-            List<PointOfInterest> possiblePoints = Object.FindObjectsByType<PointOfInterest>(FindObjectsSortMode.None).ToList();
-            for (int i = 0; i < generatedTasksAmount; i++)
-            {
-                PointOfInterest point = possiblePoints[Random.Range(0, possiblePoints.Count)];
-                tasks.Add(new MoveTask(point.GetPoint(), point.GetRadius()));
-            }
-            if (loop) tasks.Add(new GoToTask(0));
+            ClearTasks();
+            AddTask(new EvadePointTask(scarePoint, distanceToGetAway));
+        }
+        
+        public void Scare(GameObject scareObject, float distanceToGetAway)
+        {
+            ClearTasks();
+            AddTask(new EvadeObjectTask(scareObject.transform, distanceToGetAway));
+        }
+        
+        public void Scare(Transform scareObjectTransform, float distanceToGetAway)
+        {
+            ClearTasks();
+            AddTask(new EvadeObjectTask(scareObjectTransform, distanceToGetAway));
         }
     }
 }

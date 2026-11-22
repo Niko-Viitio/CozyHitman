@@ -11,11 +11,9 @@ namespace NPC
         private Persona persona;
         private BehaviorManager behavior;
         
-        public void ApplyPersona(Persona newPersona)
-        {
-            persona = newPersona;
-            persona.Apply(this);
-        }
+        [SerializeField] private float defaultDistanceToGetAway;
+        [SerializeField] private float defaultWalkSpeed;
+        [SerializeField] private float defaultRunSpeed;
 
         private void Start()
         {
@@ -28,13 +26,21 @@ namespace NPC
 
         private void Update()
         {
-            //Debug.Log(behavior.GetCurrentTask() + " : " + behavior.GetCurrentTask()?.GetMovementPoint() + " / " + transform.position);
+            UpdateNavAgentDestination();
             TryStartNextTask();
         }
 
         private void ApplyCurrentTask()
         {
-            navAgent.destination = behavior.GetCurrentTask()?.GetMovementPoint() ?? Vector3.zero;
+            UpdateNavAgentDestination();
+            if (behavior.GetCurrentTask() is EvadeTask)
+            {
+                SwitchToRun();
+            }
+            else
+            {
+                SwitchToWalk();
+            }
         }
         
         private bool TryStartNextTask(bool force = false)
@@ -46,6 +52,46 @@ namespace NPC
             }
 
             return false;
+        }
+
+        private void UpdateNavAgentDestination()
+        {
+            Vector3 newDestination = behavior.GetCurrentTask()?.GetMovementPoint(this) ?? navAgent.destination;
+            if (navAgent.destination != newDestination) navAgent.destination = newDestination;
+        }
+        
+        public void ApplyPersona(Persona newPersona)
+        {
+            persona = newPersona;
+            persona.Apply(this);
+        }
+
+        public void Scare(Vector3 scarePoint, float? distanceToGetAway = null)
+        {
+            behavior.Scare(scarePoint, distanceToGetAway ?? defaultDistanceToGetAway);
+            ApplyCurrentTask();
+        }
+
+        public void Scare(GameObject scareObject, float? distanceToGetAway = null)
+        {
+            behavior.Scare(scareObject, distanceToGetAway ?? defaultDistanceToGetAway);
+            ApplyCurrentTask();
+        }
+
+        public void Scare(Transform scareObjectTransform, float? distanceToGetAway = null)
+        {
+            behavior.Scare(scareObjectTransform, distanceToGetAway ?? defaultDistanceToGetAway);
+            ApplyCurrentTask();
+        }
+
+        public void SwitchToRun()
+        {
+            navAgent.speed = defaultRunSpeed;
+        }
+
+        public void SwitchToWalk()
+        {
+            navAgent.speed = defaultWalkSpeed;
         }
     }
 }
