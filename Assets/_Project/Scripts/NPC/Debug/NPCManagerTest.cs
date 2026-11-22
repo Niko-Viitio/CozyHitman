@@ -19,45 +19,10 @@ namespace NPC
         {
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
-                Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-                RaycastHit hit;
-                if (Physics.Raycast(ray, out hit))
-                {
-                    NonPlayableCharacter character = hit.collider.GetComponent<NonPlayableCharacter>();
-                    if (character)
-                    {
-                        selectedNPC = character;
-                    }
-                    else
-                    {
-                        Vector3 scarePoint = hit.point;
-
-                        foreach (NonPlayableCharacter npc in npcManager.GetAllInstances())
-                        {
-                            npc.Scare(scarePoint);
-                        }
-                    
-                        Debug.Log($"Scared all NPCs on {scarePoint}");
-                    }
-                }
+                Click();
             }
 
-            if (selectedNPC)
-            {
-                tasksData.text = "";
-                foreach (Task task in selectedNPC.GetTasks())
-                {
-                    tasksData.text += task + "\n";
-                }
-                if (tasksData.text == "")
-                {
-                    tasksData.text = "No tasks found";
-                }
-                else
-                {
-                    tasksData.text += $"\nCurrent: {selectedNPC.GetCurrentTask()}";
-                }
-            }
+            UpdateTasksUI();
         }
 
         public void SpawnRandomNPCs(int amount)
@@ -71,6 +36,50 @@ namespace NPC
         public void RemoveAllNPCs()
         {
             npcManager.RemoveAll();
+        }
+
+        private void Click()
+        {
+            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+            RaycastHit hit;
+            if (Physics.Raycast(ray, out hit))
+            {
+                NonPlayableCharacter character = hit.collider.GetComponent<NonPlayableCharacter>();
+                if (character)
+                {
+                    selectedNPC = character;
+                }
+                else
+                {
+                    Vector3 scarePoint = hit.point;
+
+                    foreach (NonPlayableCharacter npc in npcManager.GetAllInstances())
+                    {
+                        npc.Scare(scarePoint);
+                    }
+                    
+                    Debug.Log($"Scared all NPCs on {scarePoint}");
+                }
+            }
+        }
+
+        private void UpdateTasksUI()
+        {
+            if (!tasksData) return;
+            if (!selectedNPC) return;
+            tasksData.text = "";
+            foreach (Task task in selectedNPC.GetTasks())
+            {
+                tasksData.text += task + "\n";
+            }
+            if (tasksData.text == "")
+            {
+                tasksData.text = "No tasks found";
+            }
+            else
+            {
+                tasksData.text += $"\nCurrent: {selectedNPC.GetCurrentTask()}";
+            }
         }
     }
 }
