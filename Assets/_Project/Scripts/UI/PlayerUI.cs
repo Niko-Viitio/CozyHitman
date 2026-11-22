@@ -27,11 +27,6 @@ public class PlayerUI : MonoBehaviour
         AddToStealth(0);
     }
 
-    private void FixedUpdate()
-    {
-        AddToStealth(-Time.fixedDeltaTime/100);
-    }
-
     public void SetMaxHealth(int newMaxHealth)
     {
         MaxHealth = newMaxHealth;
