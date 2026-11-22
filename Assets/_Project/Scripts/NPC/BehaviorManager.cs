@@ -53,13 +53,13 @@ namespace NPC
             return true;
         }
 
-        private void ClearTasks()
+        public void ClearTasks()
         {
             tasks.Clear();
             currentTaskIndex = 0;
         }
 
-        private void AddTask(Task task)
+        public void AddTask(Task task)
         {
             tasks.Add(task);
         }

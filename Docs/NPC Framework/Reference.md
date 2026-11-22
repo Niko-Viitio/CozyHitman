@@ -44,9 +44,9 @@ Returns current NPC's task or null.
 Returns the unlinked copy of `tasks` (in other words, returns read-only `tasks`).
 ### _public_ `bool` TryStartNextTask(`bool` force = false)
 If current task can be completed (or if `force` flag is on), increases `currentTaskIndex` and returns true. Else, returns false and stays on this task.
-### _private_ `void` ClearTasks()
+### _public_ `void` ClearTasks()
 Clears `tasks`.
-### _private_ `void` AddTask(`Task` task)
+### _public_ `void` AddTask(`Task` task)
 Appends `task` to `tasks`.
 ### _public_ `void` Scare(`Vector3` scarePoint, `float` distanceToGetAway)
 Replaces existing tasks with an immediate evasion task (to get away from given point as fast as possible).
@@ -127,6 +127,10 @@ A prefab to be set before running the scene. Used for instantiating new NPCs.
 All NPCs created by this NPCManager.
 ### _public_ _event_ `Action<NonPlayableCharacter>` OnSpawnedInstance
 ### _public_ _event_ `Action<NonPlayableCharacter>` OnRemovedInstance
+### _\[SerializeField\]_ _private_ `int` minimumNPCAmount
+If there's less than `minimumNPCAmount` in `instances`, spawns new NPCs automatically if `autoSpawn` is `true`.
+### _\[SerializeField\]_ _private_ `bool` autoSpawn
+If there's less than `minimumNPCAmount` in `instances`, spawns new NPCs automatically if `autoSpawn` is `true`.
 
 ## Methods
 ### _public_ `List<NonPlayableCharacter>` GetAllInstances()

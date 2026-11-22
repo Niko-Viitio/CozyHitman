@@ -6,11 +6,8 @@ namespace NPC
     {
         public readonly int TaskIndexDelta;
 
-        public override bool CanBeCompleted(NonPlayableCharacter character)
-        {
-            return true;
-        }
-        
+        public override bool CanBeCompleted(NonPlayableCharacter character) => true;
+
         public GoToTask(int taskIndexDelta)
         {
             TaskIndexDelta = taskIndexDelta;

@@ -13,7 +13,20 @@ namespace NPC
         private List<NonPlayableCharacter> instances = new();
         public event Action<NonPlayableCharacter> OnSpawnedInstance;
         public event Action<NonPlayableCharacter> OnRemovedInstance;
-    
+        [SerializeField] private int minimumNPCAmount = 10;
+        [SerializeField] private bool autoSpawn = true;
+
+        private void Update()
+        {
+            if (autoSpawn)
+            {
+                if (instances.Count < minimumNPCAmount)
+                {
+                    SpawnAtRandomPosition();
+                }
+            }
+        }
+
         public List<NonPlayableCharacter> GetAllInstances()
         {
             return instances;

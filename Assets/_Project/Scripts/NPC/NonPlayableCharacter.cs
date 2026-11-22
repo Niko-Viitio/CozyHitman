@@ -34,6 +34,10 @@ namespace NPC
 
         private void ApplyCurrentTask()
         {
+            if (behavior.GetCurrentTask() is DespawnTask)
+            {
+                Destroy(gameObject); return;
+            }
             UpdateNavAgentDestination();
             if (behavior.GetCurrentTask() is EvadeTask)
             {
@@ -71,18 +75,21 @@ namespace NPC
         public void Scare(Vector3 scarePoint, float? distanceToGetAway = null)
         {
             behavior.Scare(scarePoint, distanceToGetAway ?? defaultDistanceToGetAway);
+            behavior.AddTask(new DespawnTask());
             ApplyCurrentTask();
         }
 
         public void Scare(GameObject scareObject, float? distanceToGetAway = null)
         {
             behavior.Scare(scareObject, distanceToGetAway ?? defaultDistanceToGetAway);
+            behavior.AddTask(new DespawnTask());
             ApplyCurrentTask();
         }
 
         public void Scare(Transform scareObjectTransform, float? distanceToGetAway = null)
         {
             behavior.Scare(scareObjectTransform, distanceToGetAway ?? defaultDistanceToGetAway);
+            behavior.AddTask(new DespawnTask());
             ApplyCurrentTask();
         }
 
