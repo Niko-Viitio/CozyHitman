@@ -17,12 +17,16 @@ namespace NPC
         [SerializeField] private float defaultWalkSpeed = 3.5f; 
         [SerializeField] private float defaultRunSpeed = 7f;
 
-        private void Start()
+        private void Awake()
         {
             navAgent = GetComponent<NavMeshAgent>();
-            navAgent.destination = Vector3.zero;
             persona ??= new(this);
             behavior ??= new(this, 4, true);
+        }
+
+        private void Start()
+        {
+            navAgent.destination = Vector3.zero;
             ApplyCurrentTask();
         }
 
