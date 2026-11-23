@@ -7,8 +7,11 @@ namespace NPC
 {
     public class BehaviorManager
     {
+        public enum EmotionalState { Normal, Scared }
+        
         private List<Task> tasks = new();
         private int currentTaskIndex;
+        private EmotionalState emotionalState;
         
         public BehaviorManager(NonPlayableCharacter character, List<Task> _tasks)
         {
@@ -68,18 +71,28 @@ namespace NPC
         {
             ClearTasks();
             AddTask(new EvadePointTask(scarePoint, distanceToGetAway));
+            emotionalState = EmotionalState.Scared;
         }
         
         public void Scare(GameObject scareObject, float distanceToGetAway)
         {
             ClearTasks();
             AddTask(new EvadeObjectTask(scareObject.transform, distanceToGetAway));
+            emotionalState = EmotionalState.Scared;
         }
         
         public void Scare(Transform scareObjectTransform, float distanceToGetAway)
         {
             ClearTasks();
             AddTask(new EvadeObjectTask(scareObjectTransform, distanceToGetAway));
+            emotionalState = EmotionalState.Scared;
         }
+
+        public void ResetEmotionalState()
+        {
+            emotionalState = EmotionalState.Normal;
+        }
+
+        public EmotionalState GetEmotionalState() => emotionalState;
     }
 }

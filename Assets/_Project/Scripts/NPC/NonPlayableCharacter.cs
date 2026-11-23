@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using UnityEngine;
@@ -7,7 +6,7 @@ using UnityEngine.AI;
 namespace NPC
 {
     [RequireComponent(typeof(NavMeshAgent))]
-    public class NonPlayableCharacter : MonoBehaviour
+    public class NonPlayableCharacter : MonoBehaviour, IInteractable
     {
         private NavMeshAgent navAgent;
         private Persona persona;
@@ -16,6 +15,15 @@ namespace NPC
         [SerializeField] private float defaultDistanceToGetAway = 50f;
         [SerializeField] private float defaultWalkSpeed = 3.5f; 
         [SerializeField] private float defaultRunSpeed = 7f;
+        
+        // TODO: THESE SHOULD BE REPLACED LATER CUZ HARDCODED LISTS SUCK
+        [SerializeField] private List<string> barksWhenNormal = new();
+        [SerializeField] private List<string> barksWhenScared = new();
+        [SerializeField] private Bark barkPrefab;
+        [SerializeField] private Vector3 barkSpawnOffset;
+        private Bark currentBark = null;
+        
+        public string InteractionPrompt { get; } = "";
 
         private void Awake()
         {
@@ -121,6 +129,32 @@ namespace NPC
         public void SetNavMeshAgentAvoidancePriority(int priority)
         {
             navAgent.avoidancePriority = priority;
+        }
+        public void Interact(PlayerInteractor interactor)
+        {
+            if (!currentBark) CreateBark();
+        }
+
+        private void CreateBark()
+        {
+            Bark bark = Instantiate(barkPrefab, transform.position + barkSpawnOffset, Quaternion.identity);
+            List<string> stringsBank = new();
+            switch (behavior.GetEmotionalState())
+            {
+                case BehaviorManager.EmotionalState.Normal:
+                    stringsBank = barksWhenNormal;
+                    break;
+                case BehaviorManager.EmotionalState.Scared:
+                    stringsBank = barksWhenScared;
+                    break;
+            }
+            if (stringsBank.Count > 0)
+            {
+                string text = stringsBank[Random.Range(0, stringsBank.Count)];
+                barkPrefab.SetText(text);
+            }
+            bark.transform.parent = transform;
+            currentBark = bark;
         }
     }
 }

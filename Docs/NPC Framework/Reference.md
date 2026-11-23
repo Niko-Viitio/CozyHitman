@@ -22,16 +22,29 @@ Creates a new appearance manager instance. Set `dontGenerateRandom` to true if y
 Applies properties to given `character`.
 
 
+# Bark
+> Inherits `MonoBehaviour`
+
+A world space popup that should appear when the player interacts with an NPC.
+
+
 # BehaviorManager
 > Inherits `Object`.
 
 A data-driven class that will store and manage NPC's tasks and plans on specified calls.
+
+## Enums
+### EmotionalState
+- Normal
+- Scared
 
 ## Properties
 ### _private_ `List<Task>` tasks
 Planned actions.
 ### _private_ `int` currentTaskIndex
 A pointer within `List<Task>`.
+### _private_ `EmotionalState` emotionalState
+Current emotional state of the character.
 
 ## Methods
 ### _public_ BehaviorManager(`NonPlayableCharacter` character, `List<Task>` _tasks)
@@ -51,9 +64,13 @@ Appends `task` to `tasks`.
 ### _public_ `void` Scare(`Vector3` scarePoint, `float` distanceToGetAway)
 Replaces existing tasks with an immediate evasion task (to get away from given point as fast as possible).
 ### _public_ `void` Scare(`GameObject` scareObject, `float` distanceToGetAway)
-Replaces existing tasks with an immediate evasion task (to get away from given object as fast as possible).
+Replaces existing tasks with an immediate evasion task (to get away from given object as fast as possible). Sets `emotionalState` to `EmotionalState.Scared`.
 ### _public_ `void` Scare(`Transform` scareObjectTransform, `float` distanceToGetAway)
 Alias of Scare(`GameObject` scareObject, `float` distanceToGetAway).
+### _public_ `void` ResetEmotionalState()
+Sets `emotionalState` to `EmotionalState.Normal`.
+### _public_ `EmotionalState` GetEmotionalState()
+Returns `emotionalState`.
 
 
 # MoveTask
@@ -95,6 +112,18 @@ When scared, this distance is used to estimate how far should this NPC run to ev
 Default speed of walking (used by `navAgent`).
 ### _\[SerializeField\]_ _private_ `float` defaultRunSpeed
 Default speed of fleeing from a thread (used by `navAgent`).
+### _\[SerializeField\]_ _private_ `List<string>` barksWhenNormal
+Text fields of barks that this NPC can give out on interaction, if current emotional state is normal.
+### _\[SerializeField\]_ _private_ `List<string>` barksWhenScared
+Text fields of barks that this NPC can give out on interaction, if current emotional state is scared.
+### _\[SerializeField\]_ _private_ `Bark` barkPrefab
+Prefab that is used for bark (short phrase) instantiation.
+### _\[SerializeField\]_ _private_ `Vector3` barkSpawnOffset
+When instantiated, a `Bark` will spawn with given offset from NPC's transform.
+### _private_ `Bark` currentBark
+An inner variable used for tracking currently exiting bark. There should be only one active bark per NPC.
+### _public_ `string` InteractionPrompt
+See `IInteractable`.
 
 ## Methods
 ### _public_ `void` ApplyPersona(`Persona` newPersona)
@@ -115,7 +144,10 @@ Alias of `BehaviorManager.GetTasks()` for `behavior`.
 Alias of `BehaviorManager.GetCurrentTask()` for `behavior`.
 ### _public_ `voic` SetNavMeshAgentAvoidancePriority(`int` priority)
 Self-explainatory.
-
+### _public_ `void` Interact
+See `IInteractable`. Creates a bark if bark doesn't exist yet.
+### _private_ `void` CreateBark
+Instantiates `barkPrefab` with a random string from `barksWhen*` (depends on emotional state).
 
 # NPCManager
 > Inherits `Monobehavior`.

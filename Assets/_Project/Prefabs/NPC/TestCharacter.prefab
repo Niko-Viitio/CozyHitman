@@ -153,7 +153,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 3393821644741728338}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 1
+  m_Radius: 0.75
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -181,3 +181,14 @@ MonoBehaviour:
   defaultDistanceToGetAway: 50
   defaultWalkSpeed: 3.5
   defaultRunSpeed: 7
+  barksWhenNormal:
+  - Hello!
+  - G'day!
+  - hey.
+  - Wassup?
+  barksWhenScared:
+  - GET OFF ME!
+  - This is not the best moment!
+  - I don't want to talk to you!!!
+  barkPrefab: {fileID: 8574316762750240239, guid: de71f6bf1655f9420bdbce59bd0927b4, type: 3}
+  barkSpawnOffset: {x: 0, y: 2, z: 0}
