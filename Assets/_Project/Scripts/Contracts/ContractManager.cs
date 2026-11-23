@@ -13,7 +13,7 @@ public class ContractManager : MonoBehaviour
     //List to store new created Scriptable Object Contracts. Is used for selecting contracts.
     public List<ContractData> availableContracts;
     public int contractIndex = 0;
-    public ContractState state = ContractState.None;
+    public ContractState state;
 
     [Header("UI ELEMENTS FOR TESTING")]
     public TextMeshProUGUI contractStateText;
@@ -32,6 +32,9 @@ public class ContractManager : MonoBehaviour
     {
         //Check if somehow tries to change to same state
         if (newState == state) return;
+
+        //Updates also the variable that holds state
+        state = newState;
 
         switch (newState)
         {
@@ -53,7 +56,7 @@ public class ContractManager : MonoBehaviour
         targetTraits.text = "Traits: ";
         for(int i= 0; i <= targetInfoData.traits.Count - 1; i++)
         {
-            targetTraits.text += targetInfoData.traits[i] + " ";
+            targetTraits.text += targetInfoData.traits[i].traitName + " ";
           
         }
         targetHint.text = "Hints: " + targetInfoData.hintText;
@@ -112,5 +115,10 @@ public class ContractManager : MonoBehaviour
     public void SetContractStateNone()
     {
         SwitchContractState(ContractState.None);
+    }
+    //Getter
+    public ContractState GetCurrentContractState()
+    {
+        return state;
     }
 }
