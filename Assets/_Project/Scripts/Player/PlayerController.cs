@@ -1,0 +1,202 @@
+using Unity.Jobs;
+using UnityEditor.ShaderGraph.Internal;
+using UnityEngine;
+//using UnityEngine.Rendering.Universal.Internal;
+[RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(InputHandler))]
+
+public class PlayerController : MonoBehaviour
+{
+    //set values for player walk and run speeds
+    [Header("Movement speed settings")]
+    [SerializeField] private float walkSpeed = 4.0f;
+    [SerializeField] private float runSpeed = 9.0f;
+
+    //set values for player crouch system
+    [Header("Crouch settings")]
+
+    [SerializeField] private float crouchSpeed = 2.0f;
+    [SerializeField] private float crouchHeight = 1.0f;
+    [SerializeField] private float standingHeight;
+    [SerializeField] private bool isCrouching = false;
+
+    //which layers to detect for CanStandUp function
+    [SerializeField] private LayerMask ceilingCheckMask = ~0;
+    private Vector3 standingCenter;
+    private readonly Collider[] ceilingHits = new Collider[8];
+
+    //set values for stamina system
+    [Header("Stamina settings")]
+    [SerializeField] private float maxStamina = 100.0f;
+    [SerializeField] private float staminaDrainPerSecond = 10.0f;
+    [SerializeField] private float staminaRecoveryPerSecond = 5.0f;
+    [SerializeField] private float stamina = 100.0f;
+    [SerializeField] private bool exhausted = false;
+
+
+    [Header("Jump settings")]
+    //set values for jump force and gravity 
+    [SerializeField] private float jumpForce = 8.0f;
+    [SerializeField] private float gravity = 20.0f;
+
+
+    private Vector3 standingCameraLocalPosition;
+    private Vector3 cameraTransitionVelocity;
+
+    private CharacterController characterController;
+    private InputHandler inputHandler;
+    private bool jumpRequested;
+    private float currentMoveSpeed;
+    private Vector3 moveDirection = Vector3.zero;
+
+
+    private void Awake()
+    {
+        characterController = GetComponent<CharacterController>();
+        inputHandler = GetComponent<InputHandler>();
+        //get characterController height and center for crouch purposes
+        standingHeight = characterController.height;
+        standingCenter = characterController.center;
+        //initialize values just in case weird awakes
+        currentMoveSpeed = walkSpeed;
+        stamina = maxStamina;
+
+
+    }
+
+    private void OnEnable()
+    {
+        inputHandler.JumpRequested += OnJumpRequested;
+    }
+    private void OnDisable()
+    {
+        inputHandler.JumpRequested -= OnJumpRequested;
+    }
+
+    void Update()
+    {
+        if (!characterController.isGrounded)
+        {
+            jumpRequested = false;
+        }
+        if (exhausted && stamina >= 20.0f)
+        {
+            exhausted = false;
+        }
+
+
+        //set movement type based on input, priority crouch > sprint > walk
+        if (inputHandler.IsCrouching)
+        {
+            Crouch();
+
+        } else if (!isCrouching || CanStandUp() )
+        {
+            StandUp();
+        }
+
+        if (!isCrouching && inputHandler.IsSprinting && !exhausted)
+        {
+            currentMoveSpeed = runSpeed;
+            stamina -= staminaDrainPerSecond*Time.deltaTime;
+            //if player sprints to 0 stamina, set exhaust flag which locks sprinting until stamina >= 20 
+            if (stamina <= 0.1f)
+            {
+                exhausted = true;
+            }
+        }
+        else
+        {
+            currentMoveSpeed = walkSpeed;
+            stamina += staminaRecoveryPerSecond * Time.deltaTime;
+        }
+        stamina = Mathf.Clamp(stamina, 0.0f, maxStamina);
+
+        HandleMovement(inputHandler.Move);
+    }
+    private void HandleMovement(Vector2 moveInput)
+    {
+        Vector3 forward = transform.TransformDirection(Vector3.forward);
+        Vector3 right = transform.TransformDirection(Vector3.right);
+
+        float oldY = moveDirection.y;
+
+        Vector2 newSpeed = new (moveInput.y * currentMoveSpeed, moveInput.x * currentMoveSpeed);
+
+        moveDirection = (forward * newSpeed.x) + (right * newSpeed.y);
+
+        moveDirection.y = (jumpRequested && characterController.isGrounded ? jumpForce : oldY);
+
+        //while player airborne, apply gravity
+        if (!characterController.isGrounded)
+        {
+            moveDirection.y -= gravity * Time.deltaTime;
+        }
+
+        characterController.Move(moveDirection*Time.deltaTime);
+    }
+
+    private void Crouch()
+    {
+        if (isCrouching)
+        {
+            //early return save compute
+            return;
+        }
+
+        isCrouching = true;
+        currentMoveSpeed = crouchSpeed;
+
+
+
+        characterController.height = crouchHeight;
+        characterController.center = standingCenter - Vector3.up * ((standingHeight - crouchHeight) * 0.5f);
+    }
+    private void StandUp()
+    {
+        if (!isCrouching)
+        {
+            //early return save compute
+            return;
+        }
+
+        isCrouching = false;
+        currentMoveSpeed = walkSpeed;
+        characterController.height = standingHeight;
+        characterController.center = standingCenter;
+
+    }
+    private bool CanStandUp()
+    {
+        float radius = characterController.radius;
+        float halfHeight = standingHeight * 0.5f;
+
+        Vector3 standingWorldCenter = transform.TransformPoint(standingCenter);
+        Vector3 bottom = standingWorldCenter - transform.up * (halfHeight - radius);
+        Vector3 top = standingWorldCenter + transform.up * (halfHeight - radius);
+
+        int hitCount = Physics.OverlapCapsuleNonAlloc(
+            bottom,
+            top,
+            radius,
+            ceilingHits,
+            ceilingCheckMask,
+            QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < hitCount; i++)
+        {
+            Collider hit = ceilingHits[i];
+            //ignore hits of player or playerChild
+            if (hit == characterController || hit.transform.IsChildOf(transform))
+            {
+                continue;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    private void OnJumpRequested ()
+    {
+        jumpRequested = true;
+    }
+}
