@@ -1,7 +1,4 @@
-using Unity.Jobs;
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
-//using UnityEngine.Rendering.Universal.Internal;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(InputHandler))]
 
@@ -17,11 +14,11 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private float crouchSpeed = 2.0f;
     [SerializeField] private float crouchHeight = 1.0f;
-    [SerializeField] private float standingHeight;
-    [SerializeField] private bool isCrouching = false;
-
     //which layers to detect for CanStandUp function
     [SerializeField] private LayerMask ceilingCheckMask = ~0;
+
+    private bool isCrouching = false;
+    private float standingHeight;
     private Vector3 standingCenter;
     private readonly Collider[] ceilingHits = new Collider[8];
 
@@ -38,10 +35,6 @@ public class PlayerController : MonoBehaviour
     //set values for jump force and gravity 
     [SerializeField] private float jumpForce = 8.0f;
     [SerializeField] private float gravity = 20.0f;
-
-
-    private Vector3 standingCameraLocalPosition;
-    private Vector3 cameraTransitionVelocity;
 
     private CharacterController characterController;
     private InputHandler inputHandler;

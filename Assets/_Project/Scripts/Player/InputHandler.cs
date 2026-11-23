@@ -4,7 +4,11 @@ using UnityEngine.InputSystem;
 
 public class InputHandler : MonoBehaviour
 {
-    private InputAction moveAction, sprintAction, jumpAction, crouchAction;
+    //declare used actions from inputSystem
+    private InputAction moveAction;
+    private InputAction sprintAction;
+    private InputAction jumpAction;
+    private InputAction crouchAction;
 
     public Vector2 Move => moveAction.ReadValue<Vector2>();
 
@@ -12,7 +16,7 @@ public class InputHandler : MonoBehaviour
     public bool IsSprinting => sprintAction.IsPressed();
     public bool IsCrouching => crouchAction.IsPressed();
 
-    //get mouse position
+    //get mouse movement for camera view
     public Vector2 MouseDelta
     {
         get
@@ -25,6 +29,7 @@ public class InputHandler : MonoBehaviour
 
     private void Awake()
     {
+        //set declared actions from inputSystem
         moveAction = InputSystem.actions.FindAction("Move");
         sprintAction = InputSystem.actions.FindAction("Sprint");
         jumpAction = InputSystem.actions.FindAction("Jump");
@@ -33,6 +38,7 @@ public class InputHandler : MonoBehaviour
 
     private void OnEnable()
     {
+        //subscribe to actions on script run
         moveAction.Enable();
         sprintAction.Enable();
         jumpAction.Enable();
@@ -43,6 +49,7 @@ public class InputHandler : MonoBehaviour
 
     private void OnDisable()
     {
+        //unsubscribe from actions on script stop
         jumpAction.performed -= OnJumpPerformed;
 
         moveAction.Disable();
@@ -55,9 +62,5 @@ public class InputHandler : MonoBehaviour
     private void OnJumpPerformed(InputAction.CallbackContext context)
     {
         JumpRequested?.Invoke();
-    }
-
-    private void Update()
-    {   
     }
 }

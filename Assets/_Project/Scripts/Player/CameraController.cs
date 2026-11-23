@@ -1,10 +1,8 @@
 using UnityEngine;
 
-[RequireComponent(typeof(InputHandler))]
-
 public class CameraController : MonoBehaviour
 {
-    private Camera playerCamera;
+    //private Camera playerCamera;
     private InputHandler inputHandler;
     private Transform playerTransform;
     private CharacterController characterController;
@@ -28,8 +26,6 @@ public class CameraController : MonoBehaviour
         characterController = GetComponentInParent<CharacterController>();
 
         playerTransform = characterController.transform;
-        playerCamera = GetComponentInChildren<Camera>();
-
         standingHeight = characterController.height;
         standingLocalPosition = transform.localPosition;
 
