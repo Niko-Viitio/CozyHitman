@@ -1,0 +1,104 @@
+# Player Interaction System
+
+## Overview
+
+The basic interaction system detects the nearest collider in front of the
+camera and triggers an action when the player presses E.
+
+Objects provide their own prompt and interaction behaviour through
+IInteractable.
+
+The system currently includes raycast detection, interaction prompts and
+E-key input. Item pickup, inventory integration and equipment are planned
+as follow-up work.
+
+## Components
+
+- IInteractable defines InteractionPrompt and Interact().
+- PlayerInteractor detects objects and handles E-key input.
+- InteractionPromptUI displays the current prompt using TextMesh Pro.
+- InteractionTestButton provides a working toggle example.
+
+Interaction scripts are in Assets/_Project/Scripts/Player/Interaction.
+The prompt UI script is in Assets/_Project/Scripts/UI.
+
+## Player setup
+
+1. Add PlayerInteractor to the player or camera object.
+2. Assign the player's camera to Interaction Camera.
+3. Set Interaction Range. The default is 2.5 metres.
+4. Set Interaction Mask to include both interactable objects and obstacles.
+
+The ray starts at the camera's near clipping plane and passes through the
+centre of the screen.
+
+Only the nearest collider is checked. A wall blocks interaction when its
+layer is included in Interaction Mask.
+
+Trigger colliders are ignored.
+
+## Creating an interactable object
+
+Add a collider with Is Trigger disabled. Add a MonoBehaviour that implements
+IInteractable to the collider's object or one of its parents.
+
+Example:
+
+```csharp
+using UnityEngine;
+
+public class ExampleInteractable : MonoBehaviour, IInteractable
+{
+    public string InteractionPrompt => "E - Use";
+
+    public void Interact()
+    {
+        Debug.Log("Object used.", this);
+    }
+}
+```
+
+Keep the component enabled and its GameObject active. Use one
+IInteractable implementation per object hierarchy to avoid ambiguity.
+
+InteractionPrompt may change with the object's state. The system refreshes
+it every frame and immediately after an interaction.
+
+## Prompt UI setup
+
+1. Create a TextMeshPro UI text object inside a Canvas.
+2. Add InteractionPromptUI to an active UI object.
+3. Assign PlayerInteractor to its Interactor field.
+4. Assign the text component to Prompt Text.
+
+The UI reads CurrentPrompt when enabled and listens to PromptChanged.
+The prompt clears when no valid target is detected, interaction is paused
+with Time.timeScale = 0, or PlayerInteractor is disabled.
+
+## Input
+
+PlayerInteractor currently reads Keyboard.current.eKey through Unity's
+Input System. E is hard-coded in this first version.
+
+The Game view must have keyboard focus when testing in the Unity Editor.
+
+## Testing
+
+A working setup is available in Sandbox_Julia.
+
+- Look at InteractionTestCube and press E to toggle its colour.
+- The prompt changes between Turn on and Turn off.
+- Move the cube away from the centre of the view to clear the prompt.
+- Move it beyond Interaction Range to prevent interaction.
+- Enable InteractionBlocker between the camera and the cube to test
+  wall blocking.
+
+Use your own sandbox for development and testing.
+
+## Integration
+
+Implement IInteractable on doors, buttons, items or vehicle entry points.
+Call the relevant system from Interact().
+
+Interacting components currently receive no player or inventory argument.
+Inventory pickup and equipment integration will be added in follow-up work.
