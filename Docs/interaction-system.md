@@ -102,3 +102,30 @@ Call the relevant system from Interact().
 
 Interacting components currently receive no player or inventory argument.
 Inventory pickup and equipment integration will be added in follow-up work.
+
+## Item pickup and inventory
+
+- Add ItemPickup to a world object with a Collider.
+- Assign its InventoryItem asset to the Item field.
+- Assign the player's PlayerInventory to the Inventory field
+  on PlayerInteractor.
+- Connect InteractionPromptUI to PlayerInteractor and its TMP text.
+
+Looking at an item within interaction range shows
+"E — Pick up [item name]". Pressing E adds it to the first
+free inventory slot and removes the world object only on success.
+
+If the inventory is full, the object stays in the world and
+"Inventory is full" appears for two seconds.
+
+Pickup is blocked by distance and intervening colliders.
+
+### Implementing interactable objects
+
+IInteractable is declared in Interaction.cs.
+Its interaction method is now:
+
+    void Interact(PlayerInteractor interactor);
+
+Existing implementations must use this signature.
+The interactor provides access to Inventory and ShowFeedback().
