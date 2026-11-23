@@ -7,10 +7,34 @@ public class PlayerInteractor : MonoBehaviour
     [SerializeField] private Camera interactionCamera;
     [SerializeField, Min(0.1f)] private float interactionRange = 2.5f;
     [SerializeField] private LayerMask interactionMask = ~0;
+    [SerializeField] private PlayerInventory inventory;
+
+    public PlayerInventory Inventory => inventory;
 
     public event Action<string> PromptChanged;
 
     public string CurrentPrompt { get; private set; } = "";
+
+    private string feedbackMessage = "";
+    private float feedbackUntil;
+
+    public void ShowFeedback(string message, float duration = 2f)
+    {
+        feedbackMessage = message;
+        feedbackUntil = Time.unscaledTime + duration;
+        SetPrompt(message);
+    }
+
+    private void UpdatePromptForTarget(IInteractable target)
+    {
+        if (Time.unscaledTime < feedbackUntil)
+        {
+            SetPrompt(feedbackMessage);
+            return;
+        }
+
+        SetPrompt(target != null ? target.InteractionPrompt : "");
+    }
 
     private void Update()
     {
@@ -21,7 +45,7 @@ public class PlayerInteractor : MonoBehaviour
         }
 
         IInteractable target = FindTarget();
-        SetPrompt(target != null ? target.InteractionPrompt : "");
+        UpdatePromptForTarget(target);
 
         Keyboard keyboard = Keyboard.current;
 
@@ -29,7 +53,7 @@ public class PlayerInteractor : MonoBehaviour
             keyboard != null &&
             keyboard.eKey.wasPressedThisFrame)
         {
-            target.Interact();
+            target.Interact(this);
 
             target = FindTarget();
             SetPrompt(target != null ? target.InteractionPrompt : "");
@@ -82,6 +106,7 @@ public class PlayerInteractor : MonoBehaviour
 
     private void OnDisable()
     {
+        feedbackUntil = 0f;
         SetPrompt("");
     }
 }

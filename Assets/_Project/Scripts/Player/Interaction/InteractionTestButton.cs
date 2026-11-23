@@ -18,7 +18,7 @@ public class InteractionTestButton : MonoBehaviour, IInteractable
         propertyBlock = new MaterialPropertyBlock();
     }
 
-    public void Interact()
+        public void Interact(PlayerInteractor interactor)
     {
         isActive = !isActive;
 
