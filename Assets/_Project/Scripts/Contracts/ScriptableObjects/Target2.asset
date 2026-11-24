@@ -15,7 +15,7 @@ MonoBehaviour:
   targetName: Doggerson
   photo: {fileID: 0}
   traits:
-  - Werewolf
+  - {fileID: 11400000, guid: d1db9eb446de2414783813fbd1a943a7, type: 2}
   hintText: During full moon, transforms
   baseFee: 20
   bonus: 100
