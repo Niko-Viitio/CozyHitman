@@ -129,3 +129,25 @@ Its interaction method is now:
 
 Existing implementations must use this signature.
 The interactor provides access to Inventory and ShowFeedback().
+
+## Held item display
+
+InventoryItem has an optional HeldItemPrefab reference.
+
+HeldItemDisplay listens to PlayerInventory.SelectedItemChanged
+and creates the selected item's prefab under an attachment point.
+The previous model is removed when the selection changes.
+
+An empty slot, an item without a held prefab, or removal of the
+selected item clears the displayed model.
+
+Setup:
+- Add HeldItemDisplay to the player's camera.
+- Assign PlayerInventory and an attachment Transform.
+- Assign held prefabs in the InventoryItem assets.
+- Held prefabs should contain visual components only, without
+  colliders, rigidbodies or pickup scripts.
+
+Sandbox_Julia includes HeldBottle and HeldBrick placeholder
+prefabs for testing. Item use and hand animations are not
+implemented in this task.
