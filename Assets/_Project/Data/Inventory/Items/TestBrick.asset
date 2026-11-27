@@ -15,3 +15,4 @@ MonoBehaviour:
   displayName: Brick
   icon: {fileID: 21300000, guid: 8b4b72a6f02934543a260ad8fc76a411, type: 3}
   category: 0
+  heldItemPrefab: {fileID: 5013415511724786921, guid: ce823cf609d2cac4aa32f2437d11fbe5, type: 3}
