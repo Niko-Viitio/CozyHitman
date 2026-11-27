@@ -130,6 +130,28 @@ Its interaction method is now:
 Existing implementations must use this signature.
 The interactor provides access to Inventory and ShowFeedback().
 
+
+## Interactable door
+
+InteractableDoor implements IInteractable.
+Pressing E toggles the door between open and closed states.
+The prompt changes between "E — Open door" and "E — Close door".
+
+The door rotates smoothly around a hinge Transform.
+Open Angle and Rotation Speed are configurable.
+
+Prefab hierarchy:
+- TestDoor: InteractableDoor component
+  - Hinge: pivot at the edge of the door
+    - DoorPanel: mesh and non-trigger BoxCollider
+
+Assign Hinge to the component's Hinge field.
+Interaction requires aiming at the door panel and respects
+PlayerInteractor's range and blocking colliders.
+
+Tested in Sandbox_Julia: opening, closing, prompt updates,
+interaction range and wall blocking.
+
 ## Held item display
 
 InventoryItem has an optional HeldItemPrefab reference.
@@ -151,3 +173,4 @@ Setup:
 Sandbox_Julia includes HeldBottle and HeldBrick placeholder
 prefabs for testing. Item use and hand animations are not
 implemented in this task.
+
