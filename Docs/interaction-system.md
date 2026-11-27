@@ -102,3 +102,75 @@ Call the relevant system from Interact().
 
 Interacting components currently receive no player or inventory argument.
 Inventory pickup and equipment integration will be added in follow-up work.
+
+## Item pickup and inventory
+
+- Add ItemPickup to a world object with a Collider.
+- Assign its InventoryItem asset to the Item field.
+- Assign the player's PlayerInventory to the Inventory field
+  on PlayerInteractor.
+- Connect InteractionPromptUI to PlayerInteractor and its TMP text.
+
+Looking at an item within interaction range shows
+"E — Pick up [item name]". Pressing E adds it to the first
+free inventory slot and removes the world object only on success.
+
+If the inventory is full, the object stays in the world and
+"Inventory is full" appears for two seconds.
+
+Pickup is blocked by distance and intervening colliders.
+
+### Implementing interactable objects
+
+IInteractable is declared in Interaction.cs.
+Its interaction method is now:
+
+    void Interact(PlayerInteractor interactor);
+
+Existing implementations must use this signature.
+The interactor provides access to Inventory and ShowFeedback().
+
+
+## Interactable door
+
+InteractableDoor implements IInteractable.
+Pressing E toggles the door between open and closed states.
+The prompt changes between "E — Open door" and "E — Close door".
+
+The door rotates smoothly around a hinge Transform.
+Open Angle and Rotation Speed are configurable.
+
+Prefab hierarchy:
+- TestDoor: InteractableDoor component
+  - Hinge: pivot at the edge of the door
+    - DoorPanel: mesh and non-trigger BoxCollider
+
+Assign Hinge to the component's Hinge field.
+Interaction requires aiming at the door panel and respects
+PlayerInteractor's range and blocking colliders.
+
+Tested in Sandbox_Julia: opening, closing, prompt updates,
+interaction range and wall blocking.
+
+## Held item display
+
+InventoryItem has an optional HeldItemPrefab reference.
+
+HeldItemDisplay listens to PlayerInventory.SelectedItemChanged
+and creates the selected item's prefab under an attachment point.
+The previous model is removed when the selection changes.
+
+An empty slot, an item without a held prefab, or removal of the
+selected item clears the displayed model.
+
+Setup:
+- Add HeldItemDisplay to the player's camera.
+- Assign PlayerInventory and an attachment Transform.
+- Assign held prefabs in the InventoryItem assets.
+- Held prefabs should contain visual components only, without
+  colliders, rigidbodies or pickup scripts.
+
+Sandbox_Julia includes HeldBottle and HeldBrick placeholder
+prefabs for testing. Item use and hand animations are not
+implemented in this task.
+

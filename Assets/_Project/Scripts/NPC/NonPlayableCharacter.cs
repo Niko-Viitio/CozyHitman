@@ -1,0 +1,160 @@
+using System.Collections.Generic;
+using JetBrains.Annotations;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace NPC
+{
+    [RequireComponent(typeof(NavMeshAgent))]
+    public class NonPlayableCharacter : MonoBehaviour, IInteractable
+    {
+        private NavMeshAgent navAgent;
+        private Persona persona;
+        private BehaviorManager behavior;
+        
+        [SerializeField] private float defaultDistanceToGetAway = 50f;
+        [SerializeField] private float defaultWalkSpeed = 3.5f; 
+        [SerializeField] private float defaultRunSpeed = 7f;
+        
+        // TODO: THESE SHOULD BE REPLACED LATER CUZ HARDCODED LISTS SUCK
+        [SerializeField] private List<string> barksWhenNormal = new();
+        [SerializeField] private List<string> barksWhenScared = new();
+        [SerializeField] private Bark barkPrefab;
+        [SerializeField] private Vector3 barkSpawnOffset;
+        private Bark currentBark = null;
+        
+        public string InteractionPrompt { get; } = "";
+
+        private void Awake()
+        {
+            navAgent = GetComponent<NavMeshAgent>();
+            persona ??= new(this);
+            behavior ??= new(this, 4, true);
+        }
+
+        private void Start()
+        {
+            navAgent.destination = Vector3.zero;
+            ApplyCurrentTask();
+        }
+
+        private void Update()
+        {
+            UpdateNavAgentDestination();
+            TryStartNextTask();
+        }
+
+        private void ApplyCurrentTask()
+        {
+            if (behavior.GetCurrentTask() is DespawnTask)
+            {
+                Destroy(gameObject); return;
+            }
+            UpdateNavAgentDestination();
+            if (behavior.GetCurrentTask() is EvadeTask)
+            {
+                SwitchToRun();
+            }
+            else
+            {
+                SwitchToWalk();
+            }
+        }
+        
+        private bool TryStartNextTask(bool force = false)
+        {
+            if (behavior.TryStartNextTask(this, force))
+            {
+                ApplyCurrentTask();
+                return true;
+            }
+
+            return false;
+        }
+
+        private void UpdateNavAgentDestination()
+        {
+            Vector3 newDestination = behavior.GetCurrentTask()?.GetMovementPoint(this) ?? navAgent.destination;
+            if (navAgent.destination != newDestination) navAgent.destination = newDestination;
+        }
+        
+        public void ApplyPersona(Persona newPersona)
+        {
+            persona = newPersona;
+            persona.Apply(this);
+        }
+
+        public void Scare(Vector3 scarePoint, float? distanceToGetAway = null)
+        {
+            behavior.Scare(scarePoint, distanceToGetAway ?? defaultDistanceToGetAway);
+            behavior.AddTask(new DespawnTask());
+            ApplyCurrentTask();
+        }
+
+        public void Scare(GameObject scareObject, float? distanceToGetAway = null)
+        {
+            behavior.Scare(scareObject, distanceToGetAway ?? defaultDistanceToGetAway);
+            behavior.AddTask(new DespawnTask());
+            ApplyCurrentTask();
+        }
+
+        public void Scare(Transform scareObjectTransform, float? distanceToGetAway = null)
+        {
+            behavior.Scare(scareObjectTransform, distanceToGetAway ?? defaultDistanceToGetAway);
+            behavior.AddTask(new DespawnTask());
+            ApplyCurrentTask();
+        }
+
+        public void SwitchToRun()
+        {
+            navAgent.speed = defaultRunSpeed;
+        }
+
+        public void SwitchToWalk()
+        {
+            navAgent.speed = defaultWalkSpeed;
+        }
+
+        public List<Task> GetTasks()
+        {
+            return behavior.GetTasks();
+        }
+
+        [CanBeNull]
+        public Task GetCurrentTask()
+        {
+            return behavior.GetCurrentTask();
+        }
+
+        public void SetNavMeshAgentAvoidancePriority(int priority)
+        {
+            navAgent.avoidancePriority = priority;
+        }
+        public void Interact(PlayerInteractor interactor)
+        {
+            if (!currentBark) CreateBark();
+        }
+
+        private void CreateBark()
+        {
+            Bark bark = Instantiate(barkPrefab, transform.position + barkSpawnOffset, Quaternion.identity);
+            List<string> stringsBank = new();
+            switch (behavior.GetEmotionalState())
+            {
+                case BehaviorManager.EmotionalState.Normal:
+                    stringsBank = barksWhenNormal;
+                    break;
+                case BehaviorManager.EmotionalState.Scared:
+                    stringsBank = barksWhenScared;
+                    break;
+            }
+            if (stringsBank.Count > 0)
+            {
+                string text = stringsBank[Random.Range(0, stringsBank.Count)];
+                barkPrefab.SetText(text);
+            }
+            bark.transform.parent = transform;
+            currentBark = bark;
+        }
+    }
+}

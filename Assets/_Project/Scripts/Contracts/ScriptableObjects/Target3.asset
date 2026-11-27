@@ -15,7 +15,7 @@ MonoBehaviour:
   targetName: Zombifier
   photo: {fileID: 0}
   traits:
-  - Missing a hand
+  - {fileID: 11400000, guid: 4b0b5b272269ebf4a85a78ad70ec734f, type: 2}
   hintText: Hangs around the graveyard
   baseFee: 3
   bonus: 500

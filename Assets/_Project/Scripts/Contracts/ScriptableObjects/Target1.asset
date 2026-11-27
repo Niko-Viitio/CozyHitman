@@ -15,8 +15,8 @@ MonoBehaviour:
   targetName: TestTarget
   photo: {fileID: 0}
   traits:
-  - Limp
-  - Walks slow
+  - {fileID: 11400000, guid: 4b0b5b272269ebf4a85a78ad70ec734f, type: 2}
+  - {fileID: 11400000, guid: 1532e35e354e41e42a31c017d07c9136, type: 2}
   hintText: Usually drinks at the pub
   baseFee: 50
   bonus: 100
