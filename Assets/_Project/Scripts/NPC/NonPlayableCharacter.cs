@@ -74,6 +74,9 @@ namespace NPC
 
         private void UpdateNavAgentDestination()
         {
+            if (!navAgent) return;
+            if (!navAgent.isActiveAndEnabled) return;
+            if (!navAgent.isOnNavMesh) return;
             Vector3 newDestination = behavior.GetCurrentTask()?.GetMovementPoint(this) ?? navAgent.destination;
             if (navAgent.destination != newDestination) navAgent.destination = newDestination;
         }

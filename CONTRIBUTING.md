@@ -69,7 +69,7 @@ When you add the first real file to a folder, delete its `.gitkeep`.
 
 ## Assets and repository size (no Git LFS storage)
 - Commit only exported assets (.fbx, .png). Keep source files (.blend, .psd) on the shared drive
-- Use compressed audio (.ogg), not .wav
+- Use uncompressed audio (.wav), not .ogg. Unity compresses audio on import, so .ogg would get compressed twice
 - No single file over 50 MB. Ask Jimi first
 - Try Asset Store packs in a separate test project first. Import only what you use, into Assets/Plugins
 - TextMesh Pro is already in the project (`Assets/TextMesh Pro/`). Don't click "Import TMP Essentials" again,
