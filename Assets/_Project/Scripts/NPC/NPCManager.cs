@@ -31,10 +31,11 @@ namespace NPC
 
         private void RemoveDestroyedInstances()
         {
-            for (int i = 0; i < instances.Count; i++)
+            for (int i = 0; i < instances.Count; )
             {
                 NonPlayableCharacter npc = instances[i];
                 if (!npc) Remove(npc);
+                else i++;
             }
         }
         
