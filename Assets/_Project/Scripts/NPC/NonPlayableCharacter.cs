@@ -6,7 +6,7 @@ using UnityEngine.AI;
 namespace NPC
 {
     [RequireComponent(typeof(NavMeshAgent))]
-    public class NonPlayableCharacter : MonoBehaviour, IInteractable
+    public class NonPlayableCharacter : MonoBehaviour, IInteractable, IDamageable
     {
         private NavMeshAgent navAgent;
         private Persona persona;
@@ -25,11 +25,18 @@ namespace NPC
         
         public string InteractionPrompt { get; } = "";
 
+        [SerializeField] private float health = 100f;
+        public event System.Action HasDied;
+
         private void Awake()
         {
             navAgent = GetComponent<NavMeshAgent>();
             persona ??= new(this);
             behavior ??= new(this, 4, true);
+            HasDied += () =>
+            {
+                Destroy(gameObject);
+            };
         }
 
         private void Start()
@@ -158,6 +165,14 @@ namespace NPC
             }
             bark.transform.parent = transform;
             currentBark = bark;
+        }
+        public void TakeDamage(float amount)
+        {
+            health -= amount;
+            if (health <= 0)
+            {
+                HasDied?.Invoke();
+            }
         }
     }
 }

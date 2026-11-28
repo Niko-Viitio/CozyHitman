@@ -48,6 +48,7 @@ namespace NPC
                 if (character)
                 {
                     selectedNPC = character;
+                    character.TakeDamage(40f);
                 }
                 else
                 {
