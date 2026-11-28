@@ -87,22 +87,25 @@ namespace NPC
             persona.Apply(this);
         }
 
-        public void Scare(Vector3 scarePoint, float? distanceToGetAway = null)
+        public void Scare(Vector3 scarePoint, float? distanceToGetAway = null, bool overwritesCurrentScare = false)
         {
+            if (behavior.GetEmotionalState() == BehaviorManager.EmotionalState.Scared && !overwritesCurrentScare) return;
             behavior.Scare(scarePoint, distanceToGetAway ?? defaultDistanceToGetAway);
             behavior.AddTask(new DespawnTask());
             ApplyCurrentTask();
         }
 
-        public void Scare(GameObject scareObject, float? distanceToGetAway = null)
+        public void Scare(GameObject scareObject, float? distanceToGetAway = null, bool overwritesCurrentScare = false)
         {
+            if (behavior.GetEmotionalState() == BehaviorManager.EmotionalState.Scared && !overwritesCurrentScare) return;
             behavior.Scare(scareObject, distanceToGetAway ?? defaultDistanceToGetAway);
             behavior.AddTask(new DespawnTask());
             ApplyCurrentTask();
         }
 
-        public void Scare(Transform scareObjectTransform, float? distanceToGetAway = null)
+        public void Scare(Transform scareObjectTransform, float? distanceToGetAway = null, bool overwritesCurrentScare = false)
         {
+            if (behavior.GetEmotionalState() == BehaviorManager.EmotionalState.Scared && !overwritesCurrentScare) return;
             behavior.Scare(scareObjectTransform, distanceToGetAway ?? defaultDistanceToGetAway);
             behavior.AddTask(new DespawnTask());
             ApplyCurrentTask();
