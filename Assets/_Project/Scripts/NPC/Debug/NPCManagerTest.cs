@@ -50,17 +50,13 @@ namespace NPC
                     selectedNPC = character;
                     character.TakeDamage(40f);
                 }
-                else
+                
+                Vector3 scarePoint = hit.point; // scare point should be position of a gun that made that shot
+                foreach (NonPlayableCharacter npc in npcManager.GetAllInstances())
                 {
-                    Vector3 scarePoint = hit.point;
-
-                    foreach (NonPlayableCharacter npc in npcManager.GetAllInstances())
-                    {
-                        npc.Scare(scarePoint);
-                    }
-                    
-                    Debug.Log($"Scared all NPCs on {scarePoint}");
+                    npc.Scare(scarePoint);
                 }
+                Debug.Log($"Scared all NPCs on {scarePoint}");
             }
         }
 
