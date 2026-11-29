@@ -7,20 +7,6 @@ public class VehicleConfig : ScriptableObject
     [Tooltip("Top speed forward in m/s. 30 m/s = 108 km/h.")]
     [Min(0.1f)] public float maxSpeed = 30f;
 
-    [Header("Suspension")]
-    [Tooltip("Spring length at rest (m): from the wheel point down to the wheel centre.")]
-    [Min(0f)] public float restLength = 0.4f;
-
-    [Tooltip("Wheel radius (m).")]
-    [Min(0.01f)] public float wheelRadius = 0.35f;
-
-    [Tooltip("Spring stiffness per wheel, in newtons per metre of compression.")]
-    [Min(0f)] public float springStrength = 30000f;
-
-    [Tooltip("Damping per wheel, in newtons per m/s. Stops bouncing.")]
-    [Min(0f)] public float damperStrength = 2500f;
-
-    [Header("Acceleration")]
     [Tooltip("Acceleration at full throttle from standstill (m/s²).")]
     [Min(0f)] public float acceleration = 12f;
 
@@ -35,5 +21,38 @@ public class VehicleConfig : ScriptableObject
 
     [Tooltip("Acceleration multiplier. X = speed / maxSpeed (0..1), Y = multiplier (0..1).")]
     public AnimationCurve accelerationBySpeed = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
+
+    [Header("Steering")]
+    [Tooltip("Maximum turning speed (degrees per second).")]
+    [Min(0f)] public float turnRate = 120f;
+
+    [Tooltip("Turn rate multiplier. X = speed / maxSpeed (0..1), Y = multiplier.")]
+    public AnimationCurve turnRateBySpeed = AnimationCurve.Linear(0f, 1f, 1f, 0.5f);
+
+    [Tooltip("Below this speed (m/s) steering fades out, so the car can't spin on the spot.")]
+    [Min(0.01f)] public float fullSteerSpeed = 4f;
+
+    [Tooltip("How quickly turning reaches its target. Higher = snappier.")]
+    [Min(0f)] public float steerResponse = 8f;
+
+    [Header("Grip")]
+    [Tooltip("How quickly sideways sliding is removed (per second). Higher = more grip.")]
+    [Min(0f)] public float sidewaysGrip = 12f;
+
+    [Tooltip("Sideways grip while the handbrake is held. Lower = longer drifts.")]
+    [Min(0f)] public float handbrakeGrip = 1.5f;
+
+    [Header("Suspension")]
+    [Tooltip("Spring length at rest (m): from the wheel point down to the wheel centre.")]
+    [Min(0f)] public float restLength = 0.4f;
+
+    [Tooltip("Wheel radius (m).")]
+    [Min(0.01f)] public float wheelRadius = 0.35f;
+
+    [Tooltip("Spring stiffness per wheel, in newtons per metre of compression.")]
+    [Min(0f)] public float springStrength = 30000f;
+
+    [Tooltip("Damping per wheel, in newtons per m/s. Stops bouncing.")]
+    [Min(0f)] public float damperStrength = 2500f;
 
 }

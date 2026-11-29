@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2580449264046670306}
   - component: {fileID: 717653770357271040}
   - component: {fileID: 227538600220016062}
+  - component: {fileID: 4173798957235921281}
   - component: {fileID: 7942748217393966214}
   - component: {fileID: 8329700144717957316}
   m_Layer: 6
@@ -91,6 +92,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff20207c89b1d384f97eedda1dbdb829, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VehicleDrive
+--- !u!114 &4173798957235921281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165176689539526408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e0e510f131e0c347b22ab9452ef2148, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleSteering
 --- !u!114 &7942748217393966214
 MonoBehaviour:
   m_ObjectHideFlags: 0

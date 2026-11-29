@@ -2,7 +2,8 @@ using UnityEngine;
 
 //---COMPONENTS---
 [RequireComponent (typeof(Rigidbody))]
-[RequireComponent(typeof(VehicleSuspension), typeof(VehicleDrive))]
+[RequireComponent(typeof(VehicleSuspension), typeof(VehicleDrive), typeof(VehicleSteering))]
+
 public class VehicleController : MonoBehaviour
 {
     [Header("Config")]
@@ -18,6 +19,7 @@ public class VehicleController : MonoBehaviour
 
     //---PUBLIC PROPERTIES---
     public float ForwardSpeed {  get; private set; }
+    public float SideWaySpeed { get; private set; }
     public float Speed01 => Mathf.Clamp01(Mathf.Abs(ForwardSpeed) / Config.maxSpeed);
     public bool IsGrounded => suspension.GroundedWheelCount > 0;
 
@@ -27,6 +29,7 @@ public class VehicleController : MonoBehaviour
 
     private VehicleSuspension suspension;
     private VehicleDrive drive;
+    private VehicleSteering steering;
 
     private void Awake()
     {
@@ -35,6 +38,7 @@ public class VehicleController : MonoBehaviour
         InputSource = GetComponent<IVehicleInput>();
         suspension = GetComponent<VehicleSuspension>();
         drive = GetComponent<VehicleDrive>();
+        steering = GetComponent<VehicleSteering>();
 
         if (config == null)
         {
@@ -50,12 +54,14 @@ public class VehicleController : MonoBehaviour
     private void FixedUpdate()
     {
         float dt = Time.fixedDeltaTime;
-        ForwardSpeed = Vector3.Dot(Rb.linearVelocity, transform.forward);
+        ForwardSpeed = Vector3.Dot(Rb.linearVelocity, transform.forward); //The speed that goes along the nose of the car
+        SideWaySpeed = Vector3.Dot(Rb.linearVelocity, transform.right); //The speed that goes across the car
 
         suspension.Tick(dt);
 
         if (!IsGrounded) return;
         drive.Tick(dt);
+        steering.Tick(dt);
     }
 
     private void OnGUI()
@@ -68,6 +74,8 @@ public class VehicleController : MonoBehaviour
         GUI.Label(new Rect(10, 35, 500, 25), $"Grounded wheels: {suspension.GroundedWheelCount}/4");
         //---VEHICLE INPUT---
         GUI.Label(new Rect(10, 60, 500, 25), $"Input: throttle {Throttle:0.00}  steer {Steer:0.00}  handbrake {Handbrake}");
+        //---STEERING---
+        GUI.Label(new Rect(10, 85, 500, 25), $"Sideways: {Vector3.Dot(Rb.linearVelocity, transform.right):0.0} m/s");
     }
 
     private void OnDrawGizmos()
