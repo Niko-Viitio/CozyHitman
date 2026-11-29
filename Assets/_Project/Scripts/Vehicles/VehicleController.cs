@@ -2,6 +2,11 @@ using UnityEngine;
 
 namespace Vehicles
 {
+    /// <summary>
+    /// The car's brain: owns the shared data and runs
+    /// the vehicle parts in a fixed order.
+    /// </summary>
+
     //---COMPONENTS---
     [RequireComponent(typeof(Rigidbody))]
     [RequireComponent(typeof(VehicleSuspension), typeof(VehicleDrive), typeof(VehicleSteering))]
@@ -38,8 +43,8 @@ namespace Vehicles
         private void Awake()
         {
             Rb = GetComponent<Rigidbody>();
-            Rb.interpolation = RigidbodyInterpolation.Interpolate;
-            InputSource = GetComponent<IVehicleInput>();
+            Rb.interpolation = RigidbodyInterpolation.Interpolate; //---SMOOTHS MOVEMENT BETWEEN PHYSICS STEPS---
+            InputSource = GetComponent<IVehicleInput>(); //---ANY IVEHICLEINPUT (PLAYER, AI...) CAN DRIVE---
             suspension = GetComponent<VehicleSuspension>();
             drive = GetComponent<VehicleDrive>();
             steering = GetComponent<VehicleSteering>();
@@ -59,18 +64,24 @@ namespace Vehicles
         private void FixedUpdate()
         {
             float dt = Time.fixedDeltaTime;
-            ForwardSpeed = Vector3.Dot(Rb.linearVelocity, transform.forward); //The speed that goes along the nose of the car
-            SideWaySpeed = Vector3.Dot(Rb.linearVelocity, transform.right); //The speed that goes across the car
+
+            //---SPLITTING VELOCITY INTO ALONG THE NOSE AND ACROSS THE CAR---
+            ForwardSpeed = Vector3.Dot(Rb.linearVelocity, transform.forward); 
+            SideWaySpeed = Vector3.Dot(Rb.linearVelocity, transform.right); 
 
             //---APPLYING ALL THE FORCES IN FIXED UPDATE CAUSE IT IS FOR PHYSICS---
             suspension.Tick(dt);
 
+            //---NO DRIVING, STEERING OR GRIP IN THE AIR---
             if (!IsGrounded) return;
+
+            //---STEERING BEFORE GRIP, SO GRIP ALIGNS THE VELOCITY WITH THE NEW HEADING---
             drive.Tick(dt);
             steering.Tick(dt);
             grip.Tick(dt);
         }
 
+        //---DEBUG TEXT IN THE GAME VIEW WHILE PLAYING---
         private void OnGUI()
         {
             if (!ShowDebug) return;
