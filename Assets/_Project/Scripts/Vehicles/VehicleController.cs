@@ -3,6 +3,7 @@ using UnityEngine;
 //---COMPONENTS---
 [RequireComponent (typeof(Rigidbody))]
 [RequireComponent(typeof(VehicleSuspension), typeof(VehicleDrive), typeof(VehicleSteering))]
+[RequireComponent(typeof(VehicleGrip))]
 
 public class VehicleController : MonoBehaviour
 {
@@ -30,6 +31,7 @@ public class VehicleController : MonoBehaviour
     private VehicleSuspension suspension;
     private VehicleDrive drive;
     private VehicleSteering steering;
+    private VehicleGrip grip;
 
     private void Awake()
     {
@@ -39,6 +41,7 @@ public class VehicleController : MonoBehaviour
         suspension = GetComponent<VehicleSuspension>();
         drive = GetComponent<VehicleDrive>();
         steering = GetComponent<VehicleSteering>();
+        grip = GetComponent<VehicleGrip>();
 
         if (config == null)
         {
@@ -57,11 +60,13 @@ public class VehicleController : MonoBehaviour
         ForwardSpeed = Vector3.Dot(Rb.linearVelocity, transform.forward); //The speed that goes along the nose of the car
         SideWaySpeed = Vector3.Dot(Rb.linearVelocity, transform.right); //The speed that goes across the car
 
+        //---APPLYING ALL THE FORCES IN FIXED UPDATE CAUSE IT IS FOR PHYSICS---
         suspension.Tick(dt);
 
         if (!IsGrounded) return;
         drive.Tick(dt);
         steering.Tick(dt);
+        grip.Tick(dt);
     }
 
     private void OnGUI()
@@ -75,7 +80,7 @@ public class VehicleController : MonoBehaviour
         //---VEHICLE INPUT---
         GUI.Label(new Rect(10, 60, 500, 25), $"Input: throttle {Throttle:0.00}  steer {Steer:0.00}  handbrake {Handbrake}");
         //---STEERING---
-        GUI.Label(new Rect(10, 85, 500, 25), $"Sideways: {Vector3.Dot(Rb.linearVelocity, transform.right):0.0} m/s");
+        GUI.Label(new Rect(10, 85, 500, 25), $"Sideways: {SideWaySpeed:0.0} m/s");
     }
 
     private void OnDrawGizmos()
