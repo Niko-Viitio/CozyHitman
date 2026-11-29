@@ -61,12 +61,12 @@ If current task can be completed (or if `force` flag is on), increases `currentT
 Clears `tasks`.
 ### _public_ `void` AddTask(`Task` task)
 Appends `task` to `tasks`.
-### _public_ `void` Scare(`Vector3` scarePoint, `float` distanceToGetAway)
-Replaces existing tasks with an immediate evasion task (to get away from given point as fast as possible).
-### _public_ `void` Scare(`GameObject` scareObject, `float` distanceToGetAway)
-Replaces existing tasks with an immediate evasion task (to get away from given object as fast as possible). Sets `emotionalState` to `EmotionalState.Scared`.
-### _public_ `void` Scare(`Transform` scareObjectTransform, `float` distanceToGetAway)
-Alias of Scare(`GameObject` scareObject, `float` distanceToGetAway).
+### _public_ `void` Scare(`Vector3` scarePoint, `float` distanceToGetAway, `bool` overwritesCurrentScare = false)
+Replaces existing tasks with an immediate evasion task (to get away from given point as fast as possible). If `overwritesCurrentScare` is false, it cannot scare an already scared NPC.
+### _public_ `void` Scare(`GameObject` scareObject, `float` distanceToGetAway, `bool` overwritesCurrentScare = false)
+Alias of Scare(`Transform` scareObjectTransform, `float` distanceToGetAway), with `scareObjectTransform` taken from `scareObject.transform`.
+### _public_ `void` Scare(`Transform` scareObjectTransform, `float` distanceToGetAway, `bool` overwritesCurrentScare = false)
+Replaces existing tasks with an immediate evasion task (to get away from given object as fast as possible). Sets `emotionalState` to `EmotionalState.Scared`. If `overwritesCurrentScare` is false, it cannot scare an already scared NPC.
 ### _public_ `void` ResetEmotionalState()
 Sets `emotionalState` to `EmotionalState.Normal`.
 ### _public_ `EmotionalState` GetEmotionalState()
