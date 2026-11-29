@@ -1,0 +1,75 @@
+name: 🐞 Bug report
+description: Something is broken. Report it even if you can't fix it right now.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the existing issues first, so the same bug isn't reported twice.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, so someone else can make the bug happen.
+      placeholder: |
+        1. Open Level01
+        2. Press Play
+        3. Get into a car and drive into the river
+        4. Player falls through the floor
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Unity Editor (Play mode)
+        - Unity Editor (Edit mode / Inspector)
+        - Built game
+    validations:
+      required: true
+
+  - type: input
+    id: scene
+    attributes:
+      label: Scene
+      placeholder: e.g. Level01, MainMenu, Sandbox_Jimi
+
+  - type: input
+    id: branch
+    attributes:
+      label: Branch
+      description: Which branch were you on? Git Bash shows it in brackets in the prompt.
+      placeholder: e.g. develop, feature/5-police-patrol
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console errors
+      description: |
+        Paste red errors from Unity's Console (click the error, then copy the text at the bottom).
+        Full log: %LOCALAPPDATA%\Unity\Editor\Editor.log
+      render: shell
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or video
+      description: Drag and drop images or a short clip here.

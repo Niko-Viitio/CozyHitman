@@ -6,6 +6,8 @@
 - In Git Bash, run once: git lfs install
 - Make Git open Notepad instead of Vim: git config --global core.editor notepad
 - GitHub: Settings > Emails > tick "Keep my email addresses private"
+- Use the same name and email in Git Bash and GitHub Desktop, or your commits show up under two accounts. In Git Bash (the email is your `...@users.noreply.github.com` address from GitHub > Settings > Emails): `git config --global user.name "Your Name"` and `git config --global user.email "you@users.noreply.github.com"`
+  In GitHub Desktop, check File > Options > Git shows the same, and File > Options > Accounts is your own account
 - Accept the repository invitation from your email or GitHub notifications
 - Clone to a short path without special letters or spaces, NOT inside Documents, Desktop or OneDrive
   (for example C:\Projects\CozyHitman)
@@ -17,7 +19,7 @@
 - feature/<issue>-<name>: one branch per task, made from develop (e.g. feature/12-police-ai)
 - fix/<issue>-<name>: bug fixes, made from develop
 - release/x.y.z and hotfix/x.y.z: handled by Jimi
-- docs/<name>: documentation-only changes
+- docs/<issue>-<name>: documentation-only changes (e.g. docs/37-github-templates)
 
 ## Daily routine
 1. Switch to develop and pull: `git switch develop` then `git pull`
@@ -95,27 +97,19 @@ issue #5 → branch feature/5-... → pull request "Closes #5" → the issue clo
 
 ### How to create one
 1. Check the existing issues first (Issues tab, search box), so nobody does the same task twice
-2. Issues > New issue
+2. Issues > New issue, then pick a template:
+   - **📋 Task**: any new feature, system, tool or docs task
+   - **🐞 Bug report**: something is broken
 3. **Title**: short and clear, what will be done, e.g. "Police patrol AI"
-4. **Description**: use this structure:
-
-```
-## Goal
-What this task adds and why.
-
-## Tasks
-- [ ] First step
-- [ ] Second step
-
-## Done when
-How we know it works (e.g. "police walk their route in my sandbox").
-```
-
-5. **Right sidebar**:
+4. **Fill in the form**. The Task form asks for the **Goal** (what this task adds and why), the **Tasks**
+   (a checklist of steps) and **Done when** (how we know it works, e.g. "police walk their route in my sandbox").
+   Fields marked with a red * are required
+5. Click **Create**, and note the number (e.g. #5)
+6. **Right sidebar** (after creating):
    - **Assignees**: who works on it. Assign yourself when you take the task
-   - **Labels**: `enhancement` = new feature, `bug` = something broken, `documentation` = docs only
+   - **Labels**: the template adds one for you: `enhancement` (Task) or `bug` (Bug report).
+     Change it to `documentation` if the task is docs only
    - **Milestone**: the current milestone, so we see the progress towards it
-6. Click **Create**, and note the number (e.g. #5)
 
 Keep tasks small: about 1-3 days of work. Split bigger features into several issues.
 
@@ -140,15 +134,19 @@ git push -u origin feature/5-police-patrol
 - Don't close issues by hand unless the task was cancelled (then add a comment why)
 
 ### Found a bug but can't fix it now?
-Create an issue with the `bug` label: what happened, steps to reproduce, and what should have happened.
+Create an issue with the **🐞 Bug report** template. It asks what happened, the steps to reproduce,
+and what should have happened, and adds the `bug` label for you.
 
 ## Pull requests, reviews and merging
 **No pull request is merged without a review.**
 
 1. **Before opening**: make sure Unity's Console has no red errors, and that the Files changed list
    only contains what your task needs (with all .meta files)
-2. **Open the pull request** into develop, with `Closes #<issue number>` in the description
-3. **Post the link in the group chat** and ask for a review. Anyone in the team can review
+2. **Open the pull request** into develop. The description is pre-filled from our PR template:
+   fill it in, write the issue number after `Closes #`, and tick the checklist.
+   Not finished yet? Open it as a **Draft pull request** and click **Ready for review** when it is
+3. **Post the link in the group chat** and ask for a review. Anyone in the team can review.
+   GitHub also automatically asks the code owners of the files you changed (see Code owners below)
 4. **The reviewer** checks the changes (Files changed tab), then chooses **Review changes**:
    - **Approve**: looks good
    - **Request changes**: something must be fixed first. Say clearly what
@@ -162,7 +160,38 @@ Create an issue with the `bug` label: what happened, steps to reproduce, and wha
    - project settings (input, tags, layers, physics)
    - a shared system others should use
    - changes to Level01, MainMenu or a shared prefab
-   One or two lines is enough: what was added, and whether people should pull develop.
+   One or two lines is enough: what was added, and whether people should pull develop. 
+   The **Affects the whole team?** checkboxes in the PR template remind you of this.
+
+## Code owners
+Each area of the project has an owner. `.github/CODEOWNERS` lists which folders belong to whom.
+When your pull request changes files in someone's area, GitHub automatically adds them as a reviewer.
+Their approval is not required: anyone in the team can still review and merge, as above.
+It just makes sure the person who knows that part of the game sees the change.
+
+| Area | Owner |
+|---|---|
+| Vehicles | @NiemiJimi |
+| Interaction, inventory, audio | @JuliaVovenko |
+| NPC | @ialko007 |
+| Contracts, HEAT | @jelmiz1 |
+| Player movement | @Alrop |
+| UI | @KonstaKK |
+| Weather, time of day | @RoniS02 |
+| Everything else: Core, project settings, packages, `.github/`, this file | @NiemiJimi |
+
+**When does the owner get notified?**
+
+| You do this | Owner notified? |
+|---|---|
+| Edit files in Unity, commit, or push your branch | No |
+| Open a **draft** pull request | No |
+| Open a pull request (or click **Ready for review** on a draft) | **Yes**, if it changes their files |
+| Push more commits to an open pull request that touch another owner's files | **Yes**, that owner is added too |
+| Merge | No |
+
+To see who owns a file: open it on GitHub and hover over the shield icon above the code.
+Taking over a new area, or someone joins or leaves? Update `.github/CODEOWNERS` and the table above in a pull request.
 
 ## Documentation
 Technical documentation lives in the `Docs/` folder at the root of the repository (not inside Assets).
