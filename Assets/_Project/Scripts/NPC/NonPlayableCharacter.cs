@@ -27,6 +27,7 @@ namespace NPC
 
         [SerializeField] private float health = 100f;
         public event System.Action HasDied;
+        private bool isDead = false;
 
         private void Awake()
         {
@@ -169,9 +170,10 @@ namespace NPC
         public void TakeDamage(float amount)
         {
             health -= amount;
-            if (health <= 0)
+            if (health <= 0 && !isDead)
             {
                 HasDied?.Invoke();
+                isDead = true;
             }
         }
     }
