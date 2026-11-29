@@ -125,7 +125,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3393821644741728338}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 80
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -178,6 +178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebed3b7c4e054b9c981491a087d7f204, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC.NonPlayableCharacter
+  rigidBody: {fileID: 8499469207790938879}
   defaultDistanceToGetAway: 50
   defaultWalkSpeed: 3.5
   defaultRunSpeed: 7
@@ -192,3 +193,4 @@ MonoBehaviour:
   - I don't want to talk to you!!!
   barkPrefab: {fileID: 8574316762750240239, guid: de71f6bf1655f9420bdbce59bd0927b4, type: 3}
   barkSpawnOffset: {x: 0, y: 2, z: 0}
+  health: 100

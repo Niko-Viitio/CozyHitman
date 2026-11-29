@@ -6,11 +6,12 @@ using UnityEngine.AI;
 namespace NPC
 {
     [RequireComponent(typeof(NavMeshAgent))]
-    public class NonPlayableCharacter : MonoBehaviour, IInteractable
+    public class NonPlayableCharacter : MonoBehaviour, IInteractable, IDamageable
     {
         private NavMeshAgent navAgent;
         private Persona persona;
         private BehaviorManager behavior;
+        [SerializeField] private Rigidbody rigidBody;
         
         [SerializeField] private float defaultDistanceToGetAway = 50f;
         [SerializeField] private float defaultWalkSpeed = 3.5f; 
@@ -25,11 +26,25 @@ namespace NPC
         
         public string InteractionPrompt { get; } = "";
 
+        [SerializeField] private float health = 100f;
+        public event System.Action<HitData> HasDied;
+        private bool isDead = false;
+
         private void Awake()
         {
             navAgent = GetComponent<NavMeshAgent>();
             persona ??= new(this);
             behavior ??= new(this, 4, true);
+            HasDied += (HitData hitData) =>
+            {
+                if (rigidBody != null)
+                {
+                    navAgent.enabled = false;
+                    rigidBody.isKinematic = false;
+                    rigidBody.AddForceAtPosition(hitData.hitDirection.normalized * (rigidBody.mass * 10f), hitData.hitPoint, ForceMode.Impulse);
+                }
+                Destroy(gameObject, 2f);
+            };
         }
 
         private void Start()
@@ -158,6 +173,15 @@ namespace NPC
             }
             bark.transform.parent = transform;
             currentBark = bark;
+        }
+        public void TakeHit(HitData hitData)
+        {
+            health -= hitData.inflictedDamage;
+            if (health <= 0 && !isDead)
+            {
+                HasDied?.Invoke(hitData);
+                isDead = true;
+            }
         }
     }
 }
