@@ -11,6 +11,7 @@ namespace NPC
         private NavMeshAgent navAgent;
         private Persona persona;
         private BehaviorManager behavior;
+        [SerializeField] private Rigidbody rigidBody;
         
         [SerializeField] private float defaultDistanceToGetAway = 50f;
         [SerializeField] private float defaultWalkSpeed = 3.5f; 
@@ -26,7 +27,7 @@ namespace NPC
         public string InteractionPrompt { get; } = "";
 
         [SerializeField] private float health = 100f;
-        public event System.Action HasDied;
+        public event System.Action<HitData> HasDied;
         private bool isDead = false;
 
         private void Awake()
@@ -34,9 +35,15 @@ namespace NPC
             navAgent = GetComponent<NavMeshAgent>();
             persona ??= new(this);
             behavior ??= new(this, 4, true);
-            HasDied += () =>
+            HasDied += (HitData hitData) =>
             {
-                Destroy(gameObject);
+                if (rigidBody != null)
+                {
+                    navAgent.enabled = false;
+                    rigidBody.isKinematic = false;
+                    rigidBody.AddForceAtPosition(hitData.hitDirection.normalized * 10f, hitData.hitPoint, ForceMode.Impulse);
+                }
+                Destroy(gameObject, 2f);
             };
         }
 
@@ -167,12 +174,12 @@ namespace NPC
             bark.transform.parent = transform;
             currentBark = bark;
         }
-        public void TakeDamage(float amount)
+        public void TakeHit(HitData hitData)
         {
-            health -= amount;
+            health -= hitData.inflictedDamage;
             if (health <= 0 && !isDead)
             {
-                HasDied?.Invoke();
+                HasDied?.Invoke(hitData);
                 isDead = true;
             }
         }

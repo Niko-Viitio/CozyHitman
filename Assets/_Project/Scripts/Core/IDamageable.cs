@@ -3,6 +3,6 @@
 
 public interface IDamageable
 {
-    public event System.Action HasDied;
-    public void TakeDamage(float amount);
+    public event System.Action<HitData> HasDied;
+    public void TakeHit(HitData hitData);
 }

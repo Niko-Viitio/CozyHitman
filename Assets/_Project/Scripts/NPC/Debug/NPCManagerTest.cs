@@ -48,7 +48,7 @@ namespace NPC
                 if (character)
                 {
                     selectedNPC = character;
-                    character.TakeDamage(40f);
+                    character.TakeHit(new HitData(40f, hit.point, ray.direction, hit.collider));
                 }
                 
                 Vector3 scarePoint = hit.point; // scare point should be position of a gun that made that shot
