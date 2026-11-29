@@ -2,14 +2,18 @@
 /// Anything that can drive a car: the player, an AI, a replay.
 /// </summary>
 
-public interface IVehicleInput 
+namespace Vehicles
 {
-    /// <summary> -1 = full reverse / brake, 1 = full throttle.</summary>
-    float Throttle { get; }
+    public interface IVehicleInput
+    {
+        /// <summary> -1 = full reverse / brake, 1 = full throttle.</summary>
+        float Throttle { get; }
 
-    /// <summary> -1 = full left, 1 = full right.</summary>
-    float Steer { get; }
+        /// <summary> -1 = full left, 1 = full right.</summary>
+        float Steer { get; }
 
-    /// <summary> Stops the car, can be used for drifting</summary>
-    bool Handbrake { get; }
+        /// <summary> Stops the car, can be used for drifting</summary>
+        bool Handbrake { get; }
+    }
+
 }

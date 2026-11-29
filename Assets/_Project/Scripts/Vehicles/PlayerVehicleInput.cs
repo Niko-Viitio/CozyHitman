@@ -5,29 +5,32 @@ using UnityEngine.InputSystem;
 /// Keyboard: W/S or arrows = throttle, A/D = steer, Space = handbrake.
 /// </summary>
 
-public class PlayerVehicleInput : MonoBehaviour, IVehicleInput
+namespace Vehicles
 {
-    public float Throttle {  get; private set; }
-    public float Steer { get; private set; }
-    public bool Handbrake { get; private set; }
-
-    private void Update()
+    public class PlayerVehicleInput : MonoBehaviour, IVehicleInput
     {
-        float throttle = 0f;
-        float steer = 0f;
-        bool bHandbrake = false;
+        public float Throttle { get; private set; }
+        public float Steer { get; private set; }
+        public bool Handbrake { get; private set; }
 
-        Keyboard Kb = Keyboard.current;
-        if (Kb == null) return;
+        private void Update()
+        {
+            float throttle = 0f;
+            float steer = 0f;
+            bool bHandbrake = false;
 
-        if (Kb.wKey.isPressed) throttle += 1;
-        if (Kb.sKey.isPressed) throttle -= 1;
-        if (Kb.dKey.isPressed) steer += 1;
-        if (Kb.aKey.isPressed) steer -= 1;
-        bHandbrake |= Kb.spaceKey.isPressed;
+            Keyboard Kb = Keyboard.current;
+            if (Kb == null) return;
 
-        Throttle = Mathf.Clamp(throttle, -1f, 1f);
-        Steer = Mathf.Clamp(steer, -1f, 1f);
-        Handbrake = bHandbrake;
+            if (Kb.wKey.isPressed) throttle += 1;
+            if (Kb.sKey.isPressed) throttle -= 1;
+            if (Kb.dKey.isPressed) steer += 1;
+            if (Kb.aKey.isPressed) steer -= 1;
+            bHandbrake |= Kb.spaceKey.isPressed;
+
+            Throttle = Mathf.Clamp(throttle, -1f, 1f);
+            Steer = Mathf.Clamp(steer, -1f, 1f);
+            Handbrake = bHandbrake;
+        }
     }
 }
