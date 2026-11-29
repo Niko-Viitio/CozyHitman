@@ -97,10 +97,7 @@ namespace NPC
 
         public void Scare(GameObject scareObject, float? distanceToGetAway = null, bool overwritesCurrentScare = false)
         {
-            if (behavior.GetEmotionalState() == BehaviorManager.EmotionalState.Scared && !overwritesCurrentScare) return;
-            behavior.Scare(scareObject, distanceToGetAway ?? defaultDistanceToGetAway);
-            behavior.AddTask(new DespawnTask());
-            ApplyCurrentTask();
+            Scare(scareObject.transform, distanceToGetAway, overwritesCurrentScare);
         }
 
         public void Scare(Transform scareObjectTransform, float? distanceToGetAway = null, bool overwritesCurrentScare = false)
