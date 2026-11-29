@@ -97,6 +97,7 @@ public class VehicleSuspension : MonoBehaviour
             Transform point = wheelPoints[i];
             if (point == null) continue;
 
+            //---SETTING LOCAL VARIABLES FOR CHECKING AND DRAWING THE WHEEL STATE---
             bool hasState = Application.isPlaying && Wheels != null && i < Wheels.Length;
             bool grounded = hasState && Wheels[i].grounded;
             float length = hasState ? Wheels[i].springLength : cfg.restLength;
@@ -105,21 +106,21 @@ public class VehicleSuspension : MonoBehaviour
             Vector3 wheelCentre = top - up * length;
             Vector3 rayEnd = top - up * (cfg.restLength + cfg.wheelRadius);
 
-            // How far the ray can reach: faint dotted line
+            //---DOTTED LINE FOR HOW FAR THE RAY EXTENDS---
             UnityEditor.Handles.color = new Color(1f, 0.6f, 0f, 0.5f);
             UnityEditor.Handles.DrawDottedLine(top, rayEnd, 3f);
 
-            // The spring: thick, green when grounded, yellow in the air
+            //---SPRING ON AIR = YELLOW, GROUNDED = GREEN---
             UnityEditor.Handles.color = grounded ? Color.green : Color.yellow;
             UnityEditor.Handles.DrawAAPolyLine(6f, top, wheelCentre);
 
-            // The wheel: a circle facing sideways, like a real wheel
+            //---WHEEL ARC---
             UnityEditor.Handles.DrawWireDisc(wheelCentre, transform.right, cfg.wheelRadius, 3f);
 
-            // The wheel point (top of the spring)
+            //TOP POINT
             UnityEditor.Handles.SphereHandleCap(0, top, Quaternion.identity, 0.08f, EventType.Repaint);
 
-            // Where the ray touches the ground
+            //---RED CONTACT POINT---
             if (grounded)
             {
                 UnityEditor.Handles.color = Color.red;

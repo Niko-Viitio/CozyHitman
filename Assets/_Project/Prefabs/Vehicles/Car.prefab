@@ -10,8 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 5817921016907669549}
   - component: {fileID: 2580449264046670306}
-  - component: {fileID: 7942748217393966214}
   - component: {fileID: 717653770357271040}
+  - component: {fileID: 227538600220016062}
+  - component: {fileID: 7942748217393966214}
+  - component: {fileID: 8329700144717957316}
   m_Layer: 6
   m_Name: Car
   m_TagString: Untagged
@@ -63,6 +65,32 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &717653770357271040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165176689539526408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87aad2a838d2a8f4881ebe5dae76ece9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleController
+  config: {fileID: 11400000, guid: 607354f4b5e39ae44883018e0e72f847, type: 2}
+  ShowDebug: 1
+--- !u!114 &227538600220016062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165176689539526408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff20207c89b1d384f97eedda1dbdb829, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleDrive
 --- !u!114 &7942748217393966214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83,7 +111,7 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &717653770357271040
+--- !u!114 &8329700144717957316
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -92,11 +120,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1165176689539526408}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87aad2a838d2a8f4881ebe5dae76ece9, type: 3}
+  m_Script: {fileID: 11500000, guid: e94bb2bb2e296ab4a8eeab62559c9dd8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VehicleController
-  config: {fileID: 11400000, guid: 607354f4b5e39ae44883018e0e72f847, type: 2}
-  ShowDebug: 1
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerVehicleInput
 --- !u!1 &1202865938008274846
 GameObject:
   m_ObjectHideFlags: 0

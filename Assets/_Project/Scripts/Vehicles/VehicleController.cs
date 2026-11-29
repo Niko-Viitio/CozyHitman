@@ -1,33 +1,50 @@
 using UnityEngine;
 
+//---COMPONENTS---
 [RequireComponent (typeof(Rigidbody))]
-[RequireComponent(typeof(VehicleSuspension))]
+[RequireComponent(typeof(VehicleSuspension), typeof(VehicleDrive))]
 public class VehicleController : MonoBehaviour
 {
     [Header("Config")]
     [SerializeField] private VehicleConfig config;
-    private VehicleSuspension suspension;
 
     [Header("Debug")]
     [SerializeField] private bool ShowDebug = true;
 
+    //---REFERENCES---
     public VehicleConfig Config => config;
     public Rigidbody Rb { get; private set; }
+    public IVehicleInput InputSource { get; private set; }
+
+    //---PUBLIC PROPERTIES---
     public float ForwardSpeed {  get; private set; }
     public float Speed01 => Mathf.Clamp01(Mathf.Abs(ForwardSpeed) / Config.maxSpeed);
     public bool IsGrounded => suspension.GroundedWheelCount > 0;
+
+    public float Throttle => InputSource != null ? InputSource.Throttle : 0.0f;
+    public float Steer => InputSource != null ? InputSource.Steer : 0.0f;
+    public bool Handbrake => InputSource != null && InputSource.Handbrake;
+
+    private VehicleSuspension suspension;
+    private VehicleDrive drive;
 
     private void Awake()
     {
         Rb = GetComponent<Rigidbody>();
         Rb.interpolation = RigidbodyInterpolation.Interpolate;
+        InputSource = GetComponent<IVehicleInput>();
         suspension = GetComponent<VehicleSuspension>();
+        drive = GetComponent<VehicleDrive>();
 
         if (config == null)
         {
-            Debug.LogError($"{name}: no ArcadeVehicleConfig assigned.", this);
+            Debug.LogError($"{name}: no VehicleConfig assigned.", this);
             enabled = false;
+            return;
         }
+
+        if (InputSource == null)
+            Debug.LogWarning($"{name}: no IVehicleInput component found. The car won't respond.", this);
     }
 
     private void FixedUpdate()
@@ -36,20 +53,30 @@ public class VehicleController : MonoBehaviour
         ForwardSpeed = Vector3.Dot(Rb.linearVelocity, transform.forward);
 
         suspension.Tick(dt);
+
+        if (!IsGrounded) return;
+        drive.Tick(dt);
     }
 
     private void OnGUI()
     {
         if (!ShowDebug) return;
-        GUI.Label(new Rect(10, 10, 500, 25), $"Speed: {ForwardSpeed:0.0} m/s ({ForwardSpeed * 3.6f:0} km/h) — {Speed01:P0} of max");
 
+        //---FORWARD SPEED---
+        GUI.Label(new Rect(10, 10, 500, 25), $"Speed: {ForwardSpeed:0.0} m/s ({ForwardSpeed * 3.6f:0} km/h) — {Speed01:P0} of max");
+        //---SUSPENSION---
         GUI.Label(new Rect(10, 35, 500, 25), $"Grounded wheels: {suspension.GroundedWheelCount}/4");
+        //---VEHICLE INPUT---
+        GUI.Label(new Rect(10, 60, 500, 25), $"Input: throttle {Throttle:0.00}  steer {Steer:0.00}  handbrake {Handbrake}");
     }
 
     private void OnDrawGizmos()
     {
+        //---BLUE LINE IS FORWARD---
         Gizmos.color = Color.blue;
         Gizmos.DrawRay(transform.position, transform.forward * 3f);
+
+        //---RED LINE IS TO THE RIGHt---
         Gizmos.color = Color.red;
         Gizmos.DrawRay(transform.position, transform.right * 1.5f);
     }
