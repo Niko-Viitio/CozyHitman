@@ -41,7 +41,7 @@ namespace NPC
                 {
                     navAgent.enabled = false;
                     rigidBody.isKinematic = false;
-                    rigidBody.AddForceAtPosition(hitData.hitDirection.normalized * 10f, hitData.hitPoint, ForceMode.Impulse);
+                    rigidBody.AddForceAtPosition(hitData.hitDirection.normalized * (rigidBody.mass * 10f), hitData.hitPoint, ForceMode.Impulse);
                 }
                 Destroy(gameObject, 2f);
             };
