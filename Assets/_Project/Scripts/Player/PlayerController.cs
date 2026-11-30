@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+
+    [SerializeField] private PlayerUI playerUi;
     //set values for player walk and run speeds
     [Header("Movement speed settings")]
     [SerializeField] private float walkSpeed = 4.0f;
@@ -30,6 +32,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float stamina = 100.0f;
     [SerializeField] private bool exhausted = false;
 
+    //set values for health
+    [Header("Health settings")]
+    [SerializeField] private int maxHealth = 100;
+    [SerializeField] private float health = 100.0f;
+
+
+
 
     [Header("Jump settings")]
     //set values for jump force and gravity 
@@ -45,6 +54,9 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
+        playerUi.SetMaxHealth(maxHealth);
+        playerUi.SetMaxStamina(maxStamina);
+        playerUi.AddToStealth(0);
         characterController = GetComponent<CharacterController>();
         inputHandler = GetComponent<InputHandler>();
         //get characterController height and center for crouch purposes
@@ -92,6 +104,8 @@ public class PlayerController : MonoBehaviour
         {
             currentMoveSpeed = runSpeed;
             stamina -= staminaDrainPerSecond*Time.deltaTime;
+            playerUi.AddToStamina(-staminaDrainPerSecond * Time.deltaTime);
+
             //if player sprints to 0 stamina, set exhaust flag which locks sprinting until stamina >= 20 
             if (stamina <= 0.1f)
             {
@@ -102,6 +116,8 @@ public class PlayerController : MonoBehaviour
         {
             currentMoveSpeed = walkSpeed;
             stamina += staminaRecoveryPerSecond * Time.deltaTime;
+            playerUi.AddToStamina(staminaDrainPerSecond * Time.deltaTime);
+
         }
         stamina = Mathf.Clamp(stamina, 0.0f, maxStamina);
 
