@@ -174,3 +174,26 @@ Sandbox_Julia includes HeldBottle and HeldBrick placeholder
 prefabs for testing. Item use and hand animations are not
 implemented in this task.
 
+## Integrated player prefab
+
+PlayerInventoryRig combines the existing Player prefab with
+InventoryRoot. The original Player prefab remains unchanged.
+
+Player Camera contains PlayerInteractor, HeldItemDisplay and
+HeldItemPoint. Inventory and prompt UI references are stored
+within the combined prefab.
+
+Place one PlayerInventoryRig in the scene.
+Provide a ground collider and an EventSystem.
+Disable or remove any previous player camera to avoid duplicate
+cameras and AudioListeners.
+
+The current prefab includes sandbox inventory items and
+InventorySandboxTest for testing.
+
+Tested in Sandbox_Julia:
+- Player movement and mouse look
+- Inventory slot selection and held-model switching
+- Item pickup and removal
+- Door interaction, range and wall blocking
+- Internal references preserved on a fresh prefab instance
