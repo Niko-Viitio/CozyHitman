@@ -36,10 +36,10 @@ public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoSingleton<T
         if (privInstance == null)
         {
             privInstance = this as T;
+            DontDestroyOnLoad(gameObject);
         } else if (privInstance != this)
         {
             DestroyImmediate(gameObject);
         }
-        DontDestroyOnLoad(gameObject);
     }
 }
