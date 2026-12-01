@@ -26,8 +26,9 @@ namespace Vehicles
             //---SIDEWAYS PART OF THE VELOCITY, POSITIVE = SLIDING RIGHT---
             float sidewaysSpeed = Vector3.Dot(rb.linearVelocity, right);
 
-            //---HANDBRAKE SWAPS IN LOWER GRIP FOR DRIFTING---
-            float Grip = controller.Handbrake ? cfg.handbrakeGrip : cfg.sidewaysGrip;
+            //---HANDBRAKE LOWERS GRIP FOR DRIFTING, BUT ONLY WHILE MOVING, SO A STANDING CAR DOESN'T SLIDE---
+            bool handbrakeSlide = controller.Handbrake && Mathf.Abs(controller.ForwardSpeed) > cfg.handbrakeGrip;
+            float Grip = handbrakeSlide ? cfg.handbrakeGrip : cfg.sidewaysGrip;
 
             //---GRIP PER SECOND TO FRACTION REMOVED THIS STEP---
             float removeGrip = 1 - Mathf.Exp(-Grip * deltaTime);

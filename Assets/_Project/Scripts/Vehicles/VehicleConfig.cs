@@ -18,6 +18,9 @@ namespace Vehicles
         [Tooltip("Deceleration when pressing against the direction of travel (m/s²).")]
         [Min(0f)] public float brakeDeceleration = 25f;
 
+        [Tooltip("How quickly the handbrake stops the car when there's no throttle (m/s²).")]
+        [Min(0f)] public float handbrakeDeceleration = 15f;
+
         [Tooltip("How quickly the car slows down with no throttle (m/s²).")]
         [Min(0f)] public float coastDeceleration = 3f;
 
@@ -50,6 +53,9 @@ namespace Vehicles
         [Tooltip("Sideways grip while the handbrake is held. Lower = longer drifts.")]
         [Min(0f)] public float handbrakeGrip = 1.5f;
 
+        [Tooltip("Below this speed (m/s) the handbrake doesn't lower grip, so a standing car doesn't slide.")]
+        [Min(0f)] public float handbrakeMinSpeed = 3f;
+
         [Header("Suspension")]
         [Tooltip("Spring length at rest (m): from the wheel point down to the wheel centre.")]
         [Min(0f)] public float restLength = 0.4f;
@@ -62,6 +68,16 @@ namespace Vehicles
 
         [Tooltip("Damping per wheel, in newtons per m/s. Stops bouncing.")]
         [Min(0f)] public float damperStrength = 2500f;
+
+        [Header("Parking")]
+        [Tooltip("Seconds of standing still (no throttle) before park mode holds the car.")]
+        [Min(0f)] public float parkDelay = 1f;
+
+        [Tooltip("Below this speed (m/s) the car counts as standing still.")]
+        [Min(0f)] public float parkSpeedThreshold = 0.2f;
+
+        [Tooltip("A hit that pushes the car faster than this (m/s) releases park mode.")]
+        [Min(0f)] public float parkReleaseSpeed = 1.5f;
 
     }
 }

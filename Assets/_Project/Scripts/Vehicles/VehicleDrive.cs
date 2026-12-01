@@ -29,7 +29,8 @@ namespace Vehicles
             if(Mathf.Abs(throttle) < 0.01f)
             {
                 //---NO INPUT, COASTS THEN STOPS, DOESNT GO UNDER ZERO---
-                acceleration = -Mathf.Sign(speed) * Mathf.Min(cfg.coastDeceleration, absSpeed / deltaTime);
+                float deceleration = controller.Handbrake ? cfg.handbrakeDeceleration : cfg.coastDeceleration;
+                acceleration = -Mathf.Sign(speed) * Mathf.Min(deceleration, absSpeed / deltaTime);
             }
             else if (speed * throttle < 0f && absSpeed > 0.5f)
             {

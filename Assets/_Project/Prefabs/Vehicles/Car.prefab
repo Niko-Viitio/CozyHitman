@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7942748217393966214}
   - component: {fileID: 8329700144717957316}
   - component: {fileID: 4935057383545859946}
+  - component: {fileID: 650331593252299457}
   - component: {fileID: 2633511097275717182}
   m_Layer: 6
   m_Name: Car
@@ -151,6 +152,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0e6f8b7be9e3cd479f41430ad57be6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vehicles.VehicleGrip
+--- !u!114 &650331593252299457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165176689539526408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca4dd4d63151c14cbb916f8c95d60bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Vehicles.VehicleParking
 --- !u!114 &2633511097275717182
 MonoBehaviour:
   m_ObjectHideFlags: 0

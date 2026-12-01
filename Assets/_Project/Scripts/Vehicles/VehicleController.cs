@@ -10,7 +10,7 @@ namespace Vehicles
     //---COMPONENTS---
     [RequireComponent(typeof(Rigidbody))]
     [RequireComponent(typeof(VehicleSuspension), typeof(VehicleDrive), typeof(VehicleSteering))]
-    [RequireComponent(typeof(VehicleGrip))]
+    [RequireComponent(typeof(VehicleGrip), typeof(VehicleParking))]
 
     public class VehicleController : MonoBehaviour
     {
@@ -39,6 +39,7 @@ namespace Vehicles
         private VehicleDrive drive;
         private VehicleSteering steering;
         private VehicleGrip grip;
+        private VehicleParking parking;
 
         private void Awake()
         {
@@ -49,6 +50,7 @@ namespace Vehicles
             drive = GetComponent<VehicleDrive>();
             steering = GetComponent<VehicleSteering>();
             grip = GetComponent<VehicleGrip>();
+            parking = GetComponent<VehicleParking>();
 
             if (config == null)
             {
@@ -79,6 +81,7 @@ namespace Vehicles
             drive.Tick(dt);
             steering.Tick(dt);
             grip.Tick(dt);
+            parking.Tick(dt);
         }
 
         //---DEBUG TEXT IN THE GAME VIEW WHILE PLAYING---
@@ -94,6 +97,8 @@ namespace Vehicles
             GUI.Label(new Rect(10, 60, 500, 25), $"Input: throttle {Throttle:0.00}  steer {Steer:0.00}  handbrake {Handbrake}");
             //---STEERING---
             GUI.Label(new Rect(10, 85, 500, 25), $"Sideways: {SideWaySpeed:0.0} m/s");
+            //---PARKING---
+            GUI.Label(new Rect(10, 110, 500, 25), $"Parked: {parking.IsParked}");
         }
 
         private void OnDrawGizmos()
