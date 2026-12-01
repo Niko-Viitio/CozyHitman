@@ -37,6 +37,12 @@ namespace Vehicles
         [Tooltip("How quickly turning reaches its target. Higher = snappier.")]
         [Min(0f)] public float steerResponse = 8f;
 
+        [Tooltip("Visual only: front wheel angle at full steering (degrees).")]
+        [Range(0f, 45f)] public float visualSteerAngle = 30f;
+
+        [Tooltip("Visual only: how quickly the front wheels turn. Higher = snappier.")]
+        [Min(0f)] public float visualSteerResponse = 10f;
+
         [Header("Grip")]
         [Tooltip("How quickly sideways sliding is removed (per second). Higher = more grip.")]
         [Min(0f)] public float sidewaysGrip = 12f;
