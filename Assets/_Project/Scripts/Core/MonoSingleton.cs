@@ -1,0 +1,45 @@
+using UnityEngine;
+
+public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoSingleton<T>
+{
+    private static T privInstance;
+
+    public static T Instance
+    {
+        get
+        {
+            if (privInstance == null)
+            {
+                privInstance = GameObject.FindAnyObjectByType<T>();
+                if (privInstance == null)
+                {
+                    privInstance = CreateInstance();
+                    Debug.Log($"An instance of {typeof(T)} was requested, but none found in the scene. Created a new {typeof(T)}.");
+                }
+            }
+            return privInstance;
+        }
+    }
+
+    private static T CreateInstance()
+    {
+        T tempInstance = new GameObject(
+            typeof(T).ToString(),
+            typeof(T)
+        ).GetComponent<T>();
+        
+        return tempInstance;
+    }
+    
+    protected virtual void Awake()
+    {
+        if (privInstance == null)
+        {
+            privInstance = this as T;
+        } else if (privInstance != this)
+        {
+            DestroyImmediate(gameObject);
+        }
+        DontDestroyOnLoad(gameObject);
+    }
+}
