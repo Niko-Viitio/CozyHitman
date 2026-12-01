@@ -1,36 +1,45 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
-/// Keyboard: W/S or arrows = throttle, A/D = steer, Space = handbrake.
-/// </summary>
-
 namespace Vehicles
 {
+    /// <summary>
+    /// Reads the player's driving input from the Vehicle action map.
+    /// See Docs/input-system.md.
+    /// </summary>
+
     public class PlayerVehicleInput : MonoBehaviour, IVehicleInput
     {
-        public float Throttle { get; private set; }
-        public float Steer { get; private set; }
-        public bool Handbrake { get; private set; }
+        private InputAction throttleAction;
+        private InputAction steerAction;
+        private InputAction handbrakeAction;
 
-        private void Update()
+        public float Throttle => throttleAction.ReadValue<float>();
+        public float Steer => steerAction.ReadValue<float>();
+        public bool Handbrake => handbrakeAction.IsPressed();
+
+        private void Awake()
         {
-            float throttle = 0f;
-            float steer = 0f;
-            bool bHandbrake = false;
+            //---MAP-QUALIFIED NAMES, SO WE NEVER GET ANOTHER MAP'S ACTION---
+            //---TRUE = CLEAR ERROR IF THE NAME IS WRONG, INSTEAD OF A NULL LATER---
+            throttleAction = InputSystem.actions.FindAction("Vehicle/Throttle", true);
+            steerAction = InputSystem.actions.FindAction("Vehicle/Steer", true);
+            handbrakeAction = InputSystem.actions.FindAction("Vehicle/Handbrake", true);
+        }
 
-            Keyboard Kb = Keyboard.current;
-            if (Kb == null) return;
+        //---ACTIONS ONLY GIVE VALUES WHILE ENABLED---
+        private void OnEnable()
+        {
+            throttleAction.Enable();
+            steerAction.Enable();
+            handbrakeAction.Enable();
+        }
 
-            if (Kb.wKey.isPressed) throttle += 1;
-            if (Kb.sKey.isPressed) throttle -= 1;
-            if (Kb.dKey.isPressed) steer += 1;
-            if (Kb.aKey.isPressed) steer -= 1;
-            bHandbrake |= Kb.spaceKey.isPressed;
-
-            Throttle = Mathf.Clamp(throttle, -1f, 1f);
-            Steer = Mathf.Clamp(steer, -1f, 1f);
-            Handbrake = bHandbrake;
+        private void OnDisable()
+        {
+            throttleAction.Disable();
+            steerAction.Disable();
+            handbrakeAction.Disable();
         }
     }
 }
