@@ -1,14 +1,17 @@
+using System;
 using UnityEngine;
 
 public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoSingleton<T>
 {
     private static T privInstance;
     private bool instanceWasInitialized = false;
+    private static bool isQuitting = false;
 
     public static T Instance
     {
         get
         {
+            if (isQuitting) return null;
             if (privInstance == null)
             {
                 privInstance = GameObject.FindAnyObjectByType<T>();
@@ -56,5 +59,19 @@ public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoSingleton<T
 
     protected virtual void Initialize()
     {
+    }
+
+    protected virtual void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            privInstance = null;
+        }
+    }
+    
+    protected virtual void OnApplicationQuit()
+    {
+        isQuitting = true;
+        privInstance = null;
     }
 }

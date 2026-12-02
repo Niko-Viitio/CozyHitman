@@ -12,3 +12,7 @@ It is recommended to create your own instances of your class in the scene, but i
 ### _protected_ _virtual_ `void` Initialize()
 Called on `Instance`'s Awake or first `Instance` getting if hadn't exist in the scene. If your class requires implementing own `Awake` method, implement override `Initialize` instead.
 If you want `Instance` to sustain on scene change, add `DontDestroyOnLoad(gameObject)` to `Initialize`.
+### _protected_ _virtual_ `void` OnDestroy()
+Resets `Instance`. Can be overriden, but not recommended.
+### _protected_ _virtual_ `void` OnApplicationQuit()
+Resets `Instance`. Can be overriden, but not recommended.
