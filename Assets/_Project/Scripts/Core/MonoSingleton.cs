@@ -3,6 +3,7 @@ using UnityEngine;
 public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoSingleton<T>
 {
     private static T privInstance;
+    private bool instanceWasInitialized = false;
 
     public static T Instance
     {
@@ -15,6 +16,11 @@ public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoSingleton<T
                 {
                     privInstance = CreateInstance();
                     Debug.Log($"An instance of {typeof(T)} was requested, but none found in the scene. Created a new {typeof(T)}.");
+                }
+                if (!privInstance.instanceWasInitialized)
+                {
+                    privInstance.Initialize();
+                    privInstance.instanceWasInitialized = true;
                 }
             }
             return privInstance;
@@ -31,15 +37,24 @@ public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoSingleton<T
         return tempInstance;
     }
     
-    protected virtual void Awake()
+    private void Awake()
     {
         if (privInstance == null)
         {
             privInstance = this as T;
-            DontDestroyOnLoad(gameObject);
         } else if (privInstance != this)
         {
             DestroyImmediate(gameObject);
+            return;
         }
+        if (!privInstance.instanceWasInitialized)
+        {
+            privInstance.Initialize();
+            privInstance.instanceWasInitialized = true;
+        }
+    }
+
+    protected virtual void Initialize()
+    {
     }
 }
