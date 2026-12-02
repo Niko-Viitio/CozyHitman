@@ -44,3 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d236a89b56342259dccd38bec69200, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonoSingletonTest
+  dontDestroyOnLoad: 0
