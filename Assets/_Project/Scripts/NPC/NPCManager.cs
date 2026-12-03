@@ -31,9 +31,11 @@ namespace NPC
 
         private void RemoveDestroyedInstances()
         {
-            foreach (NonPlayableCharacter npc in instances)
+            for (int i = 0; i < instances.Count; )
             {
+                NonPlayableCharacter npc = instances[i];
                 if (!npc) Remove(npc);
+                else i++;
             }
         }
         
@@ -92,7 +94,7 @@ namespace NPC
                 OnRemovedInstance?.Invoke(instance);
                 instances.Remove(instance);
             }
-            Destroy(instance.gameObject);
+            if (instance) Destroy(instance.gameObject);
         }
 
         public void RemoveAll()
@@ -100,7 +102,7 @@ namespace NPC
             foreach (NonPlayableCharacter instance in instances)
             {
                 OnRemovedInstance?.Invoke(instance);
-                Destroy(instance.gameObject);
+                if (instance) Destroy(instance.gameObject);
             }
             instances.Clear();
         }

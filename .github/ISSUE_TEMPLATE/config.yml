@@ -1,0 +1,3 @@
+# Controls the "New issue" page.
+# false = everyone must pick a template (Task or Bug report), no blank issues.
+blank_issues_enabled: false

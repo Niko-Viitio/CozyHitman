@@ -20,12 +20,6 @@ public class PlayerUI : MonoBehaviour
     private float maxStealth = 1;
     private float minStealth = 0;
 
-    private void Awake()
-    {
-        SetMaxHealth(health);
-        SetMaxStamina(stamina);
-        AddToStealth(0);
-    }
 
     public void SetMaxHealth(int newMaxHealth)
     {

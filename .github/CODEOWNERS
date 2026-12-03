@@ -1,0 +1,45 @@
+# CODEOWNERS: who GitHub automatically asks to review a pull request.
+# Pattern on the left, owner(s) on the right.
+# The LAST matching line wins, so the general rule is at the top
+# and more specific folders come after it.
+# Paths are case-sensitive. Comments only on their own lines.
+# Keep this in sync with the "Code owners" table in CONTRIBUTING.md.
+
+# Everything else: Core, Weapons, Art, Environment, scenes,
+# project settings, packages, .github/, CONTRIBUTING.md
+*                                               @NiemiJimi
+
+# Vehicles
+/Assets/_Project/Scripts/Vehicles/              @NiemiJimi
+/Assets/_Project/Prefabs/Vehicles/              @NiemiJimi
+
+# Player movement
+/Assets/_Project/Scripts/Player/                @Alrop
+/Assets/_Project/Prefabs/Player/                @Alrop
+
+# Interaction, inventory, audio
+# (comes after Player, so Interaction overrides the Player rule)
+/Assets/_Project/Scripts/Player/Interaction/    @JuliaVovenko
+/Assets/_Project/Scripts/Player/Inventory/      @JuliaVovenko
+/Assets/_Project/Data/Inventory/                @JuliaVovenko
+/Assets/_Project/Audio/                         @JuliaVovenko
+
+# NPC
+/Assets/_Project/Scripts/NPC/                   @ialko007
+/Assets/_Project/Prefabs/NPC/                   @ialko007
+
+# Contracts and HEAT
+/Assets/_Project/Scripts/Contracts/             @jelmiz1
+/Assets/_Project/Prefabs/Contracts/             @jelmiz1
+/Assets/_Project/Scripts/Heat/                  @jelmiz1
+
+# UI
+/Assets/_Project/Scripts/UI/                    @KonstaKK
+/Assets/_Project/Prefabs/UI/                    @KonstaKK
+/Assets/_Project/UI/                            @KonstaKK
+
+# Weather and time of day
+/Assets/_Project/Scripts/TimeOfDay/             @RoniS02
+
+# Personal sandboxes: no owner, so nobody is asked to review
+/Assets/_Project/Scenes/Sandbox/

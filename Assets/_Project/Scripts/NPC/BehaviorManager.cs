@@ -74,13 +74,6 @@ namespace NPC
             emotionalState = EmotionalState.Scared;
         }
         
-        public void Scare(GameObject scareObject, float distanceToGetAway)
-        {
-            ClearTasks();
-            AddTask(new EvadeObjectTask(scareObject.transform, distanceToGetAway));
-            emotionalState = EmotionalState.Scared;
-        }
-        
         public void Scare(Transform scareObjectTransform, float distanceToGetAway)
         {
             ClearTasks();

@@ -129,3 +129,71 @@ Its interaction method is now:
 
 Existing implementations must use this signature.
 The interactor provides access to Inventory and ShowFeedback().
+
+
+## Interactable door
+
+InteractableDoor implements IInteractable.
+Pressing E toggles the door between open and closed states.
+The prompt changes between "E — Open door" and "E — Close door".
+
+The door rotates smoothly around a hinge Transform.
+Open Angle and Rotation Speed are configurable.
+
+Prefab hierarchy:
+- TestDoor: InteractableDoor component
+  - Hinge: pivot at the edge of the door
+    - DoorPanel: mesh and non-trigger BoxCollider
+
+Assign Hinge to the component's Hinge field.
+Interaction requires aiming at the door panel and respects
+PlayerInteractor's range and blocking colliders.
+
+Tested in Sandbox_Julia: opening, closing, prompt updates,
+interaction range and wall blocking.
+
+## Held item display
+
+InventoryItem has an optional HeldItemPrefab reference.
+
+HeldItemDisplay listens to PlayerInventory.SelectedItemChanged
+and creates the selected item's prefab under an attachment point.
+The previous model is removed when the selection changes.
+
+An empty slot, an item without a held prefab, or removal of the
+selected item clears the displayed model.
+
+Setup:
+- Add HeldItemDisplay to the player's camera.
+- Assign PlayerInventory and an attachment Transform.
+- Assign held prefabs in the InventoryItem assets.
+- Held prefabs should contain visual components only, without
+  colliders, rigidbodies or pickup scripts.
+
+Sandbox_Julia includes HeldBottle and HeldBrick placeholder
+prefabs for testing. Item use and hand animations are not
+implemented in this task.
+
+## Integrated player prefab
+
+PlayerInventoryRig combines the existing Player prefab with
+InventoryRoot. The original Player prefab remains unchanged.
+
+Player Camera contains PlayerInteractor, HeldItemDisplay and
+HeldItemPoint. Inventory and prompt UI references are stored
+within the combined prefab.
+
+Place one PlayerInventoryRig in the scene.
+Provide a ground collider and an EventSystem.
+Disable or remove any previous player camera to avoid duplicate
+cameras and AudioListeners.
+
+The current prefab includes sandbox inventory items and
+InventorySandboxTest for testing.
+
+Tested in Sandbox_Julia:
+- Player movement and mouse look
+- Inventory slot selection and held-model switching
+- Item pickup and removal
+- Door interaction, range and wall blocking
+- Internal references preserved on a fresh prefab instance
