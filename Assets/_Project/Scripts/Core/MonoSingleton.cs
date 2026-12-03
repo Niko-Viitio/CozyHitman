@@ -63,7 +63,7 @@ public abstract class MonoSingleton<T> : MonoBehaviour where T : MonoSingleton<T
 
     protected virtual void OnDestroy()
     {
-        if (Instance == this)
+        if (privInstance == this)
         {
             privInstance = null;
         }
