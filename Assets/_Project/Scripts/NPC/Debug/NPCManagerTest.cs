@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,6 +10,7 @@ namespace NPC
         [SerializeField] private NPCManager npcManager;
         [SerializeField] private TMP_Text tasksData;
         private NonPlayableCharacter selectedNPC;
+        [SerializeField] private AttackVariant testAttackVariant;
 
         private void Start()
         {
@@ -41,22 +43,11 @@ namespace NPC
         private void Click()
         {
             Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-            RaycastHit hit;
-            if (Physics.Raycast(ray, out hit))
+            AttackResults attackResults = testAttackVariant.Attack(ray.origin, ray.direction);
+            Debug.Log($"Performed attack. Hit objects: {string.Join(", ", attackResults.hitObjects)} | Ray: {attackResults.ray.Value}");
+            foreach (NonPlayableCharacter npc in npcManager.GetAllInstances())
             {
-                NonPlayableCharacter character = hit.collider.GetComponent<NonPlayableCharacter>();
-                if (character)
-                {
-                    selectedNPC = character;
-                    character.TakeHit(new HitData(40f, hit.point, ray.direction, hit.collider));
-                }
-                
-                Vector3 scarePoint = hit.point; // scare point should be position of a gun that made that shot
-                foreach (NonPlayableCharacter npc in npcManager.GetAllInstances())
-                {
-                    npc.Scare(scarePoint);
-                }
-                Debug.Log($"Scared all NPCs on {scarePoint}");
+                npc.Scare(ray.origin);
             }
         }
 
