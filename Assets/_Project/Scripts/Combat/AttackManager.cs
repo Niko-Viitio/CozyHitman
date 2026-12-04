@@ -22,10 +22,9 @@ public static class AttackManager
     
     private static RaycastResults Raycast(Vector3 origin, Vector3 direction, float distance = -1f, int layerMask = Physics.DefaultRaycastLayers)
     {
-        if (distance < 0) distance = raycastDefaultMaxDistance;
+        if (distance <= 0) distance = raycastDefaultMaxDistance;
         Ray ray = new Ray(origin, direction);
-        RaycastHit[] hits = Array.Empty<RaycastHit>();
-        Physics.RaycastNonAlloc(ray, hits, distance, layerMask);
+        RaycastHit[] hits = Physics.RaycastAll(ray, distance, layerMask);
         Array.Sort(hits, (x, y) => x.distance.CompareTo(y.distance)); // closest first
         return new RaycastResults(ray, hits);
     }
