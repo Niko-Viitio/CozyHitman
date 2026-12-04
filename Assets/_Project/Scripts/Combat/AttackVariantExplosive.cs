@@ -4,9 +4,10 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+[Serializable]
 public class AttackVariantExplosive : AttackVariant
 {
-    protected float lowestDamage;
+    [SerializeField] protected float lowestDamage;
 
     public AttackVariantExplosive(float highestDamage, float lowestDamage, float distance, float consequentHitPowerCoefficient)
         : base(highestDamage, distance, consequentHitPowerCoefficient)

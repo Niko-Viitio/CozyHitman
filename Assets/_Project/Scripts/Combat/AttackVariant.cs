@@ -1,14 +1,14 @@
 // A data-driven class that provides calling AttackManager methods with pre-filled arguments.
 
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
+[Serializable]
 public class AttackVariant
 {
-    protected float baseDamage;
-    protected float distance;
-    protected float consequentHitPowerCoefficient;
+    [SerializeField] protected float baseDamage;
+    [SerializeField] protected float distance;
+    [SerializeField] protected float consequentHitPowerCoefficient;
 
     public AttackVariant(float baseDamage, float distance, float consequentHitPowerCoefficient)
     {
