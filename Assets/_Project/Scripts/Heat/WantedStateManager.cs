@@ -3,8 +3,8 @@ using UnityEngine.Events;
 public class WantedStateManager : MonoBehaviour
 {
     public static WantedStateManager Instance;
-    UnityEvent<bool> OnWantedStateChange; // The event that should be used when wanting to listen to change of wanted state
-    public bool isWanted;
+    public UnityEvent<bool> OnWantedStateChange = new UnityEvent<bool>(); // The event that should be used when wanting to listen to change of wanted state
+    private bool isWanted;
     void Awake()
     {
         //Create a new instance and destroy duplicate if one already exists.
@@ -17,7 +17,7 @@ public class WantedStateManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    //To use in other scripts WantedStateManager.Instance.OnWantedStateChange.Addlistener(FunctionToBeFiredInOtherScript);
+    //To use in other scripts WantedStateManager.Instance.OnWantedStateChange.AddListener(FunctionToBeFiredInOtherScript);
     public void SetWantedState(bool wantedState)
     {
         if(wantedState == isWanted)
@@ -32,7 +32,7 @@ public class WantedStateManager : MonoBehaviour
         }
     }
    
-    //Set and Get - Mainly to use for buttons
+    //Set and Get - Setters mainly to use for buttons
     public void SetWantedTrue()
     {
         SetWantedState(true);
