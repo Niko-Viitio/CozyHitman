@@ -215,15 +215,13 @@ public class PlayerController : MonoBehaviour, IDamageable
     {
         health -= -hitData.inflictedDamage;
         playerUi.AddToHealth((int)-hitData.inflictedDamage);
-        if (health <= 0)
+        if (health <= 0 && !isDead)
         {
             HasDied?.Invoke(hitData);
             isDead = true;
             //TODO what being dead means
-            if (isDead) {
-                //just to suppress editor alert for not using isDead
-                Debug.Log("Player has died, now what?");
-            }
+            Debug.Log("Player has died, now what?");
+            
         }
     }
 }
