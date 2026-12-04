@@ -3,27 +3,40 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public static class AttackManager
 {
     public static float raycastDefaultMaxDistance = 1000.0f;
+
+    private class RaycastResults
+    {
+        public readonly Ray ray;
+        public readonly RaycastHit[] hits;
+        public RaycastResults(Ray ray, RaycastHit[] hits)
+        {
+            this.ray = ray;
+            this.hits = hits;
+        }
+    }
     
-    private static RaycastHit[] Raycast(Vector3 origin, Vector3 direction, float distance = -1f, int layerMask = Physics.DefaultRaycastLayers)
+    private static RaycastResults Raycast(Vector3 origin, Vector3 direction, float distance = -1f, int layerMask = Physics.DefaultRaycastLayers)
     {
         if (distance < 0) distance = raycastDefaultMaxDistance;
         Ray ray = new Ray(origin, direction);
         RaycastHit[] hits = Array.Empty<RaycastHit>();
         Physics.RaycastNonAlloc(ray, hits, distance, layerMask);
         Array.Sort(hits, (x, y) => x.distance.CompareTo(y.distance)); // closest first
-        return hits;
+        return new RaycastResults(ray, hits);
     }
 
-    private static List<IDamageable> RaycastAndDamage(float damage, Vector3 origin, Vector3 direction, float distance = -1f,
+    private static AttackResults RaycastAndDamage(float damage, Vector3 origin, Vector3 direction, float distance = -1f,
         float consequentHitPowerCoefficient = 0.0f, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
     {
         List<IDamageable> hitObjects = new List<IDamageable>();
         float powerCoefficient = 1.0f;
-        foreach (RaycastHit hit in Raycast(origin, direction, distance, layerMask))
+        RaycastResults raycast = Raycast(origin, direction, distance, layerMask);
+        foreach (RaycastHit hit in raycast.hits)
         {
             IDamageable hitObject = hit.collider.gameObject.GetComponent<IDamageable>();
             if (hitObject != null && (additionalCheck?.Invoke(hitObject) ?? true))
@@ -40,16 +53,16 @@ public static class AttackManager
             if (powerCoefficient <= 0.0) break;
         }
 
-        return hitObjects;
+        return new AttackResults(hitObjects, new List<RaycastHit>(raycast.hits), raycast.ray);
     }
 
-    public static List<IDamageable> Attack(float damage, Vector3 originPoint, Vector3 direction, float distance = -1f,
+    public static AttackResults Attack(float damage, Vector3 originPoint, Vector3 direction, float distance = -1f,
         float consequentHitPowerCoefficient = 0.0f, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
     {
         return RaycastAndDamage(damage, originPoint, direction, distance, consequentHitPowerCoefficient, layerMask, additionalCheck);
     }
 
-    public static List<IDamageable> Attack(float damage, Vector3 originPoint, Vector3 targetPoint,
+    public static AttackResults Attack(float damage, Vector3 originPoint, Vector3 targetPoint,
         float consequentHitPowerCoefficient = 0.0f, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
     {
         Vector3 direction = (targetPoint - originPoint).normalized;
@@ -57,16 +70,17 @@ public static class AttackManager
         return Attack(damage, originPoint, direction, distance, consequentHitPowerCoefficient, layerMask, additionalCheck);
     }
 
-    public static List<IDamageable> Attack(float damage, Vector3 originPoint, Transform targetObject,
+    public static AttackResults Attack(float damage, Vector3 originPoint, Transform targetObject,
         float consequentHitPowerCoefficient = 0.0f, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
     {
         return Attack(damage, originPoint, targetObject.position, consequentHitPowerCoefficient, layerMask, additionalCheck);
     }
     
-    public static List<IDamageable> Explode(float minDamage, float maxDamage, Vector3 origin, float maxExplosionDistance = 10f,
+    public static AttackResults Explode(float minDamage, float maxDamage, Vector3 origin, float maxExplosionDistance = 10f,
         float consequentHitPowerCoefficient = 0.0f, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
     {
         List<IDamageable> hitObjects = new List<IDamageable>();
+        List<RaycastHit> raycastHits = new List<RaycastHit>();
         MonoBehaviour[] scripts = GameObject.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
         foreach (MonoBehaviour script in scripts)
         {
@@ -76,15 +90,19 @@ public static class AttackManager
                 if (distance <= maxExplosionDistance)
                 {
                     float damage = maxDamage + (minDamage - maxDamage) * (distance / maxExplosionDistance); // damage linear falloff per distance...
-                    hitObjects.AddRange(
-                        Attack(damage, origin, script.transform.position, consequentHitPowerCoefficient, layerMask, (_damageable) => {
-                            if (hitObjects.Contains(_damageable)) return false; // allow every object be hit with only one ray!
+                    AttackResults attack = Attack(damage, origin, script.transform.position,
+                        consequentHitPowerCoefficient, layerMask, (_damageable) =>
+                        {
+                            if (hitObjects.Contains(_damageable))
+                                return false; // allow every object be hit with only one ray!
                             return additionalCheck?.Invoke(_damageable) ?? true;
-                        })
+                        }
                     );
+                    hitObjects.AddRange(attack.hitObjects);
+                    raycastHits.AddRange(attack.raycastHits);
                 }
             }
         }
-        return hitObjects;
+        return new AttackResults(hitObjects, raycastHits, null);
     }
 }

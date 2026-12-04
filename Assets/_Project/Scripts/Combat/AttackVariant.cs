@@ -17,7 +17,7 @@ public class AttackVariant
         this.consequentHitPowerCoefficient = consequentHitPowerCoefficient;
     }
 
-    public virtual List<IDamageable> Attack(Vector3 origin, Vector3 direction, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
+    public virtual AttackResults Attack(Vector3 origin, Vector3 direction, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
     {
         return AttackManager.Attack(baseDamage, origin, direction, distance, consequentHitPowerCoefficient, layerMask, additionalCheck);
     }

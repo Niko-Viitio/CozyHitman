@@ -14,12 +14,12 @@ public class AttackVariantExplosive : AttackVariant
         this.lowestDamage = lowestDamage;
     }
     
-    public override List<IDamageable> Attack(Vector3 origin, Vector3 direction, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
+    public override AttackResults Attack(Vector3 origin, Vector3 direction, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
     {
         return AttackManager.Explode(lowestDamage, baseDamage, origin, distance, consequentHitPowerCoefficient, layerMask, additionalCheck);
     }
     
-    public List<IDamageable> Attack(Vector3 origin, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
+    public AttackResults Attack(Vector3 origin, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
     {
         return AttackManager.Explode(lowestDamage, baseDamage, origin, distance, consequentHitPowerCoefficient, layerMask, additionalCheck);
     }
