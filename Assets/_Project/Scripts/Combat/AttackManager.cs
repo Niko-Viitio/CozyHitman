@@ -92,8 +92,9 @@ public static class AttackManager
                     AttackResults attack = Attack(damage, origin, script.transform.position,
                         consequentHitPowerCoefficient, layerMask, (_damageable) =>
                         {
-                            if (hitObjects.Contains(_damageable))
-                                return false; // allow every object be hit with only one ray!
+                            if (_damageable != damageable)
+                                return false; // every damageable has its own attack!
+                                              // Do not allow multiple hitting of the same object
                             return additionalCheck?.Invoke(_damageable) ?? true;
                         }
                     );
