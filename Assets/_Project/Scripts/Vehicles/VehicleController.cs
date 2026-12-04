@@ -63,6 +63,11 @@ namespace Vehicles
                 Debug.LogWarning($"{name}: no IVehicleInput component found. The car won't respond.", this);
         }
 
+        public void SetInputSource(IVehicleInput source)
+        {
+            InputSource = source;
+        }
+
         private void FixedUpdate()
         {
             float dt = Time.fixedDeltaTime;
