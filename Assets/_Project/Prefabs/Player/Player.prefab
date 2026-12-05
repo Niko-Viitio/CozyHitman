@@ -414,6 +414,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   playerUi: {fileID: 8427659256411424510}
+  inventory: {fileID: 0}
+  playerCamera: {fileID: 1436433099954530381}
   walkSpeed: 4
   runSpeed: 9
   crouchSpeed: 2

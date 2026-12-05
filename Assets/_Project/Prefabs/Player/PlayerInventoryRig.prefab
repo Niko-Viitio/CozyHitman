@@ -425,9 +425,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 38227297493318365}
     m_Modifications:
+    - target: {fileID: 203269771612316980, guid: d588de1358e0ed74284d6e1076cdae6d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 533594576864039593, guid: d588de1358e0ed74284d6e1076cdae6d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 672363061127298960, guid: d588de1358e0ed74284d6e1076cdae6d, type: 3}
+      propertyPath: inventory
+      value: 
+      objectReference: {fileID: 5086036089979936249}
+    - target: {fileID: 734966518258582467, guid: d588de1358e0ed74284d6e1076cdae6d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3067849914943281359, guid: d588de1358e0ed74284d6e1076cdae6d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5416555247702073834, guid: d588de1358e0ed74284d6e1076cdae6d, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6804574929458868990, guid: d588de1358e0ed74284d6e1076cdae6d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7168758748354608601, guid: d588de1358e0ed74284d6e1076cdae6d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8639561641232364423, guid: d588de1358e0ed74284d6e1076cdae6d, type: 3}
       propertyPath: m_LocalPosition.x

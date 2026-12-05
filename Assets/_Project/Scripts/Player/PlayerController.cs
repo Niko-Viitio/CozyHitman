@@ -7,6 +7,8 @@ public class PlayerController : MonoBehaviour
 {
 
     [SerializeField] private PlayerUI playerUi;
+    [SerializeField] private PlayerInventory inventory;
+    [SerializeField] private CameraController playerCamera;
     //set values for player walk and run speeds
     [Header("Movement speed settings")]
     [SerializeField] private float walkSpeed = 4.0f;
@@ -125,6 +127,11 @@ public class PlayerController : MonoBehaviour
         stamina = Mathf.Clamp(stamina, 0.0f, maxStamina);
 
         HandleMovement(inputHandler.Move);
+
+        if (inventory.SelectedItem is InventoryItemWeapon weapon)
+        {
+            weapon.UpdateWeapon(Time.deltaTime, playerCamera.transform.position, playerCamera.transform.forward);
+        }
     }
     private void HandleMovement(Vector2 moveInput)
     {
@@ -214,9 +221,20 @@ public class PlayerController : MonoBehaviour
 
     private void OnAttackStateChanged(bool state)
     {
+        if (inventory != null)
+        {
+            if (inventory.SelectedItem is InventoryItemWeapon weapon)
+            {
+                weapon.IsAttacking = state;
+            }
+        }
     }
 
     private void OnReloadRequested()
     {
+        if (inventory.SelectedItem is InventoryItemWeapon weapon)
+        {
+            weapon.StartReload();
+        }
     }
 }
