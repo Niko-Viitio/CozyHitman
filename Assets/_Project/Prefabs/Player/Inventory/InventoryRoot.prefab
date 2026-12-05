@@ -596,7 +596,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6f07bdd1aee8626449b89a169aabafac, type: 2}
   - {fileID: 11400000, guid: 30e5207bce117b642a5e552c190269b6, type: 2}
   - {fileID: 11400000, guid: 0c65dae7df3432b408cb585b564c4244, type: 2}
-  - {fileID: 11400000, guid: a7af24d285b7a664b9d15f33a45873f3, type: 2}
+  - {fileID: 11400000, guid: ecc9b4ad7def655d4ade060cc43e80e8, type: 2}
   selectedSlotIndex: 0
 --- !u!114 &8488394267905969357
 MonoBehaviour:
