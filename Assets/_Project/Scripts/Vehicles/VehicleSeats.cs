@@ -90,6 +90,34 @@ namespace Vehicles
                 controller.SetInputSource(null);
             }
         }
+
+        public void Exit()
+        {
+            //---CHECK IF THE VEHICLE HAS SOMEONE INSIDE IT---
+            if (!HasOccupant) return;
+
+            //---NO EXIT POINT SET UP: WARN AND STAY IN---
+            if (CurrentSeat.ExitPoint == null)
+            {
+                Debug.LogWarning($"{name}: seat '{CurrentSeat.name}' has no exit point.", this);
+                return;
+            }
+
+            //---GATHER WHAT WE NEED BEFORE CLEARING---
+            Transform exitpoint = CurrentSeat.ExitPoint;
+            IVehicleOccupant occupant = Occupant;
+            Quaternion exitRotation = Quaternion.Euler(0f, exitpoint.transform.rotation.eulerAngles.y, 0f);
+
+            //---CLEAR THE RECORDS---
+            CurrentSeat.SetOccupant(null);
+            CurrentSeat = null;
+            Occupant = null;
+            UpdateDriverInput();
+
+            //---TELL THE OCCUPANT WHERE TO STAND---
+            occupant.OnExitVehicle(exitpoint.position, exitRotation);
+          
+        }
     }
 }
 
