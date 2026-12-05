@@ -2492,7 +2492,7 @@ MonoBehaviour:
   tasksData: {fileID: 431522297}
   testAttackVariant:
     baseDamage: 40
-    distance: 0
+    maxDistance: 0
     consequentHitPowerCoefficient: 0
 --- !u!1 &1776197299
 GameObject:
