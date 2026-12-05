@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(InputHandler))]
@@ -65,17 +66,19 @@ public class PlayerController : MonoBehaviour
         //initialize values just in case weird awakes
         currentMoveSpeed = walkSpeed;
         stamina = maxStamina;
-
-
     }
 
     private void OnEnable()
     {
         inputHandler.JumpRequested += OnJumpRequested;
+        inputHandler.AttackStateChanged += OnAttackStateChanged;
+        inputHandler.ReloadRequested += OnReloadRequested;
     }
     private void OnDisable()
     {
         inputHandler.JumpRequested -= OnJumpRequested;
+        inputHandler.AttackStateChanged -= OnAttackStateChanged;
+        inputHandler.ReloadRequested -= OnReloadRequested;
     }
 
     void Update()
@@ -204,8 +207,16 @@ public class PlayerController : MonoBehaviour
         return true;
     }
 
-    private void OnJumpRequested ()
+    private void OnJumpRequested()
     {
         jumpRequested = true;
+    }
+
+    private void OnAttackStateChanged(bool state)
+    {
+    }
+
+    private void OnReloadRequested()
+    {
     }
 }
