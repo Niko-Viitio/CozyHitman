@@ -53,6 +53,7 @@ public class PlayerController : MonoBehaviour
     private bool jumpRequested;
     private float currentMoveSpeed;
     private Vector3 moveDirection = Vector3.zero;
+    private InventoryItemWeapon lastSelectedWeapon;
 
 
     private void Awake()
@@ -75,12 +76,14 @@ public class PlayerController : MonoBehaviour
         inputHandler.JumpRequested += OnJumpRequested;
         inputHandler.AttackStateChanged += OnAttackStateChanged;
         inputHandler.ReloadRequested += OnReloadRequested;
+        inventory.SelectedItemChanged += OnInventorySelectedItemChanged;
     }
     private void OnDisable()
     {
         inputHandler.JumpRequested -= OnJumpRequested;
         inputHandler.AttackStateChanged -= OnAttackStateChanged;
         inputHandler.ReloadRequested -= OnReloadRequested;
+        inventory.SelectedItemChanged -= OnInventorySelectedItemChanged;
     }
 
     void Update()
@@ -235,6 +238,24 @@ public class PlayerController : MonoBehaviour
         if (inventory.SelectedItem is InventoryItemWeapon weapon)
         {
             weapon.StartReload();
+        }
+    }
+
+    private void OnInventorySelectedItemChanged(InventoryItem item)
+    {
+        if (item is InventoryItemWeapon weapon)
+        {
+            if (lastSelectedWeapon) lastSelectedWeapon.AttackPerformed -= OnWeaponAttackPerformed;
+            lastSelectedWeapon = weapon;
+            lastSelectedWeapon.AttackPerformed += OnWeaponAttackPerformed;
+        }
+    }
+
+    private void OnWeaponAttackPerformed()
+    {
+        foreach (NPC.NonPlayableCharacter npc in NPC.NPCManager.Instance.GetAllInstances())
+        {
+            npc.Scare(gameObject);
         }
     }
 }
