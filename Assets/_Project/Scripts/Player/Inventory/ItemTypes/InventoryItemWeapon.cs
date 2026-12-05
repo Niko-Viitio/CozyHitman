@@ -92,6 +92,7 @@ public class InventoryItemWeapon : InventoryItem
     public void StartReload()
     {
         isReloading = true;
+        IsAttacking = false;
         currentReloadTime = reloadTime;
         Debug.Log("Starting reload");
     }
