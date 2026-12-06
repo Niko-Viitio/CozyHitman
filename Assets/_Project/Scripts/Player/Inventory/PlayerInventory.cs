@@ -1,9 +1,12 @@
 using System;
+using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class PlayerInventory : MonoBehaviour
 {
-    [SerializeField] private InventoryItem[] slots = new InventoryItem[5];
+    [SerializeField] private SOInventoryItem[] _startingInventory = new SOInventoryItem[5];
+    private InventoryItem[] slots = new InventoryItem[5];
     [SerializeField] private int selectedSlotIndex = -1;
 
     public event Action InventoryChanged;
@@ -14,6 +17,23 @@ public class PlayerInventory : MonoBehaviour
 
     public InventoryItem SelectedItem => GetItem(selectedSlotIndex);
 
+    private void Awake()
+    {
+        InitializeInventory();
+    }
+
+    private void InitializeInventory()
+    {
+        for (int i = 0; i < _startingInventory.Length; i++)
+        {
+            SOInventoryItem startingObject = _startingInventory[i];
+            if (startingObject is SOInventoryItemWeapon weapon)
+                slots[i] = new InventoryItemWeapon(weapon);
+            else
+                slots[i] = new InventoryItem(startingObject);
+        }
+    }
+    
     public InventoryItem GetItem(int index)
     {
         if (index < 0 || index >= slots.Length)

@@ -1,15 +1,18 @@
+using System;
 using UnityEngine;
 
-[CreateAssetMenu(
-    fileName = "NewInventoryItem",
-    menuName = "CozyHitman/Inventory/Item/Generic")]
-public class InventoryItem : ScriptableObject
+public class InventoryItem
 {
-    [SerializeField] private string displayName;
-    [SerializeField] private Sprite icon;
-    [SerializeField] private GameObject heldItemPrefab;
+    private SOInventoryItem asset;
+    public InventoryItem(SOInventoryItem asset)
+    {
+        if (asset != null)
+        {
+            this.asset = asset;
+        }
+    }
 
-    public string DisplayName => displayName;
-    public Sprite Icon => icon;
-    public GameObject HeldItemPrefab => heldItemPrefab;
+    public string DisplayName => asset.DisplayName;
+    public Sprite Icon => asset.Icon;
+    public GameObject HeldItemPrefab => asset.HeldItemPrefab;
 }

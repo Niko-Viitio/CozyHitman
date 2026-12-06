@@ -1,12 +1,10 @@
 using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
-[CreateAssetMenu(
-    fileName = "NewInventoryItemWeapon",
-    menuName = "CozyHitman/Inventory/Item/Weapon")]
 public class InventoryItemWeapon : InventoryItem
 {
+    private SOInventoryItemWeapon asset;
+    
     private bool isAttacking = false;
     public bool IsAttacking
     {
@@ -25,33 +23,39 @@ public class InventoryItemWeapon : InventoryItem
         }
     }
     
-    [SerializeField] private AttackVariant attackVariant;
+    private AttackVariant attackVariant;
     public AttackVariant AttackVariant => attackVariant;
 
-    [SerializeField] private float reloadTime;
+    private float reloadTime;
     public float ReloadTime => reloadTime;
     private float currentReloadTime = 0f;
     private bool isReloading = false;
 
-    [SerializeField] private float cooldownTime;
+    private float cooldownTime;
     public float CooldownTime => cooldownTime;
     private float currentCooldownTime = 0f;
     
-    [SerializeField] private int clipSize = 10;
+    private int clipSize;
     public int ClipSize => clipSize;
     private int loadedAmmo = 0;
     public int LoadedAmmo => loadedAmmo;
-    
     private int attacksSinceStartedAttacking = 0;
-    // 0 = fully automatic
-    // 1 = semi automatic
-    // 3 = 3-attack burst
-    // N = N-attack burst
-    [SerializeField] private int maxAttacksSinceStartedAttacking = 0;
-
+    private int maxAttacksSinceStartedAttacking;
     public int MaxAttacksSinceStartedAttacking => maxAttacksSinceStartedAttacking;
     public event Action AttackPerformed;
 
+    public InventoryItemWeapon(SOInventoryItemWeapon asset) : base(asset)
+    {
+        if (asset != null)
+        {
+            attackVariant = asset.AttackVariant;
+            reloadTime = asset.ReloadTime;
+            cooldownTime = asset.CooldownTime;
+            clipSize = asset.ClipSize;
+            maxAttacksSinceStartedAttacking = asset.MaxAttacksSinceStartedAttacking;
+        }
+    }
+    
     public void UpdateWeapon(float deltaTime, Vector3 cameraPosition, Vector3 cameraForwardDirection)
     {
         //Debug.Log($"Is attacking: {isAttacking} Is reloading: {isReloading}");
