@@ -38,8 +38,8 @@ public class InputHandler : MonoBehaviour
         sprintAction = InputSystem.actions.FindAction("Sprint");
         jumpAction = InputSystem.actions.FindAction("Jump");
         crouchAction = InputSystem.actions.FindAction("Crouch");
-        attackAction = InputSystem.actions.FindAction("Attack");
-        reloadAction = InputSystem.actions.FindAction("Reload");
+        attackAction = InputSystem.actions.FindAction("Player/Attack");
+        reloadAction = InputSystem.actions.FindAction("Player/Reload");
     }
 
     private void OnEnable()
