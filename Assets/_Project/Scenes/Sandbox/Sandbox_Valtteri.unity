@@ -3166,6 +3166,7 @@ MonoBehaviour:
   OnWantedStateChange:
     m_PersistentCalls:
       m_Calls: []
+  wantedTime: 2
 --- !u!4 &1181437460
 Transform:
   m_ObjectHideFlags: 0

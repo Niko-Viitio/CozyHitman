@@ -5,6 +5,7 @@ public class WantedStateManager : MonoBehaviour
     public static WantedStateManager Instance;
     public UnityEvent<bool> OnWantedStateChange = new UnityEvent<bool>(); // The event that should be used when wanting to listen to change of wanted state
     private bool isWanted;
+    [SerializeField] private float wantedTime = 5f;
     void Awake()
     {
         //Create a new instance and destroy duplicate if one already exists.
@@ -31,7 +32,18 @@ public class WantedStateManager : MonoBehaviour
             OnWantedStateChange.Invoke(isWanted);
         }
     }
-   
+    public void wantedTimer()
+    {
+        if (isWanted) //&& Not seen at the moment
+        {
+            wantedTime = wantedTime -1* Time.deltaTime;
+            if (wantedTime <= 0)
+            {
+                SetWantedFalse();
+                SetWantedTimer(5);
+            }
+        }
+    }
     //Set and Get - Setters mainly to use for buttons
     public void SetWantedTrue()
     {
@@ -40,6 +52,11 @@ public class WantedStateManager : MonoBehaviour
     public void SetWantedFalse()
     {
         SetWantedState(false);
+       
+    }
+    public void SetWantedTimer(float time)
+    {
+        wantedTime = time;
     }
     public bool GetWantedState()
     {
