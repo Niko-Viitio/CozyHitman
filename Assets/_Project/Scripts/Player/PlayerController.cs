@@ -76,14 +76,14 @@ public class PlayerController : MonoBehaviour
         inputHandler.JumpRequested += OnJumpRequested;
         inputHandler.AttackStateChanged += OnAttackStateChanged;
         inputHandler.ReloadRequested += OnReloadRequested;
-        inventory.SelectedItemChanged += OnInventorySelectedItemChanged;
+        if (inventory != null) inventory.SelectedItemChanged += OnInventorySelectedItemChanged;
     }
     private void OnDisable()
     {
         inputHandler.JumpRequested -= OnJumpRequested;
         inputHandler.AttackStateChanged -= OnAttackStateChanged;
         inputHandler.ReloadRequested -= OnReloadRequested;
-        inventory.SelectedItemChanged -= OnInventorySelectedItemChanged;
+        if (inventory != null) inventory.SelectedItemChanged -= OnInventorySelectedItemChanged;
     }
 
     void Update()
@@ -131,7 +131,7 @@ public class PlayerController : MonoBehaviour
 
         HandleMovement(inputHandler.Move);
 
-        if (inventory.SelectedItem is InventoryItemWeapon weapon)
+        if (inventory?.SelectedItem is InventoryItemWeapon weapon)
         {
             weapon.UpdateWeapon(Time.deltaTime, playerCamera.transform.position, playerCamera.transform.forward);
         }
@@ -224,18 +224,15 @@ public class PlayerController : MonoBehaviour
 
     private void OnAttackStateChanged(bool state)
     {
-        if (inventory != null)
+        if (inventory?.SelectedItem is InventoryItemWeapon weapon)
         {
-            if (inventory.SelectedItem is InventoryItemWeapon weapon)
-            {
-                weapon.IsAttacking = state;
-            }
+            weapon.IsAttacking = state;
         }
     }
 
     private void OnReloadRequested()
     {
-        if (inventory.SelectedItem is InventoryItemWeapon weapon)
+        if (inventory?.SelectedItem is InventoryItemWeapon weapon)
         {
             weapon.StartReload();
         }
