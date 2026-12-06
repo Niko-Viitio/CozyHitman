@@ -242,7 +242,7 @@ public class PlayerController : MonoBehaviour
     {
         if (item is InventoryItemWeapon weapon)
         {
-            if (lastSelectedWeapon) lastSelectedWeapon.AttackPerformed -= OnWeaponAttackPerformed;
+            if (lastSelectedWeapon != null) lastSelectedWeapon.AttackPerformed -= OnWeaponAttackPerformed;
             lastSelectedWeapon = weapon;
             lastSelectedWeapon.AttackPerformed += OnWeaponAttackPerformed;
         }
