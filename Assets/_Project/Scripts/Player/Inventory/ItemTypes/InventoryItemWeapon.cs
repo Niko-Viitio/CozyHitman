@@ -29,7 +29,9 @@ public class InventoryItemWeapon : InventoryItem
     private float reloadTime;
     public float ReloadTime => reloadTime;
     private float currentReloadTime = 0f;
+    public float CurrentReloadTime => currentReloadTime;
     private bool isReloading = false;
+    public bool IsReloading => isReloading;
 
     private float cooldownTime;
     public float CooldownTime => cooldownTime;
@@ -113,5 +115,11 @@ public class InventoryItemWeapon : InventoryItem
     {
         isReloading = false;
         Debug.Log("Interrupted reload");
+    }
+
+    public void OnDisarmed()
+    {
+        IsAttacking = false;
+        if (IsReloading) InterruptReload();
     }
 }

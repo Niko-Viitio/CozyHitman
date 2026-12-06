@@ -53,7 +53,9 @@ public class PlayerController : MonoBehaviour
     private bool jumpRequested;
     private float currentMoveSpeed;
     private Vector3 moveDirection = Vector3.zero;
-    private InventoryItemWeapon lastSelectedWeapon;
+    // Either inventory.SelectedItem, if it's weapon, or null if not.
+    // Used only in OnInventorySelectedItemChanged for proper event subscription.
+    private InventoryItemWeapon selectedWeapon;
 
 
     private void Awake()
@@ -76,14 +78,26 @@ public class PlayerController : MonoBehaviour
         inputHandler.JumpRequested += OnJumpRequested;
         inputHandler.AttackStateChanged += OnAttackStateChanged;
         inputHandler.ReloadRequested += OnReloadRequested;
-        if (inventory != null) inventory.SelectedItemChanged += OnInventorySelectedItemChanged;
+        if (inventory != null)
+        {
+            inventory.SelectedItemChanged += OnInventorySelectedItemChanged;
+            if (inventory.SelectedItem != selectedWeapon)
+            {
+                // immediate item change if inventory's currently selected item is something different from selectedWeapon.
+                OnInventorySelectedItemChanged(inventory.SelectedItem);
+            }
+        }
     }
     private void OnDisable()
     {
         inputHandler.JumpRequested -= OnJumpRequested;
         inputHandler.AttackStateChanged -= OnAttackStateChanged;
         inputHandler.ReloadRequested -= OnReloadRequested;
-        if (inventory != null) inventory.SelectedItemChanged -= OnInventorySelectedItemChanged;
+        if (inventory != null)
+        {
+            inventory.SelectedItemChanged -= OnInventorySelectedItemChanged;
+        }
+        selectedWeapon?.OnDisarmed();
     }
 
     void Update()
@@ -240,11 +254,21 @@ public class PlayerController : MonoBehaviour
 
     private void OnInventorySelectedItemChanged(InventoryItem item)
     {
+        // stop using current weapon
+        if (selectedWeapon != null)
+        {
+            selectedWeapon.AttackPerformed -= OnWeaponAttackPerformed;
+            selectedWeapon.OnDisarmed();
+        }
+        // try to switch to a new one
         if (item is InventoryItemWeapon weapon)
         {
-            if (lastSelectedWeapon != null) lastSelectedWeapon.AttackPerformed -= OnWeaponAttackPerformed;
-            lastSelectedWeapon = weapon;
-            lastSelectedWeapon.AttackPerformed += OnWeaponAttackPerformed;
+            selectedWeapon = weapon;
+            selectedWeapon.AttackPerformed += OnWeaponAttackPerformed;
+        }
+        else
+        {
+            selectedWeapon = null;
         }
     }
 
