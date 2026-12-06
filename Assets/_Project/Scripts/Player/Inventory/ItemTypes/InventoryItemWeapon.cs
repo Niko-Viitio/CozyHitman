@@ -26,6 +26,7 @@ public class InventoryItemWeapon : InventoryItem
     }
     
     [SerializeField] private AttackVariant attackVariant;
+    public AttackVariant AttackVariant => attackVariant;
 
     [SerializeField] private float reloadTime;
     public float ReloadTime => reloadTime;
@@ -48,6 +49,7 @@ public class InventoryItemWeapon : InventoryItem
     // N = N-attack burst
     [SerializeField] private int maxAttacksSinceStartedAttacking = 0;
 
+    public int MaxAttacksSinceStartedAttacking => maxAttacksSinceStartedAttacking;
     public event Action AttackPerformed;
 
     public void UpdateWeapon(float deltaTime, Vector3 cameraPosition, Vector3 cameraForwardDirection)
@@ -67,16 +69,16 @@ public class InventoryItemWeapon : InventoryItem
         {
             if (
                 isAttacking
-                && (loadedAmmo > 0 || clipSize <= 0)
-                && (attacksSinceStartedAttacking < maxAttacksSinceStartedAttacking || maxAttacksSinceStartedAttacking <= 0 )
+                && (loadedAmmo > 0 || ClipSize <= 0)
+                && (attacksSinceStartedAttacking < MaxAttacksSinceStartedAttacking || MaxAttacksSinceStartedAttacking <= 0 )
             )
             {
                 if (currentCooldownTime <= 0f)
                 {
                     PerformAttack(cameraPosition, cameraForwardDirection);
                     loadedAmmo = Mathf.Max(loadedAmmo - 1, 0);
-                    currentCooldownTime = cooldownTime;
-                    Debug.Log($"Attack performed ({attacksSinceStartedAttacking}/{maxAttacksSinceStartedAttacking}) | Ammo: {LoadedAmmo}/{ClipSize}");
+                    currentCooldownTime = CooldownTime;
+                    Debug.Log($"Attack performed ({attacksSinceStartedAttacking}/{MaxAttacksSinceStartedAttacking}) | Ammo: {LoadedAmmo}/{ClipSize}");
                 }
             }
         }
@@ -84,7 +86,7 @@ public class InventoryItemWeapon : InventoryItem
 
     private void PerformAttack(Vector3 origin, Vector3 direction)
     {
-        attackVariant.Attack(origin, direction);
+        AttackVariant.Attack(origin, direction);
         attacksSinceStartedAttacking++;
         AttackPerformed?.Invoke();
     }
@@ -93,13 +95,13 @@ public class InventoryItemWeapon : InventoryItem
     {
         isReloading = true;
         IsAttacking = false;
-        currentReloadTime = reloadTime;
+        currentReloadTime = ReloadTime;
         Debug.Log("Starting reload");
     }
     
     private void FinishReload()
     {
-        loadedAmmo = clipSize;
+        loadedAmmo = ClipSize;
         Debug.Log("Finished reload");
     }
 
