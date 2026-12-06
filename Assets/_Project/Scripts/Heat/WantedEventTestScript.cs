@@ -11,7 +11,7 @@ public class WantedEventTestScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        WantedStateManager.Instance.wantedTimer();
+        WantedStateManager.Instance.WantedTimer();
         
     }
     void WantedEventFiredCheck(bool isWanted)
