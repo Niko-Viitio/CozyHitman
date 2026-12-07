@@ -130,7 +130,7 @@ MonoBehaviour:
   - {fileID: 5245992052308702346}
   groundMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 128
 --- !u!114 &8329700144717957316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197,8 +197,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9b4f7bbc413b214faa8fe1361e5661e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vehicles.VehicleSeats
-  vehicleSeats: []
-  driveWithoutOccupant: 1
+  vehicleSeats:
+  - {fileID: 2142245483294622810}
+  - {fileID: 6861529011377227374}
+  - {fileID: 8547577508394495162}
+  - {fileID: 3000970962992496856}
+  driveWithoutOccupant: 0
 --- !u!1 &1170221562665019374
 GameObject:
   m_ObjectHideFlags: 0
@@ -270,7 +274,7 @@ Transform:
   m_GameObject: {fileID: 1202865938008274846}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.96, y: 0.26, z: 1.87}
+  m_LocalPosition: {x: 0.69, y: 0.039, z: 1.853}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -766,7 +770,7 @@ Transform:
   m_GameObject: {fileID: 4532143966722492391}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.87, y: 0.3, z: 2}
+  m_LocalPosition: {x: -0.79, y: -0.047, z: 1.778}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -942,7 +946,7 @@ Transform:
   m_GameObject: {fileID: 6061754476347376010}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.91, y: 0.28, z: -2.04}
+  m_LocalPosition: {x: -0.75, y: -0.025, z: -1.833}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -961,7 +965,7 @@ GameObject:
   - component: {fileID: 1347534924505991603}
   - component: {fileID: 6893055619977511197}
   m_Layer: 0
-  m_Name: CarChassis
+  m_Name: CarBody
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1319,7 +1323,7 @@ Transform:
   m_GameObject: {fileID: 8837344816872804607}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.85, y: 0.34, z: -2.06}
+  m_LocalPosition: {x: 0.75, y: -0.002, z: -1.87}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

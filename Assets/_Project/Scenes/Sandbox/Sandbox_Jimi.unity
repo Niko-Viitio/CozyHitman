@@ -773,69 +773,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 708109323243810541, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.79
-      objectReference: {fileID: 0}
-    - target: {fileID: 708109323243810541, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.047
-      objectReference: {fileID: 0}
-    - target: {fileID: 708109323243810541, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1.778
-      objectReference: {fileID: 0}
     - target: {fileID: 1165176689539526408, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
       propertyPath: m_Name
       value: Car
-      objectReference: {fileID: 0}
-    - target: {fileID: 1418563345844102254, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 1418563345844102254, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.002
-      objectReference: {fileID: 0}
-    - target: {fileID: 1418563345844102254, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1.87
-      objectReference: {fileID: 0}
-    - target: {fileID: 2025120030636084882, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: driveWithoutOccupant
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2025120030636084882, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: vehicleSeats.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 2025120030636084882, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: 'vehicleSeats.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8514011654306435162}
-    - target: {fileID: 2025120030636084882, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: 'vehicleSeats.Array.data[1]'
-      value: 
-      objectReference: {fileID: 8514011654306435161}
-    - target: {fileID: 2025120030636084882, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: 'vehicleSeats.Array.data[2]'
-      value: 
-      objectReference: {fileID: 8514011654306435160}
-    - target: {fileID: 2025120030636084882, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: 'vehicleSeats.Array.data[3]'
-      value: 
-      objectReference: {fileID: 8514011654306435159}
-    - target: {fileID: 5245992052308702346, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 5245992052308702346, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.025
-      objectReference: {fileID: 0}
-    - target: {fileID: 5245992052308702346, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1.833
       objectReference: {fileID: 0}
     - target: {fileID: 5817921016907669549, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
       propertyPath: m_LocalPosition.x
@@ -877,30 +817,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6104737668758011616, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_Name
-      value: CarBody
-      objectReference: {fileID: 0}
-    - target: {fileID: 6893055619977511197, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7942748217393966214, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: groundMask.m_Bits
-      value: 128
-      objectReference: {fileID: 0}
-    - target: {fileID: 8813410170651832111, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.69
-      objectReference: {fileID: 0}
-    - target: {fileID: 8813410170651832111, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.039
-      objectReference: {fileID: 0}
-    - target: {fileID: 8813410170651832111, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1.853
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -917,50 +833,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9b4f7bbc413b214faa8fe1361e5661e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vehicles.VehicleSeats
---- !u!114 &8514011654306435159 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3000970962992496856, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-  m_PrefabInstance: {fileID: 8514011654306435157}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fb54d05a2eeac949b1868b12419abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Vehicles.VehicleSeat
---- !u!114 &8514011654306435160 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8547577508394495162, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-  m_PrefabInstance: {fileID: 8514011654306435157}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fb54d05a2eeac949b1868b12419abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Vehicles.VehicleSeat
---- !u!114 &8514011654306435161 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6861529011377227374, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-  m_PrefabInstance: {fileID: 8514011654306435157}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fb54d05a2eeac949b1868b12419abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Vehicles.VehicleSeat
---- !u!114 &8514011654306435162 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2142245483294622810, guid: d5feb443f6f337b4fb078e722c933689, type: 3}
-  m_PrefabInstance: {fileID: 8514011654306435157}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fb54d05a2eeac949b1868b12419abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Vehicles.VehicleSeat
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
