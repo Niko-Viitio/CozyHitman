@@ -611,8 +611,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5032517616065017936, guid: 71b4dfda532ccc5bda3554b5aef0055f, type: 3}
+      propertyPath: minimumNPCAmount
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5032517616065017936, guid: 71b4dfda532ccc5bda3554b5aef0055f, type: 3}
       propertyPath: randomSpawnRadius
-      value: 20
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7275642935753313991, guid: 71b4dfda532ccc5bda3554b5aef0055f, type: 3}
       propertyPath: m_Name
