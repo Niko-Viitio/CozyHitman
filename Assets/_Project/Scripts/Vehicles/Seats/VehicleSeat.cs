@@ -9,7 +9,7 @@ namespace Vehicles
 
     public class VehicleSeat : MonoBehaviour
     {
-        [Tooltip("Where the occupant stands after getting out. Empty = next to the seat.")]
+        [Tooltip("Where the occupant stands after getting out. Required.")]
         [SerializeField] private Transform exitPoint;
 
         [Tooltip("Tick for the driver seat: whoever sits here controls the car.")]

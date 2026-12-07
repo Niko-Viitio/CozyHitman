@@ -23,7 +23,7 @@ namespace Vehicles
             occupant = GetComponent<PlayerVehicleOccupant>();
 
             if (seats == null)
-                Debug.LogWarning("Seats script not referenced in the vehicle tester!");
+                Debug.LogWarning($"{name}: no VehicleSeats assigned.", this);
         }
 
         private void Update()
