@@ -322,7 +322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NoticeScript
   visionAngle: 90
-  visionLength: 200
+  visionLength: 20
   indicator: {fileID: 6908576852543334416}
 --- !u!1 &6908576852543334416
 GameObject:
