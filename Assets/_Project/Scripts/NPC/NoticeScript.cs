@@ -21,11 +21,14 @@ public class NoticeScript : MonoBehaviour
 
         foreach (Collider target in targetsInFOV)
         {
-            if (target.CompareTag("Player"))
+            if (Physics.Raycast(transform.position, (target.transform.position - transform.position).normalized, out RaycastHit hit, visionLength))
             {
-                float angle = Vector3.Angle(transform.forward, target.transform.position - transform.position);
-                seesThePlayer = Mathf.Abs(angle) < visionAngle / 2;
-                break;
+                if (hit.collider.CompareTag("Player"))
+                {
+                    float angle = Vector3.Angle(transform.forward, target.transform.position - transform.position);
+                    seesThePlayer = Mathf.Abs(angle) < visionAngle / 2;
+                    break;
+                }
             }
         }
 
@@ -35,6 +38,9 @@ public class NoticeScript : MonoBehaviour
     private void HoldNoticeIndicator(bool seesThePlayer)
     {
         indicator.SetActive(seesThePlayer);
+
+        if (seesThePlayer)
+            Debug.Log("Sees the player");
     }
 
     private void OnDrawGizmos()
