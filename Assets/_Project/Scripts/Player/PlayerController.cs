@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(InputHandler))]
@@ -6,6 +7,8 @@ public class PlayerController : MonoBehaviour, IDamageable
 {
 
     [SerializeField] private PlayerUI playerUi;
+    [SerializeField] private PlayerInventory inventory;
+    [SerializeField] private CameraController playerCamera;
     //set values for player walk and run speeds
     [Header("Movement speed settings")]
     [SerializeField] private float walkSpeed = 4.0f;
@@ -52,6 +55,9 @@ public class PlayerController : MonoBehaviour, IDamageable
     private bool jumpRequested;
     private float currentMoveSpeed;
     private Vector3 moveDirection = Vector3.zero;
+    // Either inventory.SelectedItem, if it's weapon, or null if not.
+    // Used only in OnInventorySelectedItemChanged for proper event subscription.
+    private InventoryItemWeapon selectedWeapon;
 
 
     private void Awake()
@@ -67,17 +73,33 @@ public class PlayerController : MonoBehaviour, IDamageable
         //initialize values just in case weird awakes
         currentMoveSpeed = walkSpeed;
         stamina = maxStamina;
-
-
     }
 
     private void OnEnable()
     {
         inputHandler.JumpRequested += OnJumpRequested;
+        inputHandler.AttackStateChanged += OnAttackStateChanged;
+        inputHandler.ReloadRequested += OnReloadRequested;
+        if (inventory != null)
+        {
+            inventory.SelectedItemChanged += OnInventorySelectedItemChanged;
+            if (inventory.SelectedItem != selectedWeapon)
+            {
+                // immediate item change if inventory's currently selected item is something different from selectedWeapon.
+                OnInventorySelectedItemChanged(inventory.SelectedItem);
+            }
+        }
     }
     private void OnDisable()
     {
         inputHandler.JumpRequested -= OnJumpRequested;
+        inputHandler.AttackStateChanged -= OnAttackStateChanged;
+        inputHandler.ReloadRequested -= OnReloadRequested;
+        if (inventory != null)
+        {
+            inventory.SelectedItemChanged -= OnInventorySelectedItemChanged;
+        }
+        selectedWeapon?.OnDisarmed();
     }
 
     void Update()
@@ -124,6 +146,11 @@ public class PlayerController : MonoBehaviour, IDamageable
         stamina = Mathf.Clamp(stamina, 0.0f, maxStamina);
 
         HandleMovement(inputHandler.Move);
+
+        if (inventory?.SelectedItem is InventoryItemWeapon weapon)
+        {
+            weapon.UpdateWeapon(Time.deltaTime, playerCamera.transform.position, playerCamera.transform.forward);
+        }
     }
     private void HandleMovement(Vector2 moveInput)
     {
@@ -206,11 +233,55 @@ public class PlayerController : MonoBehaviour, IDamageable
         return true;
     }
 
-    private void OnJumpRequested ()
+    private void OnJumpRequested()
     {
         jumpRequested = true;
     }
 
+    private void OnAttackStateChanged(bool state)
+    {
+        if (inventory?.SelectedItem is InventoryItemWeapon weapon)
+        {
+            weapon.IsAttacking = state;
+        }
+    }
+
+    private void OnReloadRequested()
+    {
+        if (inventory?.SelectedItem is InventoryItemWeapon weapon)
+        {
+            weapon.StartReload();
+        }
+    }
+
+    private void OnInventorySelectedItemChanged(InventoryItem item)
+    {
+        // stop using current weapon
+        if (selectedWeapon != null)
+        {
+            selectedWeapon.AttackPerformed -= OnWeaponAttackPerformed;
+            selectedWeapon.OnDisarmed();
+        }
+        // try to switch to a new one
+        if (item is InventoryItemWeapon weapon)
+        {
+            selectedWeapon = weapon;
+            selectedWeapon.AttackPerformed += OnWeaponAttackPerformed;
+        }
+        else
+        {
+            selectedWeapon = null;
+        }
+    }
+
+    private void OnWeaponAttackPerformed()
+    {
+        foreach (NPC.NonPlayableCharacter npc in NPC.NPCManager.Instance.GetAllInstances())
+        {
+            npc.Scare(gameObject);
+        }
+    }
+    
     public void TakeHit(HitData hitData)
     {
         health -= -hitData.inflictedDamage;

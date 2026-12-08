@@ -9,6 +9,8 @@ public class InputHandler : MonoBehaviour
     private InputAction sprintAction;
     private InputAction jumpAction;
     private InputAction crouchAction;
+    private InputAction attackAction;
+    private InputAction reloadAction;
 
     public Vector2 Move => moveAction.ReadValue<Vector2>();
 
@@ -26,6 +28,8 @@ public class InputHandler : MonoBehaviour
     }
 
     public event Action JumpRequested;
+    public event Action<bool> AttackStateChanged;
+    public event Action ReloadRequested;
 
     private void Awake()
     {
@@ -34,6 +38,8 @@ public class InputHandler : MonoBehaviour
         sprintAction = InputSystem.actions.FindAction("Player/Sprint");
         jumpAction = InputSystem.actions.FindAction("Player/Jump");
         crouchAction = InputSystem.actions.FindAction("Player/Crouch");
+        attackAction = InputSystem.actions.FindAction("Player/Attack");
+        reloadAction = InputSystem.actions.FindAction("Player/Reload");
     }
 
     private void OnEnable()
@@ -43,24 +49,42 @@ public class InputHandler : MonoBehaviour
         sprintAction.Enable();
         jumpAction.Enable();
         crouchAction.Enable();
+        attackAction.Enable();
+        reloadAction.Enable();
 
         jumpAction.performed += OnJumpPerformed;
+        attackAction.started += OnAttackStarted;
+        attackAction.canceled += OnAttackStopped;
+        reloadAction.performed += OnReloadPerformed;
     }
 
     private void OnDisable()
     {
         //unsubscribe from actions on script stop
         jumpAction.performed -= OnJumpPerformed;
+        attackAction.started -= OnAttackStarted;
+        attackAction.canceled -= OnAttackStopped;
+        reloadAction.performed -= OnReloadPerformed;
 
         moveAction.Disable();
         sprintAction.Disable();
         jumpAction.Disable();
         crouchAction.Disable();
+        attackAction.Disable();
+        reloadAction.Disable();
     }
 
 
     private void OnJumpPerformed(InputAction.CallbackContext context)
     {
         JumpRequested?.Invoke();
+    }
+
+    private void OnAttackStarted(InputAction.CallbackContext context) => AttackStateChanged?.Invoke(true);
+    private void OnAttackStopped(InputAction.CallbackContext context) => AttackStateChanged?.Invoke(false);
+
+    private void OnReloadPerformed(InputAction.CallbackContext context)
+    {
+        ReloadRequested?.Invoke();
     }
 }

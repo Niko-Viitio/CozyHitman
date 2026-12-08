@@ -1,24 +1,18 @@
+using System;
 using UnityEngine;
 
-public enum ItemCategory
+public class InventoryItem
 {
-    Weapon,
-    Tool,
-    Other
-}
+    private SOInventoryItem asset;
+    public InventoryItem(SOInventoryItem asset)
+    {
+        if (asset != null)
+        {
+            this.asset = asset;
+        }
+    }
 
-[CreateAssetMenu(
-    fileName = "NewInventoryItem",
-    menuName = "CozyHitman/Inventory/Item")]
-public class InventoryItem : ScriptableObject
-{
-    [SerializeField] private string displayName;
-    [SerializeField] private Sprite icon;
-    [SerializeField] private ItemCategory category;
-    [SerializeField] private GameObject heldItemPrefab;
-
-    public string DisplayName => displayName;
-    public Sprite Icon => icon;
-    public ItemCategory Category => category;
-    public GameObject HeldItemPrefab => heldItemPrefab;
+    public string DisplayName => asset.DisplayName;
+    public Sprite Icon => asset.Icon;
+    public GameObject HeldItemPrefab => asset.HeldItemPrefab;
 }
