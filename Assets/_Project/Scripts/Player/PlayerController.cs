@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(InputHandler))]
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IDamageable
 {
 
     [SerializeField] private PlayerUI playerUi;
@@ -16,7 +16,6 @@ public class PlayerController : MonoBehaviour
 
     //set values for player crouch system
     [Header("Crouch settings")]
-
     [SerializeField] private float crouchSpeed = 2.0f;
     [SerializeField] private float crouchHeight = 1.0f;
     //which layers to detect for CanStandUp function
@@ -39,6 +38,9 @@ public class PlayerController : MonoBehaviour
     [Header("Health settings")]
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private float health = 100.0f;
+    public event System.Action<HitData> HasDied;
+    private bool isDead = false;
+
 
 
 
@@ -277,6 +279,20 @@ public class PlayerController : MonoBehaviour
         foreach (NPC.NonPlayableCharacter npc in NPC.NPCManager.Instance.GetAllInstances())
         {
             npc.Scare(gameObject);
+        }
+    }
+    
+    public void TakeHit(HitData hitData)
+    {
+        health -= -hitData.inflictedDamage;
+        playerUi.AddToHealth((int)-hitData.inflictedDamage);
+        if (health <= 0 && !isDead)
+        {
+            HasDied?.Invoke(hitData);
+            isDead = true;
+            //TODO what being dead means
+            Debug.Log("Player has died, now what?");
+            
         }
     }
 }

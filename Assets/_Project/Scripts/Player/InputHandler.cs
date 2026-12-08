@@ -34,10 +34,10 @@ public class InputHandler : MonoBehaviour
     private void Awake()
     {
         //set declared actions from inputSystem
-        moveAction = InputSystem.actions.FindAction("Move");
-        sprintAction = InputSystem.actions.FindAction("Sprint");
-        jumpAction = InputSystem.actions.FindAction("Jump");
-        crouchAction = InputSystem.actions.FindAction("Crouch");
+        moveAction = InputSystem.actions.FindAction("Player/Move");
+        sprintAction = InputSystem.actions.FindAction("Player/Sprint");
+        jumpAction = InputSystem.actions.FindAction("Player/Jump");
+        crouchAction = InputSystem.actions.FindAction("Player/Crouch");
         attackAction = InputSystem.actions.FindAction("Player/Attack");
         reloadAction = InputSystem.actions.FindAction("Player/Reload");
     }
