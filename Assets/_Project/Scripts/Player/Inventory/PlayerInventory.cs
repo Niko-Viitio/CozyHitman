@@ -1,7 +1,5 @@
 using System;
-using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class PlayerInventory : MonoBehaviour
 {
@@ -26,6 +24,7 @@ public class PlayerInventory : MonoBehaviour
     {
         for (int i = 0; i < _startingInventory.Length; i++)
         {
+            if (_startingInventory[i] == null) continue; // skip null entry
             SOInventoryItem startingObject = _startingInventory[i];
             if (startingObject is SOInventoryItemWeapon weapon)
                 slots[i] = new InventoryItemWeapon(weapon);
