@@ -56,7 +56,7 @@ public class PlayerInteractor : MonoBehaviour
             target.Interact(this);
 
             target = FindTarget();
-            SetPrompt(target != null ? target.InteractionPrompt : "");
+            UpdatePromptForTarget(target);
         }
     }
 

@@ -197,3 +197,31 @@ Tested in Sandbox_Julia:
 - Item pickup and removal
 - Door interaction, range and wall blocking
 - Internal references preserved on a fresh prefab instance
+
+## Weapon pickup integration
+
+ItemPickup accepts an SOInventoryItem asset. On interaction, it creates
+an InventoryItemWeapon for weapon assets or an InventoryItem for other
+items, then attempts to add it to the player's inventory.
+
+Each weapon pickup creates a separate runtime instance with independent
+ammo and reload state. Selecting a weapon connects it to the existing
+weapon controls: R to reload and the left mouse button to attack.
+
+When the inventory is full, the pickup remains in the world and
+"Inventory is full" feedback is displayed temporarily.
+
+### Sandbox_Julia test setup
+
+BottlePickup and two PistolPickup objects provide pickup tests.
+World-space icons identify the items; colliders remain enabled for
+interaction. The last two starting inventory slots are empty.
+
+Verified manually:
+- Ordinary item and weapon pickup.
+- Slot selection and weapon reloading/firing.
+- Independent ammo for two weapons using the same asset.
+- Full-inventory feedback and pickup after freeing a slot.
+
+NPCManager skips automatic spawning when no NPC prefab is assigned,
+allowing weapon tests in a scene without configured NPC spawning.

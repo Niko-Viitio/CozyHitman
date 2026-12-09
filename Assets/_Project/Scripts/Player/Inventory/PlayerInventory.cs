@@ -86,8 +86,7 @@ public class PlayerInventory : MonoBehaviour
         // Stop attacking of a currently held weapon before switching to another one
         if (SelectedItem is InventoryItemWeapon weapon)
         {
-            weapon.IsAttacking = false;
-            weapon.InterruptReload();
+            weapon.OnDisarmed();
         }
         selectedSlotIndex = index;
         SelectedItemChanged?.Invoke(SelectedItem);
