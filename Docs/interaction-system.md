@@ -225,3 +225,10 @@ Verified manually:
 
 NPCManager skips automatic spawning when no NPC prefab is assigned,
 allowing weapon tests in a scene without configured NPC spawning.
+
+### UniversalTestScene verification
+
+Added two pistol pickups and one bottle pickup near the player.
+The last two starting inventory slots are empty on the scene instance.
+
+Verified weapon pickup, reloading, firing and door interaction.
