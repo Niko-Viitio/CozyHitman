@@ -20,7 +20,7 @@ namespace NPC
         private void Update()
         {
             RemoveDestroyedInstances();
-            if (autoSpawn)
+            if (autoSpawn && prefab != null)
             {
                 if (instances.Count < minimumNPCAmount)
                 {
