@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(PlayerInventory))]
 public class InventorySandboxTest : MonoBehaviour
 {
-    [SerializeField] private InventoryItem testItem;
+    [SerializeField] private SOInventoryItem testItemAsset;
 
     private PlayerInventory inventory;
 
@@ -20,6 +20,10 @@ public class InventorySandboxTest : MonoBehaviour
             return;
         }
 
+        InventoryItem testItem;
+        if (testItemAsset is SOInventoryItemWeapon weaponAsset)  testItem = new InventoryItemWeapon(weaponAsset);
+        else testItem = new InventoryItem(testItemAsset);
+        
         bool added = inventory.TryAddItem(testItem);
 
         Debug.Log(added

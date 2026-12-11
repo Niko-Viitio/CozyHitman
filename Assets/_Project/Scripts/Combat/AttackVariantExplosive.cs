@@ -21,6 +21,6 @@ public class AttackVariantExplosive : AttackVariant
     
     public AttackResults Attack(Vector3 origin, int layerMask = Physics.DefaultRaycastLayers, Predicate<IDamageable> additionalCheck = null)
     {
-        return AttackManager.Explode(lowestDamage, baseDamage, origin, distance, consequentHitPowerCoefficient, layerMask, additionalCheck);
+        return AttackManager.Explode(lowestDamage, baseDamage, origin, maxDistance, consequentHitPowerCoefficient, layerMask, additionalCheck);
     }
 }

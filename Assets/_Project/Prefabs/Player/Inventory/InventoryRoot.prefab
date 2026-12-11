@@ -591,12 +591,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ec3734d09762f44bb707f710f290b63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
-  slots:
+  _startingInventory:
   - {fileID: 11400000, guid: babaec0fc8977fa4396804b2b4af5164, type: 2}
   - {fileID: 11400000, guid: 6f07bdd1aee8626449b89a169aabafac, type: 2}
   - {fileID: 11400000, guid: 30e5207bce117b642a5e552c190269b6, type: 2}
   - {fileID: 11400000, guid: 0c65dae7df3432b408cb585b564c4244, type: 2}
-  - {fileID: 11400000, guid: a7af24d285b7a664b9d15f33a45873f3, type: 2}
+  - {fileID: 11400000, guid: ecc9b4ad7def655d4ade060cc43e80e8, type: 2}
   selectedSlotIndex: 0
 --- !u!114 &8488394267905969357
 MonoBehaviour:
@@ -622,7 +622,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d3a3713abd0b1a439e6886ffb8cc8c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventorySandboxTest
-  testItem: {fileID: 11400000, guid: 25a73eaf67136024bb1e8d1b94ee9e68, type: 2}
+  testItemAsset: {fileID: 11400000, guid: 25a73eaf67136024bb1e8d1b94ee9e68, type: 2}
 --- !u!1 &1420127825616486419
 GameObject:
   m_ObjectHideFlags: 0
