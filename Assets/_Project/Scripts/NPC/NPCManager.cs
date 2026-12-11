@@ -6,7 +6,7 @@ using UnityEngine.AI;
 
 namespace NPC
 {
-    public class NPCManager : MonoBehaviour
+    public class NPCManager : MonoSingleton<NPCManager>
     {
         [SerializeField] private float randomSpawnRadius = 100f;
         [SerializeField] private NonPlayableCharacter prefab;
@@ -20,7 +20,7 @@ namespace NPC
         private void Update()
         {
             RemoveDestroyedInstances();
-            if (autoSpawn)
+            if (autoSpawn && prefab != null)
             {
                 if (instances.Count < minimumNPCAmount)
                 {

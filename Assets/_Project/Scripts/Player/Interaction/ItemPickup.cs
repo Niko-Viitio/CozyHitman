@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ItemPickup : MonoBehaviour, IInteractable
 {
-    [SerializeField] private InventoryItem item;
+    [SerializeField] private SOInventoryItem item;
 
     private bool collected;
 
@@ -11,12 +11,17 @@ public class ItemPickup : MonoBehaviour, IInteractable
 
     public void Interact(PlayerInteractor interactor)
     {
-        if (collected || item == null || interactor.Inventory == null)
+        if (collected || item == null ||
+            interactor == null || interactor.Inventory == null)
         {
             return;
         }
 
-        if (!interactor.Inventory.TryAddItem(item))
+        InventoryItem runtimeItem = item is SOInventoryItemWeapon weaponAsset
+            ? new InventoryItemWeapon(weaponAsset)
+            : new InventoryItem(item);
+
+        if (!interactor.Inventory.TryAddItem(runtimeItem))
         {
             interactor.ShowFeedback("Inventory is full");
             return;
