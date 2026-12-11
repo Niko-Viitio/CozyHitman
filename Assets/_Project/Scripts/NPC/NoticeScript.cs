@@ -9,6 +9,8 @@ public class NoticeScript : MonoBehaviour
 
     [SerializeField] private GameObject indicator;
 
+    public bool SeesThePlayer;
+
     private void Awake()
     {
         parentBody = transform.parent;
@@ -16,7 +18,7 @@ public class NoticeScript : MonoBehaviour
 
     private void Update()
     {
-        bool seesThePlayer = false;
+        SeesThePlayer = false;
         Collider[] targetsInFOV = Physics.OverlapSphere(transform.position, visionLength);
 
         foreach (Collider target in targetsInFOV)
@@ -26,13 +28,13 @@ public class NoticeScript : MonoBehaviour
                 if (hit.collider.CompareTag("Player"))
                 {
                     float angle = Vector3.Angle(transform.forward, target.transform.position - transform.position);
-                    seesThePlayer = Mathf.Abs(angle) < visionAngle / 2;
+                    SeesThePlayer = Mathf.Abs(angle) < visionAngle / 2;
                     break;
                 }
             }
         }
 
-        HoldNoticeIndicator(seesThePlayer);
+        HoldNoticeIndicator(SeesThePlayer);
     }
 
     private void HoldNoticeIndicator(bool seesThePlayer)
@@ -43,7 +45,7 @@ public class NoticeScript : MonoBehaviour
             Debug.Log("Sees the player");
     }
 
-    private void OnDrawGizmos()
+    private void OnDrawGizmosSelected()
     {
         OnSceneGui();
     }
