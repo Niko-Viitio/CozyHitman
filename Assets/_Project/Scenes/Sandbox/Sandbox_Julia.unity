@@ -1028,6 +1028,22 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7224350268117986993, guid: 970eabfed07814948a17475b5b129ced, type: 3}
+      propertyPath: selectedColor.a
+      value: 0.27450982
+      objectReference: {fileID: 0}
+    - target: {fileID: 7224350268117986993, guid: 970eabfed07814948a17475b5b129ced, type: 3}
+      propertyPath: selectedColor.b
+      value: 0.27450982
+      objectReference: {fileID: 0}
+    - target: {fileID: 7224350268117986993, guid: 970eabfed07814948a17475b5b129ced, type: 3}
+      propertyPath: selectedColor.g
+      value: 0.4862745
+      objectReference: {fileID: 0}
+    - target: {fileID: 7224350268117986993, guid: 970eabfed07814948a17475b5b129ced, type: 3}
+      propertyPath: selectedColor.r
+      value: 0.6509804
+      objectReference: {fileID: 0}
     - target: {fileID: 8344953672952442372, guid: 970eabfed07814948a17475b5b129ced, type: 3}
       propertyPath: m_Name
       value: 'PlayerInventoryRig '

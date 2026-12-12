@@ -9,10 +9,8 @@ public class InventoryBarUI : MonoBehaviour
     [SerializeField] private Image[] slotIcons;
     [SerializeField] private TMP_Text selectedItemText;
 
-    [SerializeField] private Color normalColor = Color.white;
-    [SerializeField]
-    private Color selectedColor =
-        new Color(0.5f, 0.85f, 1f);
+    [SerializeField] private Sprite normalSlotSprite;
+    [SerializeField] private Sprite selectedSlotSprite;
 
     private void OnEnable()
     {
@@ -24,6 +22,14 @@ public class InventoryBarUI : MonoBehaviour
         inventory.InventoryChanged += Refresh;
         inventory.SelectedItemChanged += HandleSelectionChanged;
         Refresh();
+    }
+
+    private void Start()
+    {
+        if (inventory != null)
+        {
+            Refresh();
+        }
     }
 
     private void OnDisable()
@@ -58,7 +64,7 @@ public class InventoryBarUI : MonoBehaviour
 
             selectedItemText.text = selectedItem != null
                 ? selectedItem.DisplayName
-                : "Empty";
+                : string.Empty;
         }
 
         for (int i = 0; i < slotButtons.Length; i++)
@@ -91,10 +97,19 @@ public class InventoryBarUI : MonoBehaviour
                 label.text = $"{i + 1}";
             }
 
-            button.targetGraphic.color =
-                slotExists && inventory.SelectedSlotIndex == i
-                    ? selectedColor
-                    : normalColor;
+            if (button.targetGraphic is Image background)
+            {
+                bool isSelected =
+                    slotExists && inventory.SelectedSlotIndex == i;
+
+                background.sprite = isSelected
+                    ? selectedSlotSprite
+                    : normalSlotSprite;
+
+                background.color = Color.white;
+                background.type = Image.Type.Simple;
+                background.preserveAspect = true;
+            }
         }
     }
 }
