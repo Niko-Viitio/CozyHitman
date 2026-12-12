@@ -24,6 +24,14 @@ public class InventoryBarUI : MonoBehaviour
         Refresh();
     }
 
+    private void Start()
+    {
+        if (inventory != null)
+        {
+            Refresh();
+        }
+    }
+
     private void OnDisable()
     {
         if (inventory == null)
