@@ -264,3 +264,28 @@ Verified manually in Sandbox_Julia:
 - Exiting and restoring on-foot controls.
 - Door interaction after exiting.
 - Repeated entry and exit.
+
+## Inventory HUD artwork
+
+InventoryBarUI uses separate normal and selected slot sprites.
+The selected slot has a dark background; other slots use the
+lighter background. Item icons remain visible in both states.
+
+Artwork is located in Assets/_Project/Art/Textures/Inventory/Base:
+- HotbarInventoryBasePage: paper background.
+- HotbarInventorySquareUnSelected: normal slot.
+- HotbarInventorySquareSelected: selected slot.
+
+Assign the slot sprites to Normal Slot Sprite and Selected Slot
+Sprite on InventoryBarUI. Slot buttons use Transition: None.
+
+The selected item's name appears above the slots and clears
+when an empty slot is selected.
+
+The layout and sprite references are saved in PlayerInventoryRig.
+
+Verified manually:
+- Selection with keys 1–5 updates slot highlighting and item name.
+- Selecting an empty slot clears the name.
+- Item pickup and interaction prompts still work.
+- The HUD layout works on a fresh PlayerInventoryRig instance.
