@@ -232,3 +232,35 @@ Added two pistol pickups and one bottle pickup near the player.
 The last two starting inventory slots are empty on the scene instance.
 
 Verified weapon pickup, reloading, firing and door interaction.
+
+## Vehicle interaction
+
+Add VehicleInteractable to the vehicle object containing VehicleSeats.
+
+Add PlayerVehicleOccupant and PlayerVehicleInteraction to the player.
+Assign the player camera to PlayerVehicleOccupant.View.
+
+Configure Disabled While Seated with:
+- PlayerController
+- PlayerInteractor
+- InventoryInput
+- HeldItemDisplay
+
+Keep PlayerVehicleInteraction enabled to handle exiting.
+Disable VehicleEnterTester on the integration test player.
+
+Controls:
+- Look at the vehicle within interaction range and press E to enter.
+- Use the existing vehicle controls to drive.
+- Press E while seated to exit at the configured exit point.
+
+The test ground must use a layer included in the vehicle suspension's
+Ground Mask.
+
+Verified manually in Sandbox_Julia:
+- Entry prompt and entering.
+- Driving and camera look.
+- Item switching and weapon use disabled while seated.
+- Exiting and restoring on-foot controls.
+- Door interaction after exiting.
+- Repeated entry and exit.

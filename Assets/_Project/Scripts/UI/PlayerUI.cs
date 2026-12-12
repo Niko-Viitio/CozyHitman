@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PlayerUI : MonoBehaviour
@@ -19,6 +20,12 @@ public class PlayerUI : MonoBehaviour
     private float currentStealth = 1;
     private float maxStealth = 1;
     private float minStealth = 0;
+
+    [SerializeField] private TextMeshProUGUI moneyDisplay;
+    [SerializeField] private TextMeshProUGUI moneyChangeDisplay;
+    private int money = 100;
+    private int moneyChange = 0;
+    public int CurrentMoney { get; private set; }
 
 
     public void SetMaxHealth(int newMaxHealth)
@@ -59,4 +66,28 @@ public class PlayerUI : MonoBehaviour
         if (stealthDisplay != null) stealthDisplay.text = $"Stealth: {Mathf.FloorToInt(currentStealth * 100).ToString("000")}%";
         if (stealthSlider != null) stealthSlider.value = currentStealth / maxStealth;
     }
+
+    //Positive for increasing, negative for decreasing
+    public void ChangeMoneyAmount(int amount)
+    {
+        money += amount;
+        CurrentMoney = money;
+
+        if (moneyDisplay != null) moneyDisplay.text = $"${money}";
+    }
+
+    //private void Update()
+    //{
+    //    Keyboard keyboard = Keyboard.current;
+
+    //    if (keyboard == null || Time.timeScale == 0f)
+    //    {
+    //        return;
+    //    }
+
+    //    if (keyboard.digit9Key.wasPressedThisFrame)
+    //    {
+    //        ChangeMoneyAmount(1);
+    //    }
+    //}
 }
