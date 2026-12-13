@@ -118,6 +118,24 @@ namespace Vehicles
             occupant.OnExitVehicle(exitpoint.position, exitRotation);
           
         }
+
+        public void SwitchSeats()
+        {
+            if(!HasOccupant) return;
+
+            int currentSeatIndex = -1;
+
+            for(int i = 0; i < vehicleSeats.Length; i++)
+            {
+                if (vehicleSeats[i] == CurrentSeat) currentSeatIndex = i; 
+            }
+
+            int nextIndex = (currentSeatIndex + 1) % vehicleSeats.Length;
+
+            CurrentSeat.SetOccupant(null);
+
+            SitIn(vehicleSeats[nextIndex]);
+        }
     }
 }
 

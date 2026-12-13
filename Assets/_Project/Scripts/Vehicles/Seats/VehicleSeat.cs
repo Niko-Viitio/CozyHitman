@@ -17,6 +17,7 @@ namespace Vehicles
 
         public Transform ExitPoint => exitPoint;
         public bool IsDriver => isDriver;
+
         public IVehicleOccupant Occupant { get; private set; }
 
         public bool IsFree => Occupant == null;
