@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PlayerUI : MonoBehaviour
@@ -101,5 +102,23 @@ public class PlayerUI : MonoBehaviour
         }
 
         moneyChangeDisplay.gameObject.SetActive(false);
+    }
+
+    private void Update()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null || Time.timeScale == 0f)
+        {
+            return;
+        }
+
+        if (keyboard.digit9Key.wasPressedThisFrame)
+        {
+            ChangeMoneyAmount(10);
+        }
+        if (keyboard.digit0Key.wasPressedThisFrame)
+        {
+            ChangeMoneyAmount(-10);
+        }
     }
 }
