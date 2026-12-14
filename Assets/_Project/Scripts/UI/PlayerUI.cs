@@ -1,22 +1,20 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PlayerUI : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI healthDisplay;
     [SerializeField] private Slider healthSlider;
     private int health = 100;
     public int MaxHealth { get; private set; }
 
-    [SerializeField] private TextMeshProUGUI staminaDisplay;
     [SerializeField] private Slider staminaSlider;
     private float stamina = 100;
     public float MaxStamina { get; private set; }
 
-    [SerializeField] private TextMeshProUGUI stealthDisplay;
     [SerializeField] private Slider stealthSlider;
+    [SerializeField] private Image stealthSliderRing;
     private float currentStealth = 1;
     private float maxStealth = 1;
     private float minStealth = 0;
@@ -24,9 +22,14 @@ public class PlayerUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI moneyDisplay;
     [SerializeField] private TextMeshProUGUI moneyChangeDisplay;
     private int money = 100;
-    private int moneyChange = 0;
     public int CurrentMoney { get; private set; }
+    private Coroutine stylishMoneyCoroutine;
 
+
+    private void Awake()
+    {
+        CurrentMoney = money;
+    }
 
     public void SetMaxHealth(int newMaxHealth)
     {
@@ -45,7 +48,6 @@ public class PlayerUI : MonoBehaviour
         health += healthValue;
         health = Mathf.Clamp(health, 0, MaxHealth);
 
-        if (healthDisplay != null) healthDisplay.text = $"Health: {health.ToString("000")}/{MaxHealth}";
         if (healthSlider != null) healthSlider.value = (float)health / MaxHealth;
     }
 
@@ -54,7 +56,6 @@ public class PlayerUI : MonoBehaviour
         stamina += staminaValue;
         stamina = Mathf.Clamp(stamina, 0, MaxStamina);
 
-        if (staminaDisplay != null) staminaDisplay.text = $"Stamina: {stamina.ToString("00.00")}/{MaxStamina.ToString("00.00")}";
         if (staminaSlider != null) staminaSlider.value = stamina / MaxStamina;
     }
 
@@ -63,31 +64,44 @@ public class PlayerUI : MonoBehaviour
         currentStealth += stealthValue;
         currentStealth = Mathf.Clamp(currentStealth, minStealth, maxStealth);
 
-        if (stealthDisplay != null) stealthDisplay.text = $"Stealth: {Mathf.FloorToInt(currentStealth * 100).ToString("000")}%";
         if (stealthSlider != null) stealthSlider.value = currentStealth / maxStealth;
+        if (stealthSliderRing != null)
+        {
+            if (stealthSliderRing.type == Image.Type.Filled) stealthSliderRing.fillAmount = currentStealth / maxStealth;
+        }
     }
 
     //Positive for increasing, negative for decreasing
     public void ChangeMoneyAmount(int amount)
     {
-        money += amount;
-        CurrentMoney = money;
+        moneyChangeDisplay.gameObject.SetActive(true);
+        moneyChangeDisplay.color = (amount <= 0) ? Color.red : Color.green;
+        moneyChangeDisplay.text = ((amount < 0) ? "-" : (amount > 0) ? "+" : "") + $"${Mathf.Abs(amount).ToString()}";
 
-        if (moneyDisplay != null) moneyDisplay.text = $"${money}";
+        if (stylishMoneyCoroutine != null)
+            StopCoroutine(stylishMoneyCoroutine);
+
+        stylishMoneyCoroutine = StartCoroutine(AddMoneyStylishly(amount));
+
+        money += amount;
+        if (moneyDisplay != null) moneyDisplay.text = ((money < 0) ? "-" : "") + $"${Mathf.Abs(money).ToString()}";
+        CurrentMoney = money;
     }
 
-    //private void Update()
-    //{
-    //    Keyboard keyboard = Keyboard.current;
+    private IEnumerator AddMoneyStylishly(int amount)
+    {
+        yield return new WaitForSeconds(0.05f);
+        float alpha = 1;
+        Color currentColor = moneyChangeDisplay.color;
 
-    //    if (keyboard == null || Time.timeScale == 0f)
-    //    {
-    //        return;
-    //    }
+        while (moneyChangeDisplay.color.a > 0)
+        {
+            alpha -= Time.fixedDeltaTime;
+            moneyChangeDisplay.color = new Color(currentColor.r, currentColor.g, currentColor.b, alpha);
 
-    //    if (keyboard.digit9Key.wasPressedThisFrame)
-    //    {
-    //        ChangeMoneyAmount(1);
-    //    }
-    //}
+            yield return new WaitForFixedUpdate();
+        }
+
+        moneyChangeDisplay.gameObject.SetActive(false);
+    }
 }
