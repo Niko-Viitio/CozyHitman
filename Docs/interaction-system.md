@@ -289,3 +289,50 @@ Verified manually:
 - Selecting an empty slot clears the name.
 - Item pickup and interaction prompts still work.
 - The HUD layout works on a fresh PlayerInventoryRig instance.
+
+## Money looting from dead NPCs
+
+Dead NPCs with money can be looted once through the existing
+E-key interaction. Living NPCs retain their existing bark behaviour.
+
+Loot Money on NonPlayableCharacter configures the amount carried.
+NPCs with zero money and already looted bodies show no loot prompt.
+Interaction uses the existing range and blocking-collider checks.
+
+### Player setup
+
+- Add PlayerWallet to the Player object above PlayerInteractor.
+- Configure its starting Balance.
+- Assign the wallet and Money Display on PlayerUI.
+
+PlayerWallet owns the balance. TryAddMoney and TrySpendMoney
+update it immediately and notify listeners through BalanceChanged.
+PlayerUI displays the balance and refreshes when enabled.
+
+Money does not occupy an inventory slot.
+Contract rewards are outside this task.
+
+### NPC death
+
+Dead NPCs stop navigation and behaviour updates.
+The previous two-second body destruction has been removed so
+bodies remain available for looting. Automatic corpse cleanup
+is not implemented.
+
+The death impulse has been reduced and applied through the
+Rigidbody's centre to keep bodies accessible.
+
+### Sandbox_Julia verification
+
+The scene contains a test NPC, a PointOfInterest, a baked NavMesh
+and a temporary centre-screen aiming dot.
+
+Verified manually:
+- Starting balance displays immediately.
+- Looting adds the configured amount and updates the HUD.
+- Repeated interaction does not award money again.
+- Living NPCs and bodies with zero money show no loot prompt.
+- Distance and blocking colliders prevent looting.
+
+Wallet and HUD references are currently configured on the
+Sandbox_Julia scene instance.

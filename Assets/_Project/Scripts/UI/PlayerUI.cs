@@ -21,11 +21,10 @@ public class PlayerUI : MonoBehaviour
     private float maxStealth = 1;
     private float minStealth = 0;
 
+    [SerializeField] private PlayerWallet wallet;
     [SerializeField] private TextMeshProUGUI moneyDisplay;
-    [SerializeField] private TextMeshProUGUI moneyChangeDisplay;
-    private int money = 100;
-    private int moneyChange = 0;
-    public int CurrentMoney { get; private set; }
+
+    public int CurrentMoney => wallet != null ? wallet.Balance : 0;
 
 
     public void SetMaxHealth(int newMaxHealth)
@@ -67,15 +66,54 @@ public class PlayerUI : MonoBehaviour
         if (stealthSlider != null) stealthSlider.value = currentStealth / maxStealth;
     }
 
-    //Positive for increasing, negative for decreasing
     public void ChangeMoneyAmount(int amount)
     {
-        money += amount;
-        CurrentMoney = money;
+        if (wallet == null)
+        {
+            return;
+        }
 
-        if (moneyDisplay != null) moneyDisplay.text = $"${money}";
+        if (amount > 0)
+        {
+            wallet.TryAddMoney(amount);
+        }
+        else if (amount < 0 && amount != int.MinValue)
+        {
+            wallet.TrySpendMoney(-amount);
+        }
     }
 
+    private void OnEnable()
+    {
+        if (wallet == null)
+        {
+            return;
+        }
+
+        wallet.BalanceChanged += HandleBalanceChanged;
+        RefreshMoneyDisplay();
+    }
+
+    private void OnDisable()
+    {
+        if (wallet != null)
+        {
+            wallet.BalanceChanged -= HandleBalanceChanged;
+        }
+    }
+
+    private void HandleBalanceChanged(int newBalance, int amount)
+    {
+        RefreshMoneyDisplay();
+    }
+
+    private void RefreshMoneyDisplay()
+    {
+        if (wallet != null && moneyDisplay != null)
+        {
+            moneyDisplay.text = $"${wallet.Balance}";
+        }
+    }
     //private void Update()
     //{
     //    Keyboard keyboard = Keyboard.current;
