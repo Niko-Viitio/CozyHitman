@@ -52,13 +52,16 @@ public class InventorySandboxTest : MonoBehaviour
             return;
         }
 
-        if (keyboard.digit9Key.wasPressedThisFrame)
+        if (playerUI != null)
         {
-            playerUI.ChangeMoneyAmount(10);
-        }
-        if (keyboard.digit0Key.wasPressedThisFrame)
-        {
-            playerUI.ChangeMoneyAmount(-10);
+            if (keyboard.digit9Key.wasPressedThisFrame)
+            {
+                playerUI.ChangeMoneyAmount(10);
+            }
+            if (keyboard.digit0Key.wasPressedThisFrame)
+            {
+                playerUI.ChangeMoneyAmount(-10);
+            }
         }
     }
 }

@@ -26,6 +26,11 @@ public class PlayerUI : MonoBehaviour
     private Coroutine stylishMoneyCoroutine;
 
 
+    private void Awake()
+    {
+        CurrentMoney = money;
+    }
+
     public void SetMaxHealth(int newMaxHealth)
     {
         MaxHealth = newMaxHealth;
