@@ -1,7 +1,6 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PlayerUI : MonoBehaviour
@@ -23,7 +22,6 @@ public class PlayerUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI moneyDisplay;
     [SerializeField] private TextMeshProUGUI moneyChangeDisplay;
     private int money = 100;
-    private int moneyChange = 0;
     public int CurrentMoney { get; private set; }
     private Coroutine stylishMoneyCoroutine;
 
@@ -71,54 +69,34 @@ public class PlayerUI : MonoBehaviour
     //Positive for increasing, negative for decreasing
     public void ChangeMoneyAmount(int amount)
     {
-        moneyChange += amount;
         moneyChangeDisplay.gameObject.SetActive(true);
-        moneyChangeDisplay.color = (moneyChange <= 0) ? Color.red : Color.green;
-        moneyChangeDisplay.text = ((moneyChange < 0) ? "-" : (moneyChange > 0) ? "+" : "") + $"${Mathf.Abs(moneyChange).ToString()}";
+        moneyChangeDisplay.color = (amount <= 0) ? Color.red : Color.green;
+        moneyChangeDisplay.text = ((amount < 0) ? "-" : (amount > 0) ? "+" : "") + $"${Mathf.Abs(amount).ToString()}";
 
         if (stylishMoneyCoroutine != null)
             StopCoroutine(stylishMoneyCoroutine);
 
-        stylishMoneyCoroutine = StartCoroutine(AddMoneyStylishly(moneyChange));
+        stylishMoneyCoroutine = StartCoroutine(AddMoneyStylishly(amount));
+
+        money += amount;
+        if (moneyDisplay != null) moneyDisplay.text = ((money < 0) ? "-" : "") + $"${Mathf.Abs(money).ToString()}";
+        CurrentMoney = money;
     }
 
     private IEnumerator AddMoneyStylishly(int amount)
     {
-        int multiplier = 1;
-        if (amount != 0)
-            multiplier = amount / Mathf.Abs(amount);
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(0.05f);
+        float alpha = 1;
+        Color currentColor = moneyChangeDisplay.color;
 
-        while (Mathf.Abs(moneyChange) > 0)
+        while (moneyChangeDisplay.color.a > 0)
         {
-            money += (int)Mathf.Pow(10, Mathf.Abs(moneyChange).ToString().Length - 1) * multiplier;
-            moneyChange -= (int)Mathf.Pow(10, Mathf.Abs(moneyChange).ToString().Length - 1) * multiplier;
-            CurrentMoney = money;
+            alpha -= Time.fixedDeltaTime;
+            moneyChangeDisplay.color = new Color(currentColor.r, currentColor.g, currentColor.b, alpha);
 
-            if (moneyDisplay != null) moneyDisplay.text = ((money < 0) ? "-" : "") + $"${Mathf.Abs(money).ToString()}";
-            moneyChangeDisplay.text = ((moneyChange < 0) ? "-" : (moneyChange > 0) ? "+" : "") + $"${Mathf.Abs(moneyChange).ToString()}";
-
-            yield return new WaitForSeconds(0.05f);
+            yield return new WaitForFixedUpdate();
         }
 
         moneyChangeDisplay.gameObject.SetActive(false);
-    }
-
-    private void Update()
-    {
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || Time.timeScale == 0f)
-        {
-            return;
-        }
-
-        if (keyboard.digit9Key.wasPressedThisFrame)
-        {
-            ChangeMoneyAmount(10);
-        }
-        if (keyboard.digit0Key.wasPressedThisFrame)
-        {
-            ChangeMoneyAmount(-10);
-        }
     }
 }
