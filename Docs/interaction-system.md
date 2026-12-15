@@ -289,3 +289,19 @@ Verified manually:
 - Selecting an empty slot clears the name.
 - Item pickup and interaction prompts still work.
 - The HUD layout works on a fresh PlayerInventoryRig instance.
+
+## Reusable test button
+
+TestButton is located in Assets/_Project/Prefabs/Test.
+It uses InteractionTestButton and a non-trigger BoxCollider.
+
+Press E while looking at the button within interaction range
+to toggle its state. Active Color configures the enabled colour;
+switching off restores the original material appearance.
+
+The prompt switches between "E — Turn on" and "E — Turn off".
+
+Verified manually in Sandbox_Julia:
+- Repeated toggling updates the colour and prompt.
+- Distance and blocking colliders prevent interaction.
+- Door interaction and item pickup still work.
