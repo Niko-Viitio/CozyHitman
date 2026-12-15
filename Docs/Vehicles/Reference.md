@@ -288,7 +288,7 @@ Requires VehicleController component.
 
 `[SerializeField] private VehicleSeat[] vehicleSeats`
 
-All seats in the car.
+All seats in the car, in switching order. Element 0 should be the driver seat.
 
 `[SerializeField] private bool driveWithoutOccupant`
 
@@ -315,6 +315,10 @@ Seats the occupant in a free seat, preferring the driver seat. Returns false if 
 `public void Exit()`
 
 Takes the occupant out of the car. Clears the seat and the records first, then tells the occupant to stand at the seat's exit point, upright. If the seat has no exit point, logs a warning and the occupant stays in.
+
+`public void SwitchSeats()`
+
+Moves the occupant to the next seat in vehicleSeats, wrapping from the last seat back to the first. Clears the old seat, then sits in the new one, which also updates the driver input. Does nothing if nobody is in the car.
 
 `private void Start()`
 
@@ -416,7 +420,7 @@ True while the player sits in a vehicle.
 
 `public void OnEnterVehicle(VehicleSeat seat)`
 
-The first time getting in, remembers the original parent and switches walking off. Then attaches the player to the seat, faces the seat's direction and moves the whole player so that its camera lands exactly on the seat point. The camera itself is never moved, so the player's own camera system keeps working.
+The first time getting in, remembers the original parent and switches walking off. Then attaches the player to the seat, faces the seat's direction and moves the whole player so that its camera lands exactly on the seat point. The camera itself is never moved, so the player's own camera system keeps working. When switching seats, walking is already off, so it only attaches the player to the new seat and moves the camera there.
 
 `public void OnExitVehicle(Vector3 exitPosition, Quaternion exitRotation)`
 

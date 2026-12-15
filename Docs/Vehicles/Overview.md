@@ -2,7 +2,7 @@
 
 The vehicle system is an arcade style car with raycast suspension. The player drives it in first person from the driver seat, and can sit in other seats as a passenger.
 
-TODO: Seat switching and window mounting.
+TODO: AI Police vehicle patrol, vehicle NPC traffic, vehicle window mounting.
 
 ## How the car works
 
@@ -33,6 +33,8 @@ VehicleSeats on the car is the seating manager. It knows which seats the car has
 VehicleSeat is one seat. It is placed where the occupant's eyes should be, facing forward. It knows whether it's the driver seat, where its exit point is, and who is sitting in it.
 
 IVehicleOccupant is how the car talks to whoever sits down, without knowing who it is. The car only tells the occupant two things: "you're now in this seat" and "you're getting out, stand here". PlayerVehicleOccupant is the player's version. When the player gets in, it switches walking off (PlayerController, InputHandler and the CharacterController), attaches the player to the seat, and moves the whole player so that its own camera ends up exactly at the seat point. The player's camera keeps working as normal and moves with the car. When the player gets out, it puts the player at the exit point standing upright and switches walking back on.
+
+While seated, the player can switch seats with X (the SwitchSeat action in the Vehicle map, read by PlayerVehicleInteraction). VehicleSeats moves the occupant to the next seat in its seats array and wraps from the last seat back to the first, so the array order is the switching order and element 0 should be the driver seat. Moving out of the driver seat takes the driving input away, so the car coasts and then parks. For now the car holds one occupant at a time, so the next seat is always free.
 
 ## Wheels
 

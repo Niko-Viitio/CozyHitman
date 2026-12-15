@@ -246,13 +246,19 @@ Configure Disabled While Seated with:
 - InventoryInput
 - HeldItemDisplay
 
-Keep PlayerVehicleInteraction enabled to handle exiting.
+Keep PlayerVehicleInteraction enabled to handle exiting and seat switching.
 Disable VehicleEnterTester on the integration test player.
+
+In VehicleSeats, list the seats in switching order. Element 0 should be
+the driver seat. Only a seat with Is Driver ticked controls the vehicle.
 
 Controls:
 - Look at the vehicle within interaction range and press E to enter.
 - Use the existing vehicle controls to drive.
-- Press E while seated to exit at the configured exit point.
+- Press X while seated to move to the next seat. After the last seat,
+  X returns to the driver seat. The vehicle cannot be driven from a
+  passenger seat.
+- Press E while seated to exit at the current seat's exit point.
 
 The test ground must use a layer included in the vehicle suspension's
 Ground Mask.
@@ -264,6 +270,14 @@ Verified manually in Sandbox_Julia:
 - Exiting and restoring on-foot controls.
 - Door interaction after exiting.
 - Repeated entry and exit.
+
+Seat switching uses the SwitchSeat action (X) in the Vehicle map.
+
+Verified manually in Sandbox_Jimi:
+- X cycles through all seats and back to the driver seat.
+- Driving input works only in the driver seat.
+- Holding X switches only one seat.
+- Exiting from a passenger seat uses that seat's exit point.
 
 ## Inventory HUD artwork
 
