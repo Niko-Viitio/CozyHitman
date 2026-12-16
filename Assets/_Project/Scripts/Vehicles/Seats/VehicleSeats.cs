@@ -121,20 +121,36 @@ namespace Vehicles
 
         public void SwitchSeats()
         {
-            if(!HasOccupant) return;
+            //---NOBODY INSIDE, NOTHING TO SWITCH---
+            if (!HasOccupant) return;
 
             int currentSeatIndex = -1;
 
+            //---FINDING THE CURRENT SEATS INDEX---
             for(int i = 0; i < vehicleSeats.Length; i++)
             {
                 if (vehicleSeats[i] == CurrentSeat) currentSeatIndex = i; 
             }
 
-            int nextIndex = (currentSeatIndex + 1) % vehicleSeats.Length;
+            //---CHECKING THE OTHER SEATS IN ORDER, WRAPPING BACK TO 0---
+            for (int step = 1; step < vehicleSeats.Length; step++)
+            {
+                int candidateIndex = (currentSeatIndex + step) % vehicleSeats.Length;
+                VehicleSeat candidate = vehicleSeats[candidateIndex];
 
-            CurrentSeat.SetOccupant(null);
+                //---SKIPPING IF THE SEAT IS NULL OR OCCUPIED---
+                if(!candidate || !candidate.IsFree) continue;
 
-            SitIn(vehicleSeats[nextIndex]);
+                //---LEAVE THE OLD SEAT ONLY NOW THAT A FREE ONE IS FOUND---
+                CurrentSeat.SetOccupant(null);
+
+                SitIn(candidate);
+
+                return;
+            }
+
+            //---NO FREE SEAT FOUND: STAY IN THE CURRENT ONE---
+
         }
     }
 }
