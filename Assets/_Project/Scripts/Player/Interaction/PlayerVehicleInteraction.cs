@@ -9,9 +9,12 @@ public class PlayerVehicleInteraction : MonoBehaviour
     private VehicleSeats currentVehicle;
     private int enteredFrame;
 
+    private InputAction seatSwitchAction;
+
     private void Awake()
     {
         occupant = GetComponent<PlayerVehicleOccupant>();
+        seatSwitchAction = InputSystem.actions.FindAction("Vehicle/SwitchSeat", true);
     }
 
     public bool TryEnter(VehicleSeats vehicle)
@@ -27,12 +30,27 @@ public class PlayerVehicleInteraction : MonoBehaviour
         return true;
     }
 
+    private void OnEnable()
+    {
+        seatSwitchAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        seatSwitchAction.Disable();
+    }
+
     private void Update()
     {
         if (!occupant.IsSeated || currentVehicle == null ||
             Time.timeScale == 0f || Time.frameCount == enteredFrame)
         {
             return;
+        }
+
+        if (seatSwitchAction.WasPressedThisFrame())
+        {
+            currentVehicle.SwitchSeats();
         }
 
         Keyboard keyboard = Keyboard.current;
