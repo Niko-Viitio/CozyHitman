@@ -55,7 +55,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
 
         Keyboard keyboard = Keyboard.current;
 
-        if (keyboard != null && keyboard.eKey.wasPressedThisFrame)
+        if (keyboard != null && keyboard.fKey.wasPressedThisFrame)
         {
             currentVehicle.Exit();
 

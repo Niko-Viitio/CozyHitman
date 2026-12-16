@@ -258,7 +258,7 @@ Controls:
 - Press X while seated to move to the next seat. After the last seat,
   X returns to the driver seat. The vehicle cannot be driven from a
   passenger seat.
-- Press E while seated to exit at the current seat's exit point.
+- Press F to exit at the current seat's configured exit point.
 
 The test ground must use a layer included in the vehicle suspension's
 Ground Mask.
