@@ -8,7 +8,7 @@ public class VehicleInteractable : MonoBehaviour, IInteractable
 
     public string InteractionPrompt =>
         seats != null && !seats.HasOccupant
-            ? "E — Enter vehicle"
+            ? "F — Enter vehicle"
             : "";
 
     private void Awake()
