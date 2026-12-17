@@ -10,7 +10,7 @@ public class InteractionTestButton : MonoBehaviour, IInteractable
     private bool isActive;
 
     public string InteractionPrompt =>
-        isActive ? "E — Turn off" : "E — Turn on";
+        isActive ? "E - Turn off" : "E - Turn on";
 
     private void Awake()
     {

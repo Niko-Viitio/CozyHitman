@@ -29,7 +29,7 @@ namespace NPC
 
         public string InteractionPrompt =>
             isDead && !hasBeenLooted && lootMoney > 0
-                ? $"E — Loot ${lootMoney}"
+                ? $"E - Loot ${lootMoney}"
                 : "";
 
         [SerializeField] private float health = 100f;

@@ -7,7 +7,7 @@ public class ItemPickup : MonoBehaviour, IInteractable
     private bool collected;
 
     public string InteractionPrompt =>
-        item != null ? $"E — Pick up {item.DisplayName}" : "";
+        item != null ? $"E - Pick up {item.DisplayName}" : "";
 
     public void Interact(PlayerInteractor interactor)
     {

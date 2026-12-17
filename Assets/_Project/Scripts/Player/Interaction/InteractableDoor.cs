@@ -11,7 +11,7 @@ public class InteractableDoor : MonoBehaviour, IInteractable
     private bool isOpen;
 
     public string InteractionPrompt =>
-        isOpen ? "E — Close door" : "E — Open door";
+        isOpen ? "E - Close door" : "E - Open door";
 
     private void Awake()
     {
