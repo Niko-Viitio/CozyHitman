@@ -535,9 +535,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1858071249}
-        m_TargetAssemblyTypeName: ContractManager, Assembly-CSharp
-        m_MethodName: NextContract
+      - m_Target: {fileID: 1398578123}
+        m_TargetAssemblyTypeName: PlayerDataTestScript, Assembly-CSharp
+        m_MethodName: Add10Money
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3378,9 +3378,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11500000, guid: f1c421f9b34403943a315583c29707b8, type: 3}
-        m_TargetAssemblyTypeName: ContractManager, Assembly-CSharp
-        m_MethodName: 
+      - m_Target: {fileID: 1398578123}
+        m_TargetAssemblyTypeName: PlayerDataTestScript, Assembly-CSharp
+        m_MethodName: Reduce10Money
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3511,9 +3511,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1858071249}
-        m_TargetAssemblyTypeName: ContractManager, Assembly-CSharp
-        m_MethodName: NextContract
+      - m_Target: {fileID: 1398578123}
+        m_TargetAssemblyTypeName: PlayerDataTestScript, Assembly-CSharp
+        m_MethodName: Add100Money
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4468,9 +4468,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11500000, guid: f1c421f9b34403943a315583c29707b8, type: 3}
-        m_TargetAssemblyTypeName: ContractManager, Assembly-CSharp
-        m_MethodName: 
+      - m_Target: {fileID: 1398578123}
+        m_TargetAssemblyTypeName: PlayerDataTestScript, Assembly-CSharp
+        m_MethodName: Reduce100Money
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5857,7 +5857,7 @@ Transform:
   m_GameObject: {fileID: 1398578122}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
-  m_LocalPosition: {x: 20.8787, y: 0.95, z: 3.08}
+  m_LocalPosition: {x: 2.54, y: 1.14, z: 3.08}
   m_LocalScale: {x: 0.19497286, y: 21.292835, z: 12.622486}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6227,9 +6227,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1858071249}
-        m_TargetAssemblyTypeName: ContractManager, Assembly-CSharp
-        m_MethodName: NextContract
+      - m_Target: {fileID: 1398578123}
+        m_TargetAssemblyTypeName: PlayerDataTestScript, Assembly-CSharp
+        m_MethodName: Add50Money
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7158,9 +7158,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11500000, guid: f1c421f9b34403943a315583c29707b8, type: 3}
-        m_TargetAssemblyTypeName: ContractManager, Assembly-CSharp
-        m_MethodName: 
+      - m_Target: {fileID: 1398578123}
+        m_TargetAssemblyTypeName: PlayerDataTestScript, Assembly-CSharp
+        m_MethodName: Reduce50Money
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8144,7 +8144,7 @@ Transform:
   m_GameObject: {fileID: 2059187959}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.63, y: 2.89425, z: 2.98251}
+  m_LocalPosition: {x: -25.83, y: 0.52, z: 2.98251}
   m_LocalScale: {x: 8.4201, y: 8.198227, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
