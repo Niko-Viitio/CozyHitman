@@ -488,7 +488,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 207, y: 82}
+  m_AnchoredPosition: {x: 207, y: -102}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &169476287
@@ -3378,9 +3378,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1858071249}
+      - m_Target: {fileID: 11500000, guid: f1c421f9b34403943a315583c29707b8, type: 3}
         m_TargetAssemblyTypeName: ContractManager, Assembly-CSharp
-        m_MethodName: NextContract
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4468,9 +4468,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1858071249}
+      - m_Target: {fileID: 11500000, guid: f1c421f9b34403943a315583c29707b8, type: 3}
         m_TargetAssemblyTypeName: ContractManager, Assembly-CSharp
-        m_MethodName: NextContract
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5769,7 +5769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1c421f9b34403943a315583c29707b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDataTestScript
-  playerData: {fileID: 0}
+  playerData: {fileID: 11400000, guid: b57bf396277f81240bf141a18748baec, type: 2}
 --- !u!65 &1398578124
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6180,7 +6180,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 207, y: 82}
+  m_AnchoredPosition: {x: 207, y: 0.0000076293945}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1590918232
@@ -7158,9 +7158,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1858071249}
+      - m_Target: {fileID: 11500000, guid: f1c421f9b34403943a315583c29707b8, type: 3}
         m_TargetAssemblyTypeName: ContractManager, Assembly-CSharp
-        m_MethodName: NextContract
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

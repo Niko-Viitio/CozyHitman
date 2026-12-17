@@ -14,16 +14,28 @@ public class PlayerDataTestScript : MonoBehaviour
     {
         
     }
-    public void Add10XP()
+    public void Add10Money()
     {
-        playerData.AddXP(10);
+        playerData.AddMoney(10);
     }
-    public void Add50XP()
+    public void Add50Money()
     {
-        playerData.AddXP(50);
+        playerData.AddMoney(50);
     }
-    public void Add100XP()
+    public void Add100Money()
     {
-        playerData.AddXP(100);
+        playerData.AddMoney(100);
+    }
+    public void Reduce10Money()
+    {
+        playerData.ReduceMoney(10);
+    }
+    public void Reduce50Money()
+    {
+        playerData.ReduceMoney(50);
+    }
+    public void Reduce100Money()
+    {
+        playerData.ReduceMoney(100);
     }
 }
