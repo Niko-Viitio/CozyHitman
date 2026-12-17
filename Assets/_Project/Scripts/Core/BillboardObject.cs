@@ -19,7 +19,7 @@ public class BillboardObject : MonoBehaviour
 
     private void UpdateRotation()
     {
-        transform.LookAt(Camera.main.transform.position);
+        transform.LookAt(transform.position - Camera.main.transform.forward);
         transform.Rotate(rotationOffset);
     }
 }
