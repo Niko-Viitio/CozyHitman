@@ -10,6 +10,7 @@ namespace NPC
     {
         private NavMeshAgent navAgent;
         private Persona persona;
+        public Persona Persona => persona;
         private BehaviorManager behavior;
         [SerializeField] private Rigidbody rigidBody;
         
@@ -56,19 +57,18 @@ namespace NPC
         {
             navAgent = GetComponent<NavMeshAgent>();
             persona ??= new(this);
-            behavior ??= new(this, 4, true);
+            behavior ??= new(this, persona, BehaviorManager.GenerateTasks(4, true));
             HasDied += (HitData hitData) =>
             {
                 if (rigidBody != null)
                 {
                     navAgent.enabled = false;
                     rigidBody.isKinematic = false;
-                    rigidBody.AddForce(
-                    hitData.hitDirection.normalized * 1.5f,
-                    ForceMode.VelocityChange);
+                    rigidBody.AddForceAtPosition(hitData.hitDirection.normalized * (rigidBody.mass * 10f), hitData.hitPoint, ForceMode.Impulse);
                 }
-                
+                Destroy(gameObject, 30f);
             };
+            WantedStateManager.Instance.OnWantedStateChange.AddListener(OnWantedStateChanged);
         }
 
         private void Start()
@@ -262,6 +262,8 @@ namespace NPC
         {
             if (isDead)
             {
+                // push ragdolls around :D
+                rigidBody.AddForceAtPosition(hitData.hitDirection.normalized * (rigidBody.mass * 10f), hitData.hitPoint, ForceMode.Impulse);
                 return;
             }
 
@@ -274,6 +276,34 @@ namespace NPC
                 HasDied?.Invoke(hitData);
             }
         }
+
+        private void OnWantedStateChanged(bool wantedState)
+        {
+            switch (persona?.GetRole())
+            {
+                case Persona.Role.Police:
+                    if (wantedState) // && !behavior.IsChasing
+                    {
+                        PlayerController player = FindFirstObjectByType<PlayerController>(FindObjectsInactive.Exclude);
+                        if (player != null)
+                        {
+                            behavior.ClearTasks();
+                            behavior.AddTask(new ChaseTask(player.transform, 1.0f));
+                            behavior.IsChasing = true;
+                            SwitchToRun();
+                            ApplyCurrentTask();
+                        }
+                    }
+                    else if (behavior.IsChasing)
+                    {
+                        behavior.ClearTasks();
+                        behavior.AddTasks(BehaviorManager.GenerateTasks(4, true));
+                        behavior.IsChasing = false;
+                        SwitchToWalk();
+                        ApplyCurrentTask();
+                    }
+                    break;
+            }
+        }
     }
 }
-
