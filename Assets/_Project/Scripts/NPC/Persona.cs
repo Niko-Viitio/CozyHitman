@@ -4,10 +4,11 @@ namespace NPC
 {
     public class Persona
     {
-        public enum Role { Citizen }
+        public enum Role { Citizen, Police }
         
         private AppearanceManager appearance;
         private Role role;
+        public Role GetRole() => role;
 
         public Persona(Role _role = Role.Citizen)
         {
@@ -16,7 +17,7 @@ namespace NPC
         
         public Persona(NonPlayableCharacter character, Role _role = Role.Citizen, AppearanceManager _appearance = null)
         {
-            if (_appearance == null)
+            if (_appearance == null && character)
             {
                 appearance = new AppearanceManager(character);
             }
@@ -25,11 +26,13 @@ namespace NPC
         
         public void Generate(NonPlayableCharacter character)
         {
+            if (appearance == null) appearance = new AppearanceManager(character);
             appearance.Generate(character);
         }
 
         public void Apply(NonPlayableCharacter character)
         {
+            if (appearance == null) Generate(character);
             appearance.Apply(character);
         }
     }

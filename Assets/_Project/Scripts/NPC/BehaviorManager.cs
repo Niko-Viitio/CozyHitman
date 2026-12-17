@@ -12,21 +12,17 @@ namespace NPC
         private List<Task> tasks = new();
         private int currentTaskIndex;
         private EmotionalState emotionalState;
-        
-        public BehaviorManager(NonPlayableCharacter character, List<Task> _tasks)
+        private Persona persona;
+        public bool IsChasing;
+
+        public BehaviorManager(NonPlayableCharacter character, Persona persona)
         {
-            foreach (Task task in _tasks) AddTask(task);
+            this.persona = persona;
         }
         
-        public BehaviorManager(NonPlayableCharacter character, int generatedTasksAmount, bool loop = false)
+        public BehaviorManager(NonPlayableCharacter character, Persona persona, IEnumerable<Task> predefinedTasks) : this(character, persona)
         {
-            List<PointOfInterest> possiblePoints = Object.FindObjectsByType<PointOfInterest>(FindObjectsSortMode.None).ToList();
-            for (int i = 0; i < generatedTasksAmount; i++)
-            {
-                PointOfInterest point = possiblePoints[Random.Range(0, possiblePoints.Count)];
-                AddTask(new MoveTask(point));
-            }
-            if (loop) AddTask(new GoToTask(-generatedTasksAmount));
+            AddTasks(predefinedTasks);
         }
 
         [CanBeNull]
@@ -66,6 +62,11 @@ namespace NPC
         {
             tasks.Add(task);
         }
+
+        public void AddTasks(IEnumerable<Task> tasks)
+        {
+            foreach (Task task in tasks) AddTask(task);
+        }
         
         public void Scare(Vector3 scarePoint, float distanceToGetAway)
         {
@@ -87,5 +88,18 @@ namespace NPC
         }
 
         public EmotionalState GetEmotionalState() => emotionalState;
+
+        public static Task[] GenerateTasks(int amount = 5, bool loopAtTheEnd = false)
+        {
+            Task[] generatedTasks = new Task[amount+(loopAtTheEnd?1:0)];
+            List<PointOfInterest> possiblePoints = Object.FindObjectsByType<PointOfInterest>(FindObjectsSortMode.None).ToList();
+            for (int i = 0; i < amount; i++)
+            {
+                PointOfInterest point = possiblePoints[Random.Range(0, possiblePoints.Count)];
+                generatedTasks[i] = new MoveTask(point);
+            }
+            if (loopAtTheEnd) generatedTasks[amount] = new GoToTask(-amount);
+            return generatedTasks;
+        }
     }
 }
