@@ -232,3 +232,139 @@ Added two pistol pickups and one bottle pickup near the player.
 The last two starting inventory slots are empty on the scene instance.
 
 Verified weapon pickup, reloading, firing and door interaction.
+
+## Vehicle interaction
+
+Add VehicleInteractable to the vehicle object containing VehicleSeats.
+
+Add PlayerVehicleOccupant and PlayerVehicleInteraction to the player.
+Assign the player camera to PlayerVehicleOccupant.View.
+
+Configure Disabled While Seated with:
+- PlayerController
+- PlayerInteractor
+- InventoryInput
+- HeldItemDisplay
+
+Keep PlayerVehicleInteraction enabled to handle exiting and seat switching.
+Disable VehicleEnterTester on the integration test player.
+
+In VehicleSeats, list the seats in switching order. Element 0 should be
+the driver seat. Only a seat with Is Driver ticked controls the vehicle.
+
+Controls:
+- Look at the vehicle within interaction range and press E to enter.
+- Use the existing vehicle controls to drive.
+- Press X while seated to move to the next seat. After the last seat,
+  X returns to the driver seat. The vehicle cannot be driven from a
+  passenger seat.
+- Press F to exit at the current seat's configured exit point.
+
+The test ground must use a layer included in the vehicle suspension's
+Ground Mask.
+
+Verified manually in Sandbox_Julia:
+- Entry prompt and entering.
+- Driving and camera look.
+- Item switching and weapon use disabled while seated.
+- Exiting and restoring on-foot controls.
+- Door interaction after exiting.
+- Repeated entry and exit.
+
+Seat switching uses the SwitchSeat action (X) in the Vehicle map.
+
+Verified manually in Sandbox_Jimi:
+- X cycles through all seats and back to the driver seat.
+- Driving input works only in the driver seat.
+- Holding X switches only one seat.
+- Exiting from a passenger seat uses that seat's exit point.
+
+## Inventory HUD artwork
+
+InventoryBarUI uses separate normal and selected slot sprites.
+The selected slot has a dark background; other slots use the
+lighter background. Item icons remain visible in both states.
+
+Artwork is located in Assets/_Project/Art/Textures/Inventory/Base:
+- HotbarInventoryBasePage: paper background.
+- HotbarInventorySquareUnSelected: normal slot.
+- HotbarInventorySquareSelected: selected slot.
+
+Assign the slot sprites to Normal Slot Sprite and Selected Slot
+Sprite on InventoryBarUI. Slot buttons use Transition: None.
+
+The selected item's name appears above the slots and clears
+when an empty slot is selected.
+
+The layout and sprite references are saved in PlayerInventoryRig.
+
+Verified manually:
+- Selection with keys 1–5 updates slot highlighting and item name.
+- Selecting an empty slot clears the name.
+- Item pickup and interaction prompts still work.
+- The HUD layout works on a fresh PlayerInventoryRig instance.
+
+
+## Money looting from dead NPCs
+
+Dead NPCs with money can be looted once through the existing
+E-key interaction. Living NPCs retain their existing bark behaviour.
+
+Loot Money on NonPlayableCharacter configures the amount carried.
+NPCs with zero money and already looted bodies show no loot prompt.
+Interaction uses the existing range and blocking-collider checks.
+
+### Player setup
+
+- Add PlayerWallet to the Player object above PlayerInteractor.
+- Configure its starting Balance.
+- Assign the wallet and Money Display on PlayerUI.
+
+PlayerWallet owns the balance. TryAddMoney and TrySpendMoney
+update it immediately and notify listeners through BalanceChanged.
+PlayerUI displays the balance and refreshes when enabled.
+
+Money does not occupy an inventory slot.
+Contract rewards are outside this task.
+
+### NPC death
+
+Dead NPCs stop navigation and behaviour updates.
+The previous two-second body destruction has been removed so
+bodies remain available for looting. Automatic corpse cleanup
+is not implemented.
+
+The death impulse has been reduced and applied through the
+Rigidbody's centre to keep bodies accessible.
+
+### Sandbox_Julia verification
+
+The scene contains a test NPC, a PointOfInterest, a baked NavMesh
+and a temporary centre-screen aiming dot.
+
+Verified manually:
+- Starting balance displays immediately.
+- Looting adds the configured amount and updates the HUD.
+- Repeated interaction does not award money again.
+- Living NPCs and bodies with zero money show no loot prompt.
+- Distance and blocking colliders prevent looting.
+
+Wallet and HUD references are currently configured on the
+Sandbox_Julia scene instance.
+
+## Reusable test button
+
+TestButton is located in Assets/_Project/Prefabs/Test.
+It uses InteractionTestButton and a non-trigger BoxCollider.
+
+Press E while looking at the button within interaction range
+to toggle its state. Active Color configures the enabled colour;
+switching off restores the original material appearance.
+
+The prompt switches between "E — Turn on" and "E — Turn off".
+
+Verified manually in Sandbox_Julia:
+- Repeated toggling updates the colour and prompt.
+- Distance and blocking colliders prevent interaction.
+- Door interaction and item pickup still work.
+

@@ -23,8 +23,14 @@ namespace NPC
         [SerializeField] private Bark barkPrefab;
         [SerializeField] private Vector3 barkSpawnOffset;
         private Bark currentBark = null;
-        
-        public string InteractionPrompt { get; } = "";
+
+        [SerializeField, Min(0)] private int lootMoney = 25;
+        private bool hasBeenLooted;
+
+        public string InteractionPrompt =>
+            isDead && !hasBeenLooted && lootMoney > 0
+                ? $"E — Loot ${lootMoney}"
+                : "";
 
         [SerializeField] private float health = 100f;
         public event System.Action<HitData> HasDied;
@@ -41,9 +47,11 @@ namespace NPC
                 {
                     navAgent.enabled = false;
                     rigidBody.isKinematic = false;
-                    rigidBody.AddForceAtPosition(hitData.hitDirection.normalized * (rigidBody.mass * 10f), hitData.hitPoint, ForceMode.Impulse);
+                    rigidBody.AddForce(
+                    hitData.hitDirection.normalized * 1.5f,
+                    ForceMode.VelocityChange);
                 }
-                Destroy(gameObject, 2f);
+                
             };
         }
 
@@ -55,6 +63,11 @@ namespace NPC
 
         private void Update()
         {
+            if (isDead)
+            {
+                return;
+            }
+
             UpdateNavAgentDestination();
             TryStartNextTask();
         }
@@ -104,6 +117,11 @@ namespace NPC
 
         public void Scare(Vector3 scarePoint, float? distanceToGetAway = null, bool overwritesCurrentScare = false)
         {
+            if (isDead)
+            {
+                return;
+            }
+
             if (behavior.GetEmotionalState() == BehaviorManager.EmotionalState.Scared && !overwritesCurrentScare) return;
             behavior.Scare(scarePoint, distanceToGetAway ?? defaultDistanceToGetAway);
             behavior.AddTask(new DespawnTask());
@@ -112,11 +130,21 @@ namespace NPC
 
         public void Scare(GameObject scareObject, float? distanceToGetAway = null, bool overwritesCurrentScare = false)
         {
+            if (isDead)
+            {
+                return;
+            }
+
             Scare(scareObject.transform, distanceToGetAway, overwritesCurrentScare);
         }
 
         public void Scare(Transform scareObjectTransform, float? distanceToGetAway = null, bool overwritesCurrentScare = false)
         {
+            if (isDead)
+            {
+                return;
+            }
+
             if (behavior.GetEmotionalState() == BehaviorManager.EmotionalState.Scared && !overwritesCurrentScare) return;
             behavior.Scare(scareObjectTransform, distanceToGetAway ?? defaultDistanceToGetAway);
             behavior.AddTask(new DespawnTask());
@@ -150,7 +178,37 @@ namespace NPC
         }
         public void Interact(PlayerInteractor interactor)
         {
-            if (!currentBark) CreateBark();
+            if (!isDead)
+            {
+                if (!currentBark)
+                {
+                    CreateBark();
+                }
+
+                return;
+            }
+
+            if (hasBeenLooted || lootMoney <= 0 || interactor == null)
+            {
+                return;
+            }
+
+            PlayerWallet wallet =
+                interactor.GetComponentInParent<PlayerWallet>();
+
+            if (wallet == null)
+            {
+                interactor.ShowFeedback("Player wallet is unavailable");
+                return;
+            }
+
+            if (!wallet.TryAddMoney(lootMoney))
+            {
+                return;
+            }
+
+            hasBeenLooted = true;
+            interactor.ShowFeedback($"Collected ${lootMoney}");
         }
 
         private void CreateBark()
@@ -176,11 +234,18 @@ namespace NPC
         }
         public void TakeHit(HitData hitData)
         {
-            health -= hitData.inflictedDamage;
-            if (health <= 0 && !isDead)
+            if (isDead)
             {
-                HasDied?.Invoke(hitData);
+                return;
+            }
+
+            health -= hitData.inflictedDamage;
+
+            if (health <= 0)
+            {
                 isDead = true;
+                navAgent.enabled = false;
+                HasDied?.Invoke(hitData);
             }
         }
     }

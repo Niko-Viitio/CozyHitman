@@ -38,6 +38,11 @@ public class PlayerInteractor : MonoBehaviour
 
     private void Update()
     {
+        if (Time.frameCount == enabledFrame)
+        {
+            return;
+        }
+
         if (interactionCamera == null || Time.timeScale == 0f)
         {
             SetPrompt("");
@@ -49,9 +54,13 @@ public class PlayerInteractor : MonoBehaviour
 
         Keyboard keyboard = Keyboard.current;
 
-        if (target != null &&
+        bool interactionPressed =
             keyboard != null &&
-            keyboard.eKey.wasPressedThisFrame)
+            (target is VehicleInteractable
+                ? keyboard.fKey.wasPressedThisFrame
+                : keyboard.eKey.wasPressedThisFrame);
+
+        if (target != null && interactionPressed)
         {
             target.Interact(this);
 
@@ -108,5 +117,12 @@ public class PlayerInteractor : MonoBehaviour
     {
         feedbackUntil = 0f;
         SetPrompt("");
+    }
+
+    private int enabledFrame;
+
+    private void OnEnable()
+    {
+        enabledFrame = Time.frameCount;
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInventory))]
 public class InventorySandboxTest : MonoBehaviour
@@ -6,6 +7,7 @@ public class InventorySandboxTest : MonoBehaviour
     [SerializeField] private SOInventoryItem testItemAsset;
 
     private PlayerInventory inventory;
+    [SerializeField] private PlayerUI playerUI;
 
     private void Awake()
     {
@@ -40,5 +42,26 @@ public class InventorySandboxTest : MonoBehaviour
         }
 
         inventory.TryRemoveItem(inventory.SelectedSlotIndex);
+    }
+
+    private void Update()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null || Time.timeScale == 0f)
+        {
+            return;
+        }
+
+        if (playerUI != null)
+        {
+            if (keyboard.digit9Key.wasPressedThisFrame)
+            {
+                playerUI.ChangeMoneyAmount(10);
+            }
+            if (keyboard.digit0Key.wasPressedThisFrame)
+            {
+                playerUI.ChangeMoneyAmount(-10);
+            }
+        }
     }
 }
