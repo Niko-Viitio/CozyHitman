@@ -10,6 +10,7 @@ public class ArmsDealerInteractable : MonoBehaviour, IInteractable
             ? "E — Open shop"
             : "";
 
+    // Opens the dealer menu for the interacting player.
     public void Interact(PlayerInteractor interactor)
     {
         if (menu != null)

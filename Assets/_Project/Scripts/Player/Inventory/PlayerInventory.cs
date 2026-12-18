@@ -93,6 +93,7 @@ public class PlayerInventory : MonoBehaviour
         return true;
     }
 
+    // Checks for an empty slot or an existing weapon to replace.
     public bool TryRemoveItem(int index)
     {
         if (GetItem(index) == null)
@@ -111,6 +112,7 @@ public class PlayerInventory : MonoBehaviour
         return true;
     }
 
+    // Replaces owned weapons while preserving non-weapon items.
     public bool CanReceiveWeapon()
     {
         foreach (InventoryItem item in slots)

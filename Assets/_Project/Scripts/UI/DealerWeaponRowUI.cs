@@ -10,10 +10,12 @@ public class DealerWeaponRowUI : MonoBehaviour
     [SerializeField] private Image weaponIcon;
     [SerializeField] private TMP_Text weaponName;
     [SerializeField] private TMP_Text priceText;
+    [SerializeField] private DealerMenuUI menu;
 
     public SOInventoryItemWeapon Weapon => weapon;
     public int Price => price;
 
+    // Refreshes the weapon icon, name and displayed price.
     private void OnEnable()
     {
         if (weaponName != null)
@@ -35,6 +37,15 @@ public class DealerWeaponRowUI : MonoBehaviour
             weaponIcon.enabled = weaponIcon.sprite != null;
             weaponIcon.preserveAspect = true;
             weaponIcon.raycastTarget = false;
+        }
+    }
+
+    // Sends this row's weapon and price to the shop.
+    public void Buy()
+    {
+        if (menu != null)
+        {
+            menu.BuyWeapon(weapon, price);
         }
     }
 }
