@@ -18,6 +18,17 @@ public class PlayerInteractor : MonoBehaviour
     private string feedbackMessage = "";
     private float feedbackUntil;
 
+    private InputAction interactAction;
+    private InputAction enterVehicleAction;
+
+    private int enabledFrame;
+
+    private void Awake()
+    {
+        interactAction = InputSystem.actions.FindAction("Player/Interact", true);
+        enterVehicleAction = InputSystem.actions.FindAction("Player/EnterVehicle", true);
+    }
+
     public void ShowFeedback(string message, float duration = 2f)
     {
         feedbackMessage = message;
@@ -52,17 +63,21 @@ public class PlayerInteractor : MonoBehaviour
         IInteractable target = FindTarget();
         UpdatePromptForTarget(target);
 
-        Keyboard keyboard = Keyboard.current;
+        InputAction action = target is VehicleInteractable
+            ? enterVehicleAction
+            : interactAction;
 
         bool interactionPressed =
-            keyboard != null &&
-            (target is VehicleInteractable
-                ? keyboard.fKey.wasPressedThisFrame
-                : keyboard.eKey.wasPressedThisFrame);
+            action.enabled && action.WasPressedThisFrame();
 
         if (target != null && interactionPressed)
         {
             target.Interact(this);
+
+            if (!isActiveAndEnabled)
+            {
+                return;
+            }
 
             target = FindTarget();
             UpdatePromptForTarget(target);
@@ -115,14 +130,18 @@ public class PlayerInteractor : MonoBehaviour
 
     private void OnDisable()
     {
+        interactAction.Disable();
+        enterVehicleAction.Disable();
+
         feedbackUntil = 0f;
         SetPrompt("");
     }
 
-    private int enabledFrame;
-
     private void OnEnable()
     {
         enabledFrame = Time.frameCount;
+
+        interactAction.Enable();
+        enterVehicleAction.Enable();
     }
 }
