@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "SO_PlayerData", menuName = "Scriptable Objects/SO_PlayerData")]
@@ -17,6 +16,7 @@ public class SO_PlayerData : ScriptableObject
     //If wanting to track how many innocent killed
     [SerializeField] private int nonTargetsKilled;
 
+    [SerializeField] private int maxMoney = 1000000;
 
   
     //Functions to change the values of the scriptable object 
@@ -27,15 +27,41 @@ public class SO_PlayerData : ScriptableObject
     public int NonTargetsKilled => nonTargetsKilled;
 
     //Functions to change variable values. Should be called in other scripts.
-    public void AddMoney(int moneyAmount) => playerMoney += moneyAmount;
-    public void ReduceMoney(int moneyAmount)
+    public bool TryAddMoney(int moneyAmount)
     {
-        if(moneyAmount > playerMoney)
+        
+        if (moneyAmount <= 0)
         {
-            Debug.Log("Player doesn't have enough money!");
-        } else
+            Debug.Log("Cannot add negative values or 0");
+            return false;
+        }
+        else
         {
-            playerMoney -= moneyAmount;
+            //Math test to cap the money if moneyAmount is too large. If the (long) final money is too large, takes maxMoney instead for playerMoney
+            long finalMoney = moneyAmount + playerMoney;
+            playerMoney = (int)Mathf.Min(finalMoney, maxMoney);
+            return true;
+        }
+    }
+    public bool TryReduceMoney(int moneyAmount)
+    {
+        if(moneyAmount > 0)
+        {
+            if (moneyAmount > playerMoney)
+            {
+                Debug.Log("Player doesn't have enough money!");
+                return false;
+            }
+            else
+            {
+                playerMoney -= moneyAmount;
+                return true;
+            }
+        }
+        else
+        {
+            Debug.Log("Cannot reduce negative numbers or 0!");
+            return false;
         }
     }
     public void AddTargetsKilled() => targetsKilled++;
