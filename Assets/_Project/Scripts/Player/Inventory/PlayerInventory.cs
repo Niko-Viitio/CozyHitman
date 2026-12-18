@@ -93,6 +93,7 @@ public class PlayerInventory : MonoBehaviour
         return true;
     }
 
+    // Checks for an empty slot or an existing weapon to replace.
     public bool TryRemoveItem(int index)
     {
         if (GetItem(index) == null)
@@ -106,6 +107,82 @@ public class PlayerInventory : MonoBehaviour
         if (selectedSlotIndex == index)
         {
             SelectedItemChanged?.Invoke(null);
+        }
+
+        return true;
+    }
+
+    // Replaces owned weapons while preserving non-weapon items.
+    public bool CanReceiveWeapon()
+    {
+        foreach (InventoryItem item in slots)
+        {
+            if (item == null || item is InventoryItemWeapon)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool TryReplaceWeapon(InventoryItemWeapon newWeapon)
+    {
+        if (newWeapon == null)
+        {
+            return false;
+        }
+
+        int targetIndex = -1;
+
+        // Prefer replacing an existing weapon.
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] is InventoryItemWeapon)
+            {
+                targetIndex = i;
+                break;
+            }
+        }
+
+        // First weapon purchase needs an empty slot.
+        if (targetIndex < 0)
+        {
+            targetIndex = Array.IndexOf(slots, null);
+        }
+
+        if (targetIndex < 0)
+        {
+            return false;
+        }
+
+        bool selectNewWeapon =
+            selectedSlotIndex == -1 ||
+            SelectedItem is InventoryItemWeapon ||
+            selectedSlotIndex == targetIndex;
+
+        // Remove previous weapons, preserving other items.
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] is InventoryItemWeapon oldWeapon)
+            {
+                oldWeapon.OnDisarmed();
+                slots[i] = null;
+            }
+        }
+
+        slots[targetIndex] = newWeapon;
+
+        if (selectNewWeapon)
+        {
+            selectedSlotIndex = targetIndex;
+        }
+
+        InventoryChanged?.Invoke();
+
+        if (selectNewWeapon)
+        {
+            SelectedItemChanged?.Invoke(newWeapon);
         }
 
         return true;
