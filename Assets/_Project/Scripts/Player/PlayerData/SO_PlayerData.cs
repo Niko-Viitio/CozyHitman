@@ -4,46 +4,29 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SO_PlayerData", menuName = "Scriptable Objects/SO_PlayerData")]
 public class SO_PlayerData : ScriptableObject
 {
-    //This SO holds data related to player. Could be used for Save system to store data and used in other scripts as a data storage. Also useful for UI updating if needed.
+    //This SO holds data related to player. Could be used for Save system to store data and used in other scripts as player data handler.
 
-    /*[Header("Player Stats")]
-    [SerializeField] private int playerMaxHealth;
-    [SerializeField] private float playerMaxStamina;
-    private float playerCurrentHealth;
-    private float playerCurrentStamina;*/
     [Header("Player Inventory/Equipment")]
-    [SerializeField] private int playerMoney;
-    //Inventory items currently on player?
-    
-    [Header("Player Level")]
-    [SerializeField] private float playerXP;
-    [SerializeField] private int playerLevel;
+    [SerializeField] private int playerMoney; 
 
-    [Header("Player contract stats")]
+    [Header("Player mission stats")]
     [SerializeField] private int contractsComplete;
-    //Maybe a list of completed contracts? 
-    //[SerializeField] private ContractData[] completedContracts;
+    
     [SerializeField] private int targetsKilled;
 
     //If wanting to track how many innocent killed
-    //[SerializeField] private int nonTargetsKilled;
+    [SerializeField] private int nonTargetsKilled;
 
-   /* public int PlayerMaxHealth => playerMaxHealth;
-    public float PlayerMaxStamina => playerMaxStamina;
-    public float PlayerCurrentHealth => playerCurrentHealth;
-    public float PlayerCurrentStamina => playerCurrentStamina;*/
+
+  
+    //Functions to change the values of the scriptable object 
     public int PlayerMoney => playerMoney;
-    public float PlayerXP => playerXP;
-    public int PlayerLevel => playerLevel;
+    
     public int ContractsComplete => contractsComplete;
     public int TargetsKilled => targetsKilled;
- 
+    public int NonTargetsKilled => nonTargetsKilled;
 
     //Functions to change variable values. Should be called in other scripts.
-    
-    //public void AddMaxHealth(int hpUpgrade) => playerMaxHealth += hpUpgrade;
-    //public void AddMaxStamina(int staminaUpgrade) => playerMaxStamina += staminaUpgrade;
-    //public void AddXP(int xpAmount) => playerXP += xpAmount;
     public void AddMoney(int moneyAmount) => playerMoney += moneyAmount;
     public void ReduceMoney(int moneyAmount)
     {
@@ -57,6 +40,11 @@ public class SO_PlayerData : ScriptableObject
     }
     public void AddTargetsKilled() => targetsKilled++;
     public void AddContractsCompleted() => contractsComplete++;
-    
+    public void AddNonTargetsKilled() => nonTargetsKilled++;
+    public void ResetTargetsKilled() => targetsKilled = 0;
+    public void ResetContractsCompleted() => contractsComplete = 0;
+    public void ResetNonTargetsKilled() => nonTargetsKilled = 0;
+      
+
 }
 
