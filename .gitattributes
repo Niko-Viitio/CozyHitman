@@ -9,6 +9,7 @@
 *.anim       text eol=lf
 *.controller text eol=lf
 *.meta       text eol=lf
+ProjectSettings/Packages/com.unity.probuilder/Settings.json text eol=lf
 
 # Code
 *.cs text diff=csharp

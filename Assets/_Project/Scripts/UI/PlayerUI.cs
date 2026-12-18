@@ -19,16 +19,52 @@ public class PlayerUI : MonoBehaviour
     private float maxStealth = 1;
     private float minStealth = 0;
 
+    [SerializeField] private PlayerWallet wallet;
     [SerializeField] private TextMeshProUGUI moneyDisplay;
     [SerializeField] private TextMeshProUGUI moneyChangeDisplay;
-    private int money = 100;
-    public int CurrentMoney { get; private set; }
+
+    public int CurrentMoney => wallet != null ? wallet.Balance : 0;
+
     private Coroutine stylishMoneyCoroutine;
 
-
-    private void Awake()
+    private void OnEnable()
     {
-        CurrentMoney = money;
+        if (wallet == null)
+        {
+            wallet = GetComponentInParent<PlayerWallet>();
+        }
+
+        if (moneyChangeDisplay != null)
+        {
+            moneyChangeDisplay.gameObject.SetActive(false);
+        }
+
+        if (wallet == null)
+        {
+            return;
+        }
+
+        wallet.BalanceChanged += HandleBalanceChanged;
+        RefreshMoneyDisplay();
+    }
+
+    private void OnDisable()
+    {
+        if (wallet != null)
+        {
+            wallet.BalanceChanged -= HandleBalanceChanged;
+        }
+
+        if (stylishMoneyCoroutine != null)
+        {
+            StopCoroutine(stylishMoneyCoroutine);
+            stylishMoneyCoroutine = null;
+        }
+
+        if (moneyChangeDisplay != null)
+        {
+            moneyChangeDisplay.gameObject.SetActive(false);
+        }
     }
 
     public void SetMaxHealth(int newMaxHealth)
@@ -48,7 +84,10 @@ public class PlayerUI : MonoBehaviour
         health += healthValue;
         health = Mathf.Clamp(health, 0, MaxHealth);
 
-        if (healthSlider != null) healthSlider.value = (float)health / MaxHealth;
+        if (healthSlider != null)
+        {
+            healthSlider.value = (float)health / MaxHealth;
+        }
     }
 
     public void AddToStamina(float staminaValue)
@@ -56,52 +95,103 @@ public class PlayerUI : MonoBehaviour
         stamina += staminaValue;
         stamina = Mathf.Clamp(stamina, 0, MaxStamina);
 
-        if (staminaSlider != null) staminaSlider.value = stamina / MaxStamina;
+        if (staminaSlider != null)
+        {
+            staminaSlider.value = stamina / MaxStamina;
+        }
     }
 
     public void AddToStealth(float stealthValue)
     {
         currentStealth += stealthValue;
-        currentStealth = Mathf.Clamp(currentStealth, minStealth, maxStealth);
+        currentStealth =
+            Mathf.Clamp(currentStealth, minStealth, maxStealth);
 
-        if (stealthSlider != null) stealthSlider.value = currentStealth / maxStealth;
-        if (stealthSliderRing != null)
+        float fill = currentStealth / maxStealth;
+
+        if (stealthSlider != null)
         {
-            if (stealthSliderRing.type == Image.Type.Filled) stealthSliderRing.fillAmount = currentStealth / maxStealth;
+            stealthSlider.value = fill;
+        }
+
+        if (stealthSliderRing != null &&
+            stealthSliderRing.type == Image.Type.Filled)
+        {
+            stealthSliderRing.fillAmount = fill;
         }
     }
 
-    //Positive for increasing, negative for decreasing
     public void ChangeMoneyAmount(int amount)
     {
-        moneyChangeDisplay.gameObject.SetActive(true);
-        moneyChangeDisplay.color = (amount <= 0) ? Color.red : Color.green;
-        moneyChangeDisplay.text = ((amount < 0) ? "-" : (amount > 0) ? "+" : "") + $"${Mathf.Abs(amount).ToString()}";
+        if (wallet == null)
+        {
+            return;
+        }
 
-        if (stylishMoneyCoroutine != null)
-            StopCoroutine(stylishMoneyCoroutine);
-
-        stylishMoneyCoroutine = StartCoroutine(AddMoneyStylishly(amount));
-
-        money += amount;
-        if (moneyDisplay != null) moneyDisplay.text = ((money < 0) ? "-" : "") + $"${Mathf.Abs(money).ToString()}";
-        CurrentMoney = money;
+        if (amount > 0)
+        {
+            wallet.TryAddMoney(amount);
+        }
+        else if (amount < 0 && amount != int.MinValue)
+        {
+            wallet.TrySpendMoney(-amount);
+        }
     }
 
-    private IEnumerator AddMoneyStylishly(int amount)
+    private void HandleBalanceChanged(int newBalance, int amount)
+    {
+        RefreshMoneyDisplay();
+
+        if (!isActiveAndEnabled ||
+            moneyChangeDisplay == null ||
+            amount == 0)
+        {
+            return;
+        }
+
+        if (stylishMoneyCoroutine != null)
+        {
+            StopCoroutine(stylishMoneyCoroutine);
+        }
+
+        moneyChangeDisplay.gameObject.SetActive(true);
+        moneyChangeDisplay.color =
+            amount > 0 ? Color.green : Color.red;
+
+        string sign = amount > 0 ? "+" : "-";
+        moneyChangeDisplay.text =
+            $"{sign}${System.Math.Abs((long)amount)}";
+
+        stylishMoneyCoroutine =
+            StartCoroutine(FadeMoneyChange());
+    }
+
+    private void RefreshMoneyDisplay()
+    {
+        if (wallet != null && moneyDisplay != null)
+        {
+            moneyDisplay.text = $"${wallet.Balance}";
+        }
+    }
+
+    private IEnumerator FadeMoneyChange()
     {
         yield return new WaitForSeconds(0.05f);
-        float alpha = 1;
-        Color currentColor = moneyChangeDisplay.color;
 
-        while (moneyChangeDisplay.color.a > 0)
+        float alpha = 1f;
+        Color color = moneyChangeDisplay.color;
+
+        while (alpha > 0f)
         {
-            alpha -= Time.fixedDeltaTime;
-            moneyChangeDisplay.color = new Color(currentColor.r, currentColor.g, currentColor.b, alpha);
+            alpha = Mathf.Max(0f, alpha - Time.deltaTime);
 
-            yield return new WaitForFixedUpdate();
+            moneyChangeDisplay.color =
+                new Color(color.r, color.g, color.b, alpha);
+
+            yield return null;
         }
 
         moneyChangeDisplay.gameObject.SetActive(false);
+        stylishMoneyCoroutine = null;
     }
 }
