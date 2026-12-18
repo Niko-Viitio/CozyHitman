@@ -368,3 +368,15 @@ Verified manually in Sandbox_Julia:
 - Distance and blocking colliders prevent interaction.
 - Door interaction and item pickup still work.
 
+### Input Actions
+
+Interaction input uses the project-wide InputSystem_Actions asset:
+
+- Player/Interact — E: interact with objects.
+- Player/EnterVehicle — F: enter a vehicle.
+- Vehicle/ExitVehicle — F: exit a vehicle.
+- Vehicle/SwitchSeat — X: switch seats.
+
+Interact uses a single press without a Hold interaction.
+Actions are enabled and disabled with their owning components.
+Frame guards prevent entering and exiting on the same press.
