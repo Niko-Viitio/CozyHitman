@@ -9,6 +9,7 @@ public class ItemPickup : MonoBehaviour, IInteractable
     public string InteractionPrompt =>
         item != null ? $"E — Pick up {item.DisplayName}" : "";
 
+    // Adds the item and reports whether the pickup succeeded.
     public void Interact(PlayerInteractor interactor)
     {
         if (collected || item == null ||
@@ -23,11 +24,12 @@ public class ItemPickup : MonoBehaviour, IInteractable
 
         if (!interactor.Inventory.TryAddItem(runtimeItem))
         {
-            interactor.ShowFeedback("Inventory is full");
+            interactor.ReportUnavailable("Inventory is full");
             return;
         }
 
         collected = true;
+        interactor.NotifyItemPickedUp();
         gameObject.SetActive(false);
         Destroy(gameObject);
     }

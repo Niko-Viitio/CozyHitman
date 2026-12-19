@@ -23,6 +23,10 @@ public class PlayerInteractor : MonoBehaviour
 
     private int enabledFrame;
 
+
+    public event Action ItemPickedUp;
+    public event Action ActionUnavailable;
+
     private void Awake()
     {
         interactAction = InputSystem.actions.FindAction("Player/Interact", true);
@@ -126,6 +130,19 @@ public class PlayerInteractor : MonoBehaviour
 
         CurrentPrompt = prompt;
         PromptChanged?.Invoke(CurrentPrompt);
+    }
+
+    // Reports a successful world-item pickup.
+    public void NotifyItemPickedUp()
+    {
+        ItemPickedUp?.Invoke();
+    }
+
+    // Reports a rejected interaction and displays its reason.
+    public void ReportUnavailable(string message, float duration = 2f)
+    {
+        ShowFeedback(message, duration);
+        ActionUnavailable?.Invoke();
     }
 
     private void OnDisable()
