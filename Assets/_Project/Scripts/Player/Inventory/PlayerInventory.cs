@@ -3,19 +3,27 @@ using UnityEngine;
 
 public class PlayerInventory : MonoBehaviour
 {
-    [SerializeField] private SOInventoryItem[] _startingInventory = new SOInventoryItem[5];
-    private InventoryItem[] slots = new InventoryItem[5];
+    [SerializeField] private SOInventoryItem[] _startingInventory =
+        new SOInventoryItem[5];
+
     [SerializeField] private int selectedSlotIndex = -1;
+
+    private InventoryItem[] slots = new InventoryItem[5];
+    private InventoryItemWeapon trackedWeapon;
+    private bool lastWeaponVisible;
 
     public event Action InventoryChanged;
     public event Action<InventoryItem> SelectedItemChanged;
+    public event Action<bool> WeaponVisibilityChanged;
 
     public int SlotCount => slots.Length;
     public int SelectedSlotIndex => selectedSlotIndex;
-
     public InventoryItem SelectedItem => GetItem(selectedSlotIndex);
 
-    // Creates starting items and begins tracking selected weapon visibility.
+    public bool IsWeaponVisible =>
+        SelectedItem is InventoryItemWeapon weapon && weapon.IsDrawn;
+
+    // Creates starting items and tracks selected weapon visibility.
     private void Awake()
     {
         InitializeInventory();
@@ -27,14 +35,25 @@ public class PlayerInventory : MonoBehaviour
     // Creates runtime items from the starting inventory assets.
     private void InitializeInventory()
     {
-        for (int i = 0; i < _startingInventory.Length; i++)
+        for (int i = 0;
+             i < _startingInventory.Length && i < slots.Length;
+             i++)
         {
-            if (_startingInventory[i] == null) continue; // skip null entry
             SOInventoryItem startingObject = _startingInventory[i];
+
+            if (startingObject == null)
+            {
+                continue;
+            }
+
             if (startingObject is SOInventoryItemWeapon weapon)
+            {
                 slots[i] = new InventoryItemWeapon(weapon);
+            }
             else
+            {
                 slots[i] = new InventoryItem(startingObject);
+            }
         }
     }
 
@@ -91,26 +110,28 @@ public class PlayerInventory : MonoBehaviour
         {
             return true;
         }
-        // Stop attacking of a currently held weapon before switching to another one
+
         if (SelectedItem is InventoryItemWeapon weapon)
         {
             weapon.OnDisarmed();
         }
+
         selectedSlotIndex = index;
         SelectedItemChanged?.Invoke(SelectedItem);
         return true;
     }
 
-    // Removes an item and notifies inventory listeners.
+    // Stops and removes an item, then notifies inventory listeners.
     public bool TryRemoveItem(int index)
     {
-        if (GetItem(index) == null)
+        InventoryItem item = GetItem(index);
+
+        if (item == null)
         {
             return false;
         }
 
-        // Stops weapon use before removing it from the inventory.
-        if (GetItem(index) is InventoryItemWeapon weapon)
+        if (item is InventoryItemWeapon weapon)
         {
             weapon.OnDisarmed();
         }
@@ -126,15 +147,81 @@ public class PlayerInventory : MonoBehaviour
         return true;
     }
 
-    private InventoryItemWeapon trackedWeapon;
-    private bool lastWeaponVisible;
+    // Checks for an empty slot or an existing weapon to replace.
+    public bool CanReceiveWeapon()
+    {
+        foreach (InventoryItem item in slots)
+        {
+            if (item == null || item is InventoryItemWeapon)
+            {
+                return true;
+            }
+        }
 
-    public bool IsWeaponVisible =>
-        SelectedItem is InventoryItemWeapon weapon && weapon.IsDrawn;
+        return false;
+    }
 
-    public event Action<bool> WeaponVisibilityChanged;
+    // Replaces owned weapons while preserving non-weapon items.
+    public bool TryReplaceWeapon(InventoryItemWeapon newWeapon)
+    {
+        if (newWeapon == null)
+        {
+            return false;
+        }
 
-    // Tracks visibility changes of the currently selected weapon.
+        int targetIndex = -1;
+
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] is InventoryItemWeapon)
+            {
+                targetIndex = i;
+                break;
+            }
+        }
+
+        if (targetIndex < 0)
+        {
+            targetIndex = Array.IndexOf(slots, null);
+        }
+
+        if (targetIndex < 0)
+        {
+            return false;
+        }
+
+        bool selectNewWeapon =
+            selectedSlotIndex == -1 ||
+            SelectedItem is InventoryItemWeapon ||
+            selectedSlotIndex == targetIndex;
+
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] is InventoryItemWeapon oldWeapon)
+            {
+                oldWeapon.OnDisarmed();
+                slots[i] = null;
+            }
+        }
+
+        slots[targetIndex] = newWeapon;
+
+        if (selectNewWeapon)
+        {
+            selectedSlotIndex = targetIndex;
+        }
+
+        InventoryChanged?.Invoke();
+
+        if (selectNewWeapon)
+        {
+            SelectedItemChanged?.Invoke(newWeapon);
+        }
+
+        return true;
+    }
+
+    // Conceals the selected weapon when allowed and tracks its state.
     private void TrackSelectedWeapon(InventoryItem item)
     {
         if (trackedWeapon != null)
@@ -146,6 +233,11 @@ public class PlayerInventory : MonoBehaviour
 
         if (trackedWeapon != null)
         {
+            if (trackedWeapon.CanBeHidden)
+            {
+                trackedWeapon.SetDrawn(false);
+            }
+
             trackedWeapon.DrawStateChanged += OnWeaponDrawStateChanged;
         }
 
@@ -158,19 +250,21 @@ public class PlayerInventory : MonoBehaviour
         NotifyWeaponVisibility();
     }
 
-    // Notifies listeners only when selected weapon visibility changes.
+    // Notifies listeners only when weapon visibility changes.
     private void NotifyWeaponVisibility()
     {
         bool visible = IsWeaponVisible;
 
         if (visible == lastWeaponVisible)
+        {
             return;
+        }
 
         lastWeaponVisible = visible;
         WeaponVisibilityChanged?.Invoke(visible);
     }
 
-    // Releases internal inventory and weapon subscriptions.
+    // Releases inventory and weapon subscriptions.
     private void OnDestroy()
     {
         SelectedItemChanged -= TrackSelectedWeapon;

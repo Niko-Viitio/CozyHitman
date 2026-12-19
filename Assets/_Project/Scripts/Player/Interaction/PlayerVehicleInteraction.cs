@@ -8,18 +8,39 @@ public class PlayerVehicleInteraction : MonoBehaviour
     private PlayerVehicleOccupant occupant;
     private VehicleSeats currentVehicle;
     private int enteredFrame;
+    private int enabledFrame;
 
     private InputAction seatSwitchAction;
+    private InputAction exitVehicleAction;
 
     private void Awake()
     {
         occupant = GetComponent<PlayerVehicleOccupant>();
-        seatSwitchAction = InputSystem.actions.FindAction("Vehicle/SwitchSeat", true);
+
+        seatSwitchAction =
+            InputSystem.actions.FindAction("Vehicle/SwitchSeat", true);
+
+        exitVehicleAction =
+            InputSystem.actions.FindAction("Vehicle/ExitVehicle", true);
+    }
+
+    private void OnEnable()
+    {
+        enabledFrame = Time.frameCount;
+
+        seatSwitchAction.Enable();
+        exitVehicleAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        seatSwitchAction.Disable();
+        exitVehicleAction.Disable();
     }
 
     public bool TryEnter(VehicleSeats vehicle)
     {
-        if (vehicle == null || occupant.IsSeated)
+        if (!isActiveAndEnabled || vehicle == null || occupant.IsSeated)
             return false;
 
         if (!vehicle.TryEnter(occupant))
@@ -30,32 +51,24 @@ public class PlayerVehicleInteraction : MonoBehaviour
         return true;
     }
 
-    private void OnEnable()
-    {
-        seatSwitchAction.Enable();
-    }
-
-    private void OnDisable()
-    {
-        seatSwitchAction.Disable();
-    }
-
     private void Update()
     {
         if (!occupant.IsSeated || currentVehicle == null ||
-            Time.timeScale == 0f || Time.frameCount == enteredFrame)
+            Time.timeScale == 0f ||
+            Time.frameCount == enteredFrame ||
+            Time.frameCount == enabledFrame)
         {
             return;
         }
 
-        if (seatSwitchAction.WasPressedThisFrame())
+        if (seatSwitchAction.enabled &&
+            seatSwitchAction.WasPressedThisFrame())
         {
             currentVehicle.SwitchSeats();
         }
 
-        Keyboard keyboard = Keyboard.current;
-
-        if (keyboard != null && keyboard.fKey.wasPressedThisFrame)
+        if (exitVehicleAction.enabled &&
+            exitVehicleAction.WasPressedThisFrame())
         {
             currentVehicle.Exit();
 
