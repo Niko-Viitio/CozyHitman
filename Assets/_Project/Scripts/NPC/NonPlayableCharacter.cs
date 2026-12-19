@@ -37,11 +37,14 @@ namespace NPC
         public event System.Action<HitData> HasDied;
         private bool isDead = false;
         public bool IsDead => isDead;
+        
+        [SerializeField] private Transform appearanceParent;
+        public Transform AppearanceParent => appearanceParent;
 
         private void Awake()
         {
             navAgent = GetComponent<NavMeshAgent>();
-            persona ??= new(this);
+            persona ??= new();
             behavior ??= new(this, persona, BehaviorManager.GenerateTasks(4, true));
             HasDied += (HitData hitData) =>
             {
@@ -60,6 +63,7 @@ namespace NPC
         {
             navAgent.destination = Vector3.zero;
             ApplyCurrentTask();
+            ApplyPersona();
         }
 
         private void Update()
@@ -109,11 +113,16 @@ namespace NPC
             Vector3 newDestination = behavior.GetCurrentTask()?.GetMovementPoint(this) ?? navAgent.destination;
             if (navAgent.destination != newDestination) navAgent.destination = newDestination;
         }
+
+        public void ApplyPersona()
+        {
+            persona.Apply(this);
+        }
         
         public void ApplyPersona(Persona newPersona)
         {
             persona = newPersona;
-            persona.Apply(this);
+            ApplyPersona();
         }
 
         public void Scare(Vector3 scarePoint, float? distanceToGetAway = null, bool overwritesCurrentScare = false)

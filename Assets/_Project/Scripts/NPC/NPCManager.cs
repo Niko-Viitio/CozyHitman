@@ -13,15 +13,16 @@ namespace NPC
         private Dictionary<Persona.Role, List<NonPlayableCharacter>> instances = new();
         public event Action<NonPlayableCharacter> OnSpawnedInstance;
         public event Action<NonPlayableCharacter> OnRemovedInstance;
-        [SerializeField] private RoleAmount minimumNpcAmounts;
+        [SerializeField] private RoleValues<int> minimumNpcAmounts;
+        [SerializeField] private RoleValues<AppearancePreset> NpcAppearancePresets;
         [SerializeField] private bool autoSpawn = true;
         private int lastNPCAvoidancePriority = -1;
 
         [Serializable]
-        private struct RoleAmount
+        private struct RoleValues<T>
         {
-            public int citizen;
-            public int police;
+            public T citizen;
+            public T police;
         }
 
         protected override void Initialize()
@@ -39,11 +40,11 @@ namespace NPC
             {
                 if (GetInstancesAmount(Persona.Role.Citizen) < minimumNpcAmounts.citizen)
                 {
-                    SpawnAtRandomPosition(new Persona(Persona.Role.Citizen));
+                    SpawnAtRandomPosition(new Persona(Persona.Role.Citizen, new AppearanceManager(NpcAppearancePresets.citizen)));
                 }
                 else if (GetInstancesAmount(Persona.Role.Police) < minimumNpcAmounts.police)
                 {
-                    SpawnAtRandomPosition(new Persona(Persona.Role.Police));
+                    SpawnAtRandomPosition(new Persona(Persona.Role.Police, new AppearanceManager(NpcAppearancePresets.police)));
                 }
             }
         }
@@ -110,10 +111,7 @@ namespace NPC
         public NonPlayableCharacter Spawn(Vector3 position, Persona persona = null)
         {
             NonPlayableCharacter instance = Instantiate(prefab, position, Quaternion.identity);
-            if (persona == null)
-            {
-                persona = new Persona(instance);
-            }
+            persona ??= new Persona();
             instance.ApplyPersona(persona);
             instance.SetNavMeshAgentAvoidancePriority(++lastNPCAvoidancePriority);
             instances[persona.GetRole()].Add(instance);
