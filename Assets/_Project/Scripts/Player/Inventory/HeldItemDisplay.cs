@@ -12,7 +12,9 @@ public class HeldItemDisplay : MonoBehaviour
     private void OnEnable()
     {
         if (inventory == null || attachmentPoint == null)
+        {   
             return;
+        }
 
         inventory.SelectedItemChanged += DisplayItem;
         DisplayItem(inventory.SelectedItem);
@@ -42,7 +44,9 @@ public class HeldItemDisplay : MonoBehaviour
         }
 
         if (item == null || item.HeldItemPrefab == null)
+        {
             return;
+        }
 
         currentModel = Instantiate(
             item.HeldItemPrefab, attachmentPoint, false);
@@ -72,7 +76,9 @@ public class HeldItemDisplay : MonoBehaviour
         }
 
         if (currentModel == null)
+        { 
             return;
+        }
 
         currentModel.SetActive(false);
         Destroy(currentModel);

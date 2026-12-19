@@ -20,7 +20,7 @@ MonoBehaviour:
     maxDistance: 0
     consequentHitPowerCoefficient: 0
   killMethod: 
-  noiseRadius: 0
+  noiseRadius: 10
   canBeHidden: 1
   price: 0
   reloadTime: 2

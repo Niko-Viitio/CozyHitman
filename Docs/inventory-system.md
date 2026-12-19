@@ -112,7 +112,9 @@ Removing the selected item leaves that slot selected but empty.
 
 ## Weapon visibility
 
-Draw state belongs to each weapon instance and survives slot changes.
+Concealable weapons are hidden whenever selected.
+Press Q to draw them. Non-concealable weapons remain drawn while selected.
+Selecting the already selected slot does not change draw state.
 
 PlayerInventory.IsWeaponVisible describes the selected weapon's
 logical drawn state, not whether a camera can see its model.

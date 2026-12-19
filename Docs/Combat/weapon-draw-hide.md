@@ -3,18 +3,20 @@
 ## Controls and behaviour
 
 - Player/ToggleWeapon is bound to Q.
-- Weapons start drawn.
-- Q toggles drawn/hidden state for concealable weapons.
+- Concealable weapons are hidden whenever they are selected.
+- Q draws the selected concealable weapon or hides it again.
+- Switching away and selecting the weapon again conceals it.
+- Selecting the already selected slot does not change draw state.
 - Non-concealable weapons remain drawn while selected.
 - Hidden weapons cannot attack or reload.
 - Hiding stops attacking and interrupts reloading.
-- Draw state is preserved when switching inventory slots.
 
 ## Implementation
 
 - InputHandler raises ToggleWeaponRequested.
 - PlayerController forwards the request to the selected weapon.
 - InventoryItemWeapon stores IsDrawn and exposes DrawStateChanged.
+- PlayerInventory conceals eligible weapons when selection changes.
 - HeldItemDisplay updates the held model when draw state changes.
 
 ## Visibility API
@@ -39,18 +41,28 @@ SOInventoryItemWeapon exposes:
 - Price: purchase price.
 - DisplayName: inherited from SOInventoryItem.
 
-KillMethod, NoiseRadius and Price are data fields only in this
-change. NPC hearing, kill classification logic and shop payments
-are not connected yet.
+TestPistol uses CanBeHidden enabled and NoiseRadius set to 10 metres.
+
+KillMethod, NoiseRadius and Price are configuration fields.
+This feature does not connect them to NPC hearing, kill classification
+logic or shop pricing.
 
 ## Manual testing
 
 In Sandbox_Julia:
 
-1. Pick up and select the test pistol with CanBeHidden enabled.
-2. Press Q: the model disappears; attack and reload are blocked.
-3. Press Q again: the model returns; reload and attack work.
-4. Hide the pistol, switch slots and return: it remains hidden.
+1. Pick up and select TestPistol with CanBeHidden enabled.
+   Its held model must be hidden; attack and reload must be blocked.
+2. Press Q: the model appears; reload with R and attack with left mouse.
+3. Press Q again: the model disappears and weapon use stops.
+4. Draw the pistol, switch to another slot and return.
+   The pistol must be hidden until Q is pressed.
 5. Hold Q: the state changes only once per press.
-6. Restart with CanBeHidden disabled: Q cannot hide the pistol.
-7. Check Q after closing the shop and after exiting a vehicle.
+6. Hide the pistol during an attack or reload.
+   The attack or reload must stop.
+7. Restart with CanBeHidden disabled.
+   The selected pistol must remain drawn when Q is pressed.
+8. Restore CanBeHidden after testing.
+9. Check that Q still works after closing the shop and exiting a vehicle.
+10. Verify E interactions, F vehicle entry/exit and X seat switching.
+11. Confirm there are no red errors in the Console.
