@@ -41,8 +41,8 @@ public class NoticeScript : MonoBehaviour
     {
         indicator.SetActive(seesThePlayer);
 
-        if (seesThePlayer)
-            Debug.Log("Sees the player");
+        //if (seesThePlayer)
+        //    Debug.Log("Sees the player");
     }
 
     private void OnDrawGizmosSelected()
