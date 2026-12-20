@@ -106,16 +106,25 @@ public class DealerMenuUI : MonoBehaviour
         Close();
     }
 
-    // Buys a weapon while preserving non-weapon inventory items.
-    public void BuyWeapon(SOInventoryItemWeapon weapon, int price)
+    // Buys a weapon at its asset price while preserving non-weapon items.
+    public void BuyWeapon(SOInventoryItemWeapon weapon)
     {
         if (!IsOpen || purchaseInProgress || Time.timeScale == 0f)
+        {
             return;
+        }
 
-        if (weapon == null || price < 0 ||
-            wallet == null || inventory == null)
+        if (weapon == null || wallet == null || inventory == null)
         {
             ShowFeedback("Shop is not configured.");
+            return;
+        }
+
+        int price = weapon.Price;
+
+        if (price < 0)
+        {
+            ShowFeedback("Weapon price is invalid.");
             return;
         }
 
