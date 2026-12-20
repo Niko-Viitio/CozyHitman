@@ -59,7 +59,7 @@ public class PlayerController : MonoBehaviour, IDamageable
     // Used only in OnInventorySelectedItemChanged for proper event subscription.
     private InventoryItemWeapon selectedWeapon;
 
-
+    // Initializes player components, health and movement settings.
     private void Awake()
     {
         playerUi.SetMaxHealth(maxHealth);
@@ -75,33 +75,39 @@ public class PlayerController : MonoBehaviour, IDamageable
         stamina = maxStamina;
     }
 
+
+    // Subscribes to player input and synchronizes the selected weapon.
     private void OnEnable()
     {
         inputHandler.JumpRequested += OnJumpRequested;
         inputHandler.AttackStateChanged += OnAttackStateChanged;
         inputHandler.ReloadRequested += OnReloadRequested;
+        inputHandler.ToggleWeaponRequested += OnToggleWeaponRequested;
+
         if (inventory != null)
         {
             inventory.SelectedItemChanged += OnInventorySelectedItemChanged;
-            if (inventory.SelectedItem != selectedWeapon)
-            {
-                // immediate item change if inventory's currently selected item is something different from selectedWeapon.
-                OnInventorySelectedItemChanged(inventory.SelectedItem);
-            }
+            OnInventorySelectedItemChanged(inventory.SelectedItem);
         }
     }
+
+    // Unsubscribes from input and stops the selected weapon.
     private void OnDisable()
     {
         inputHandler.JumpRequested -= OnJumpRequested;
         inputHandler.AttackStateChanged -= OnAttackStateChanged;
         inputHandler.ReloadRequested -= OnReloadRequested;
+        inputHandler.ToggleWeaponRequested -= OnToggleWeaponRequested;
+
         if (inventory != null)
         {
             inventory.SelectedItemChanged -= OnInventorySelectedItemChanged;
         }
+
         selectedWeapon?.OnDisarmed();
     }
 
+    // Updates movement, stamina and the selected weapon.
     void Update()
     {
         if (!characterController.isGrounded)
@@ -112,7 +118,6 @@ public class PlayerController : MonoBehaviour, IDamageable
         {
             exhausted = false;
         }
-
 
         //set movement type based on input, priority crouch > sprint > walk
         if (inputHandler.IsCrouching)
@@ -152,6 +157,8 @@ public class PlayerController : MonoBehaviour, IDamageable
             weapon.UpdateWeapon(Time.deltaTime, playerCamera.transform.position, playerCamera.transform.forward);
         }
     }
+
+    // Applies movement, jumping and gravity.
     private void HandleMovement(Vector2 moveInput)
     {
         Vector3 forward = transform.TransformDirection(Vector3.forward);
@@ -174,6 +181,7 @@ public class PlayerController : MonoBehaviour, IDamageable
         characterController.Move(moveDirection*Time.deltaTime);
     }
 
+    // Lowers the character capsule for crouching.
     private void Crouch()
     {
         if (isCrouching)
@@ -190,6 +198,8 @@ public class PlayerController : MonoBehaviour, IDamageable
         characterController.height = crouchHeight;
         characterController.center = standingCenter - Vector3.up * ((standingHeight - crouchHeight) * 0.5f);
     }
+
+    // Restores the standing capsule dimensions.
     private void StandUp()
     {
         if (!isCrouching)
@@ -204,6 +214,8 @@ public class PlayerController : MonoBehaviour, IDamageable
         characterController.center = standingCenter;
 
     }
+
+    // Checks whether there is enough space to stand.
     private bool CanStandUp()
     {
         float radius = characterController.radius;
@@ -233,11 +245,13 @@ public class PlayerController : MonoBehaviour, IDamageable
         return true;
     }
 
+    // Queues a jump for the movement update.
     private void OnJumpRequested()
     {
         jumpRequested = true;
     }
 
+    // Updates the selected weapon's attack state.
     private void OnAttackStateChanged(bool state)
     {
         if (inventory?.SelectedItem is InventoryItemWeapon weapon)
@@ -246,6 +260,7 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
     }
 
+    // Requests a reload for the selected weapon.
     private void OnReloadRequested()
     {
         if (inventory?.SelectedItem is InventoryItemWeapon weapon)
@@ -254,6 +269,7 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
     }
 
+    // Switches weapon subscriptions and stops the previous weapon.
     private void OnInventorySelectedItemChanged(InventoryItem item)
     {
         // stop using current weapon
@@ -274,6 +290,7 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
     }
 
+    // Alerts NPCs when the selected weapon attacks.
     private void OnWeaponAttackPerformed()
     {
         foreach (NPC.NonPlayableCharacter npc in NPC.NPCManager.Instance.GetAllInstances())
@@ -281,7 +298,8 @@ public class PlayerController : MonoBehaviour, IDamageable
             npc.Scare(gameObject);
         }
     }
-    
+
+    // Applies incoming damage and raises the death event.
     public void TakeHit(HitData hitData)
     {
         health -= -hitData.inflictedDamage;
@@ -293,6 +311,18 @@ public class PlayerController : MonoBehaviour, IDamageable
             //TODO what being dead means
             Debug.Log("Player has died, now what?");
             
+        }
+    }
+
+    // Toggles the selected weapon while gameplay is running.
+    private void OnToggleWeaponRequested()
+    {
+        if (Time.timeScale == 0f)
+            return;
+
+        if (inventory?.SelectedItem is InventoryItemWeapon weapon)
+        {
+            weapon.ToggleDrawn();
         }
     }
 }
