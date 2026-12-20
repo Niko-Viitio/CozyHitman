@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5722307361591990682}
   - component: {fileID: 1678586327584398168}
   m_Layer: 0
-  m_Name: FishMarketRoof
+  m_Name: FMPart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
