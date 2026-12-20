@@ -42,3 +42,22 @@ Price is stored on the row until integration with the weapon-data changes.
 - Insufficient funds: balance and inventory remain unchanged.
 - Full inventory without weapons: purchase fails without spending money.
 - Close the menu and verify that gameplay controls are restored.
+- Kill the vendor: the shop cannot reopen, but money can be looted once.
+- Kill the vendor while shopping: the menu closes, controls return,
+  and the balance and inventory remain unchanged.
+
+## Vendor lifecycle
+
+The test vendor is TestCharacter in Sandbox_Julia.
+ArmsDealerInteractable and NonPlayableCharacter must be attached
+to the same GameObject. Assign DealerMenuUI to the dealer's Menu field.
+
+- Living vendors show the shop prompt and can open the menu.
+- The menu tracks the vendor that opened it.
+- Vendor death immediately closes the menu and restores controls
+  and cursor state.
+- Purchases are rejected when the vendor is dead or unavailable.
+- Dead vendors retain the normal NPC money-looting interaction.
+- Disabling or removing the vendor also closes its open menu.
+
+DealerMenuUI.Open requires the interacting ArmsDealerInteractable.
