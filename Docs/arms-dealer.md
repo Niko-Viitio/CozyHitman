@@ -61,3 +61,10 @@ to the same GameObject. Assign DealerMenuUI to the dealer's Menu field.
 - Disabling or removing the vendor also closes its open menu.
 
 DealerMenuUI.Open requires the interacting ArmsDealerInteractable.
+
+NonPlayableCharacter is the only IInteractable entry point on the vendor.
+It delegates living-vendor interactions to ArmsDealerInteractable
+and handles dead-NPC looting itself.
+
+ArmsDealerInteractable is located in Scripts/NPC and does not
+implement IInteractable. Its NPC property exposes the owning character.
