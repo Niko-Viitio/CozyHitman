@@ -27,14 +27,30 @@ namespace NPC
         [SerializeField, Min(0)] private int lootMoney = 25;
         private bool hasBeenLooted;
 
-        public string InteractionPrompt =>
-            isDead && !hasBeenLooted && lootMoney > 0
-                ? $"E — Loot ${lootMoney}"
-                : "";
+        public string InteractionPrompt
+        {
+            get
+            {
+                if (isDead)
+                {
+                    return !hasBeenLooted && lootMoney > 0
+                        ? $"E — Loot ${lootMoney}"
+                        : "";
+                }
+
+                ArmsDealerInteractable dealer =
+                    GetComponent<ArmsDealerInteractable>();
+
+                return dealer != null && dealer.isActiveAndEnabled
+                    ? dealer.InteractionPrompt
+                    : "";
+            }
+        }
 
         [SerializeField] private float health = 100f;
         public event System.Action<HitData> HasDied;
         private bool isDead = false;
+        public bool IsDead => isDead;
 
         private void Awake()
         {
@@ -180,6 +196,16 @@ namespace NPC
         {
             if (!isDead)
             {
+                ArmsDealerInteractable dealer =
+                 GetComponent<ArmsDealerInteractable>();
+
+                if (dealer != null && dealer.isActiveAndEnabled)
+                {
+                    dealer.Interact(interactor);
+                    return;
+                }
+
+
                 if (!currentBark)
                 {
                     CreateBark();
@@ -250,3 +276,4 @@ namespace NPC
         }
     }
 }
+
