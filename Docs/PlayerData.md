@@ -8,21 +8,21 @@ SO_PlayerData is a scriptable object that holds data related to player. For now 
 - For testing purposes, buttons call related functions to change the values.
 
 ### Variables
-- public int PlayerMoney
+- public int MoneyEarned
 - public int ContractsComplete
 - public int TargetsKilled
 - public int NonTargetsKilled
 
 ### Functions
-- public void AddMoney(int moneyAmount): adds the moneyAmount to player money.
-- public void ReduceMoney(int moneyAmount): Reduces the moneyAmount from player money. If player has less than that amount, prints Debug message (not enough money).
+- public bool TryAddMoney(int moneyAmount): adds the moneyAmount to moneyEarned. If value is negative or 0, returns false.
+- public bool TryReduceMoney(int moneyAmount): Reduces the moneyAmount from moneyEarned. If player has less than that amount or value reduced is negative or 0, returns false.
 - public void AddTargetsKilled(): Adds 1 to targetsKilled.
 - public void AddContractsCompleted(): Adds 1 to contractsComplete.
 - public void AddNonTargetsKilled(): Adds 1 to nonTargetsKilled.
 - public void ResetTargetsKilled(): Resets targetsKilled to 0.
 - public void ResetContractsCompleted(): Resets contractsComplete to 0.
 - public void ResetNonTargetsKilled(): Resets nonTargetsKilled to 0.
-
+- public void ResetMoneyEarned(): Resets moneyEarned to 0.
 ## Testing
 - In Sandbox_Valtteri play scene and open the TestPlayerData scriptable object in the inspector (_Project -> Data -> PlayerData -> TestPlayerData)
 - Press the buttons in the PLAYERDATA UI canvas. Buttons should react accordingly to what they say.
@@ -32,6 +32,7 @@ SO_PlayerData is a scriptable object that holds data related to player. For now 
 
 ### Notes
 - More functionality can be added later on if needed. For example if inventory wants to be stored inside, old contracts should be stored somewhere etc..
+- This scriptable object could be used for player stats to show in end screen of a mission or some other record of completed progress.
 
 ### Owner
 Valtteri Korhonen / jelmiz1

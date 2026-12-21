@@ -9,37 +9,37 @@ public class PlayerDataTestScript : MonoBehaviour
     public void Add10Money()
     {
         playerData.TryAddMoney(10);
-        moneyText.text = playerData.PlayerMoney.ToString();
+        moneyText.text = playerData.MoneyEarned.ToString();
     }
     public void Add50Money()
     {
         playerData.TryAddMoney(50);
-        moneyText.text = playerData.PlayerMoney.ToString();
+        moneyText.text = playerData.MoneyEarned.ToString();
     }
     public void Add100Money()
     {
         playerData.TryAddMoney(100);
-        moneyText.text = playerData.PlayerMoney.ToString();
+        moneyText.text = playerData.MoneyEarned.ToString();
     }
     public void AddMegaMoney()
     {
         playerData.TryAddMoney(1000000000);
-        moneyText.text = playerData.PlayerMoney.ToString();
+        moneyText.text = playerData.MoneyEarned.ToString();
     }
     public void Reduce10Money()
     {
         playerData.TryReduceMoney(10);
-        moneyText.text = playerData.PlayerMoney.ToString();
+        moneyText.text = playerData.MoneyEarned.ToString();
     }
     public void Reduce50Money()
     {
         playerData.TryReduceMoney(50);
-        moneyText.text = playerData.PlayerMoney.ToString();
+        moneyText.text = playerData.MoneyEarned.ToString();
     }
     public void Reduce100Money()
     {
         playerData.TryReduceMoney(100);
-        moneyText.text = playerData.PlayerMoney.ToString();
+        moneyText.text = playerData.MoneyEarned.ToString();
     }
     public void AddTargetKilled()
     {
@@ -64,5 +64,9 @@ public class PlayerDataTestScript : MonoBehaviour
     public void ResetNonTargets()
     {
         playerData.ResetNonTargetsKilled();
+    }
+    public void ResetMoney()
+    {
+        playerData.ResetMoneyEarned();
     }
 }

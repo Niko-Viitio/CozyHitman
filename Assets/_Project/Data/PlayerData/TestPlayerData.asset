@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8615bcbdb06f33e4ba6abe58aa82be79, type: 3}
   m_Name: TestPlayerData
   m_EditorClassIdentifier: Assembly-CSharp::SO_PlayerData
-  playerMoney: 50
-  playerXP: 0
-  playerLevel: 1
+  moneyEarned: 100
   contractsComplete: 0
   targetsKilled: 0
+  nonTargetsKilled: 0
+  maxMoney: 1000000

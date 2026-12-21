@@ -1,12 +1,13 @@
+using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "SO_PlayerData", menuName = "Scriptable Objects/SO_PlayerData")]
 public class SO_PlayerData : ScriptableObject
 {
     //This SO holds data related to player. Could be used for Save system to store data and used in other scripts as player data handler.
-
+   
     [Header("Player Inventory/Equipment")]
-    [SerializeField] private int playerMoney; 
+    [SerializeField] private int moneyEarned; 
 
     [Header("Player mission stats")]
     [SerializeField] private int contractsComplete;
@@ -20,7 +21,7 @@ public class SO_PlayerData : ScriptableObject
 
   
     //Functions to change the values of the scriptable object 
-    public int PlayerMoney => playerMoney;
+    public int MoneyEarned => moneyEarned;
     
     public int ContractsComplete => contractsComplete;
     public int TargetsKilled => targetsKilled;
@@ -32,14 +33,13 @@ public class SO_PlayerData : ScriptableObject
         
         if (moneyAmount <= 0)
         {
-            Debug.Log("Cannot add negative values or 0");
             return false;
         }
         else
         {
-            //Math test to cap the money if moneyAmount is too large. If the (long) final money is too large, takes maxMoney instead for playerMoney
-            long finalMoney = moneyAmount + playerMoney;
-            playerMoney = (int)Mathf.Min(finalMoney, maxMoney);
+            //Math test to cap the money if moneyAmount is too large. If the (long) finalMoney is too large, takes maxMoney instead for moneyEarned
+            long finalMoney = moneyAmount + (long)moneyEarned;
+            moneyEarned = (int)Math.Min(finalMoney, maxMoney);
             return true;
         }
     }
@@ -47,20 +47,18 @@ public class SO_PlayerData : ScriptableObject
     {
         if(moneyAmount > 0)
         {
-            if (moneyAmount > playerMoney)
+            if (moneyAmount > moneyEarned)
             {
-                Debug.Log("Player doesn't have enough money!");
                 return false;
             }
             else
             {
-                playerMoney -= moneyAmount;
+                moneyEarned -= moneyAmount;
                 return true;
             }
         }
         else
         {
-            Debug.Log("Cannot reduce negative numbers or 0!");
             return false;
         }
     }
@@ -70,7 +68,6 @@ public class SO_PlayerData : ScriptableObject
     public void ResetTargetsKilled() => targetsKilled = 0;
     public void ResetContractsCompleted() => contractsComplete = 0;
     public void ResetNonTargetsKilled() => nonTargetsKilled = 0;
-      
-
+    public void ResetMoneyEarned() => moneyEarned = 0;
 }
 
