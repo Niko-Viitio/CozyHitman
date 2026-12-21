@@ -132,24 +132,30 @@ public class DealerMenuUI : MonoBehaviour
         Close();
     }
 
-    // Buys from a living vendor while preserving non-weapon items.
-    public void BuyWeapon(SOInventoryItemWeapon weapon, int price)
+    // Buys from a living vendor using the weapon asset's price.
+    public void BuyWeapon(SOInventoryItemWeapon weapon)
     {
         if (!IsOpen || purchaseInProgress || Time.timeScale == 0f)
         {
             return;
         }
-
         if (activeVendor == null || !activeVendor.CanTrade)
         {
             Close();
             return;
         }
 
-        if (weapon == null || price < 0 ||
-            wallet == null || inventory == null)
+        if (weapon == null || wallet == null || inventory == null)
         {
             ShowFeedback("Shop is not configured.");
+            return;
+        }
+
+        int price = weapon.Price;
+
+        if (price < 0)
+        {
+            ShowFeedback("Weapon price is invalid.");
             return;
         }
 

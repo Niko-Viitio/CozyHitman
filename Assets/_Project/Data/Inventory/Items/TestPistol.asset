@@ -19,6 +19,10 @@ MonoBehaviour:
     baseDamage: 50
     maxDistance: 0
     consequentHitPowerCoefficient: 0
+  killMethod: 
+  noiseRadius: 10
+  canBeHidden: 1
+  price: 50
   reloadTime: 2
   cooldownTime: 0.2
   clipSize: 12
