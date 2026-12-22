@@ -9,7 +9,7 @@ namespace NPC
         public float weight;
         public GameObject model;
         public AnimationCurve appendEntriesFromList = AnimationCurve.Linear(0f, 1f, 1f, 1f);
-        public List<AppearancePresetEntry> entries = new List<AppearancePresetEntry>();
+        public List<AppearancePresetEntry> entries = new();
 
         public List<GameObject> Get()
         {

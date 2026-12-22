@@ -30,7 +30,7 @@ namespace NPC
         private void Generate(AppearancePreset preset)
         {
             color = new Color(Random.value, Random.value, Random.value);
-            models = preset.GetModels();
+            models = Preset.GetModels();
         }
 
         public void Apply(NonPlayableCharacter character)
