@@ -10,53 +10,87 @@ namespace NPC
     {
         [SerializeField] private float randomSpawnRadius = 100f;
         [SerializeField] private NonPlayableCharacter prefab;
-        private List<NonPlayableCharacter> instances = new();
+        private Dictionary<Persona.Role, List<NonPlayableCharacter>> instances = new();
         public event Action<NonPlayableCharacter> OnSpawnedInstance;
         public event Action<NonPlayableCharacter> OnRemovedInstance;
-        [SerializeField] private int minimumNPCAmount = 10;
+        [SerializeField] private RoleValues<int> minimumNpcAmounts;
+        [SerializeField] private RoleValues<AppearancePreset> NpcAppearancePresets;
         [SerializeField] private bool autoSpawn = true;
         private int lastNPCAvoidancePriority = -1;
 
+        [Serializable]
+        private struct RoleValues<T>
+        {
+            public T citizen;
+            public T police;
+        }
+
+        protected override void Initialize()
+        {
+            foreach (Persona.Role role in Enum.GetValues(typeof(Persona.Role)))
+            {
+                instances.Add(role, new List<NonPlayableCharacter>());
+            }
+        }
+        
         private void Update()
         {
             RemoveDestroyedInstances();
-            if (autoSpawn && prefab != null)
+            if (autoSpawn && prefab)
             {
-                if (instances.Count < minimumNPCAmount)
+                if (GetInstancesAmount(Persona.Role.Citizen) < minimumNpcAmounts.citizen)
                 {
-                    SpawnAtRandomPosition();
+                    SpawnAtRandomPosition(new Persona(Persona.Role.Citizen, new AppearanceManager(NpcAppearancePresets.citizen)));
+                }
+                else if (GetInstancesAmount(Persona.Role.Police) < minimumNpcAmounts.police)
+                {
+                    SpawnAtRandomPosition(new Persona(Persona.Role.Police, new AppearanceManager(NpcAppearancePresets.police)));
                 }
             }
         }
 
         private void RemoveDestroyedInstances()
         {
-            for (int i = 0; i < instances.Count; )
+            foreach (Persona.Role role in Enum.GetValues(typeof(Persona.Role)))
             {
-                NonPlayableCharacter npc = instances[i];
-                if (!npc) Remove(npc);
-                else i++;
+                List<NonPlayableCharacter> roleInstances = instances[role];
+                for (int i = 0; i < roleInstances.Count; )
+                {
+                    NonPlayableCharacter npc = roleInstances[i];
+                    if (!npc) Remove(npc);
+                    else i++;
+                }
             }
         }
         
         public List<NonPlayableCharacter> GetAllInstances()
         {
-            return instances;
+            int amount = GetInstancesAmount();
+            List<NonPlayableCharacter> _instances = new(amount);
+            foreach (Persona.Role role in Enum.GetValues(typeof(Persona.Role))) _instances.AddRange(instances[role]);
+            return _instances;
         }
-    
-        public List<GameObject> GetAllInstanceGameObjects()
+        
+        public List<NonPlayableCharacter> GetAllInstances(Persona.Role specificRole)
         {
-            return instances.ConvertAll(npc => npc.gameObject);
+            return instances[specificRole];
+        }
+
+        public Dictionary<Persona.Role, List<NonPlayableCharacter>> GetInstancesByRoles()
+        {
+            return instances;
         }
     
         public int GetInstancesAmount()
         {
-            return instances.Count;
+            int amount = 0;
+            foreach (Persona.Role role in Enum.GetValues(typeof(Persona.Role))) amount += instances[role].Count;
+            return amount;
         }
     
-        [CanBeNull] public NonPlayableCharacter GetInstanceByIndex(int index)
+        public int GetInstancesAmount(Persona.Role specificRole)
         {
-            return index < instances.Count ? instances[index] : null;
+            return instances[specificRole].Count;
         }
 
         public NonPlayableCharacter SpawnAtRandomPosition(Persona persona = null)
@@ -77,34 +111,35 @@ namespace NPC
         public NonPlayableCharacter Spawn(Vector3 position, Persona persona = null)
         {
             NonPlayableCharacter instance = Instantiate(prefab, position, Quaternion.identity);
-            instances.Add(instance);
-            if (persona != null)
-            {
-                instance.ApplyPersona(persona);
-            }
+            persona ??= new Persona();
+            instance.ApplyPersona(persona);
             instance.SetNavMeshAgentAvoidancePriority(++lastNPCAvoidancePriority);
+            instances[persona.GetRole()].Add(instance);
             OnSpawnedInstance?.Invoke(instance);
             return instance;
         }
 
         public void Remove(NonPlayableCharacter instance)
         {
-            if (instances.Contains(instance))
+            if (instances[instance.Persona.GetRole()].Contains(instance))
             {
                 OnRemovedInstance?.Invoke(instance);
-                instances.Remove(instance);
+                instances[instance.Persona.GetRole()].Remove(instance);
             }
             if (instance) Destroy(instance.gameObject);
         }
 
         public void RemoveAll()
         {
-            foreach (NonPlayableCharacter instance in instances)
+            foreach (Persona.Role role in Enum.GetValues(typeof(Persona.Role)))
             {
-                OnRemovedInstance?.Invoke(instance);
-                if (instance) Destroy(instance.gameObject);
+                foreach (NonPlayableCharacter instance in instances[role])
+                {
+                    OnRemovedInstance?.Invoke(instance);
+                    if (instance) Destroy(instance.gameObject);
+                }
+                instances.Clear();
             }
-            instances.Clear();
         }
 
         private void OnDrawGizmosSelected()
