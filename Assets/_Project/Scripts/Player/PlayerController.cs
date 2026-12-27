@@ -40,10 +40,9 @@ public class PlayerController : MonoBehaviour, IDamageable
     [SerializeField] private float health = 100.0f;
     public event System.Action<HitData> HasDied;
     private bool isDead = false;
-
-
-
-
+    public event Action<float> GroundDistanceMoved;
+    public bool IsRunning =>
+    !isCrouching && Mathf.Approximately(currentMoveSpeed, runSpeed);
 
     [Header("Jump settings")]
     //set values for jump force and gravity 
@@ -158,7 +157,7 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
     }
 
-    // Applies movement, jumping and gravity.
+    // Applies movement and reports distance travelled along the ground.
     private void HandleMovement(Vector2 moveInput)
     {
         Vector3 forward = transform.TransformDirection(Vector3.forward);
@@ -178,7 +177,25 @@ public class PlayerController : MonoBehaviour, IDamageable
             moveDirection.y -= gravity * Time.deltaTime;
         }
 
-        characterController.Move(moveDirection*Time.deltaTime);
+        Vector3 positionBeforeMove = transform.position;
+        bool wasGrounded = characterController.isGrounded;
+
+        characterController.Move(moveDirection * Time.deltaTime);
+
+        if (wasGrounded &&
+            characterController.isGrounded &&
+            moveInput.sqrMagnitude > 0.01f)
+        {
+            Vector3 displacement = transform.position - positionBeforeMove;
+            displacement.y = 0f;
+
+            float distance = displacement.magnitude;
+
+            if (distance > 0.001f)
+            {
+                GroundDistanceMoved?.Invoke(distance);
+            }
+        }
     }
 
     // Lowers the character capsule for crouching.
