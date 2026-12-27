@@ -147,6 +147,20 @@ public class PlayerInventory : MonoBehaviour
         return true;
     }
 
+    // Checks all slots for a weapon regardless of selection or draw state.
+    public bool HasWeapon()
+    {
+        foreach (InventoryItem item in slots)
+        {
+            if (item is InventoryItemWeapon)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     // Checks for an empty slot or an existing weapon to replace.
     public bool CanReceiveWeapon()
     {

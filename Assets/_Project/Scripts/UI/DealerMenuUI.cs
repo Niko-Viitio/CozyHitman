@@ -163,6 +163,12 @@ public class DealerMenuUI : MonoBehaviour
 
         try
         {
+            if (inventory.HasWeapon())
+            {
+                ShowFeedback("You already own a weapon.");
+                return;
+            }
+
             if (!inventory.CanReceiveWeapon())
             {
                 ShowFeedback("Not enough inventory space.");
@@ -184,7 +190,7 @@ public class DealerMenuUI : MonoBehaviour
                 return;
             }
 
-            if (!inventory.TryReplaceWeapon(purchasedWeapon))
+            if (!inventory.TryAddItem(purchasedWeapon))
             {
                 if (price > 0)
                 {
