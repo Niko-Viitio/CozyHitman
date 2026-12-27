@@ -9,6 +9,22 @@ public class SOInventoryItemWeapon : SOInventoryItem
     [SerializeField] private AttackVariant attackVariant;
     public AttackVariant AttackVariant => attackVariant;
 
+    [Header("MVP weapon data")]
+    [SerializeField] private string killMethod;
+
+    [SerializeField, Min(0f)]
+    private float noiseRadius;
+
+    [SerializeField] private bool canBeHidden;
+
+    [SerializeField, Min(0)]
+    private int price;
+
+    public string KillMethod => killMethod;
+    public float NoiseRadius => noiseRadius;
+    public bool CanBeHidden => canBeHidden;
+    public int Price => price;
+
     [SerializeField] private float reloadTime;
     public float ReloadTime => reloadTime;
 

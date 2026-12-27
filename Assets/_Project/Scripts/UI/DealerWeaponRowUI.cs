@@ -5,17 +5,15 @@ using UnityEngine.UI;
 public class DealerWeaponRowUI : MonoBehaviour
 {
     [SerializeField] private SOInventoryItemWeapon weapon;
-    [SerializeField, Min(0)] private int price = 50;
-
     [SerializeField] private Image weaponIcon;
     [SerializeField] private TMP_Text weaponName;
     [SerializeField] private TMP_Text priceText;
     [SerializeField] private DealerMenuUI menu;
 
     public SOInventoryItemWeapon Weapon => weapon;
-    public int Price => price;
+    public int Price => weapon != null ? weapon.Price : 0;
 
-    // Refreshes the weapon icon, name and displayed price.
+    // Refreshes the row using the assigned weapon asset.
     private void OnEnable()
     {
         if (weaponName != null)
@@ -26,7 +24,8 @@ public class DealerWeaponRowUI : MonoBehaviour
 
         if (priceText != null)
         {
-            priceText.text = $"${price}";
+            priceText.text =
+                weapon != null ? $"${Price}" : "";
         }
 
         if (weaponIcon != null)
@@ -40,12 +39,12 @@ public class DealerWeaponRowUI : MonoBehaviour
         }
     }
 
-    // Sends this row's weapon and price to the shop.
+    // Requests a purchase using the weapon asset's price.
     public void Buy()
     {
         if (menu != null)
         {
-            menu.BuyWeapon(weapon, price);
+            menu.BuyWeapon(weapon);
         }
     }
 }

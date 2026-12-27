@@ -1,7 +1,8 @@
+using System;
+using NPC;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TMPro;
-using System;
 
 public class DealerMenuUI : MonoBehaviour
 {
@@ -12,11 +13,12 @@ public class DealerMenuUI : MonoBehaviour
     [SerializeField] private TMP_Text feedbackText;
 
     private bool purchaseInProgress;
-
-
     private bool[] previousStates;
     private CursorLockMode previousCursorLock;
     private bool previousCursorVisible;
+
+    private ArmsDealerInteractable activeVendor;
+    private NonPlayableCharacter subscribedNpc;
 
     public bool IsOpen { get; private set; }
 
@@ -31,21 +33,32 @@ public class DealerMenuUI : MonoBehaviour
         }
     }
 
-    // Closes the open shop when Escape is pressed.
+    // Closes the shop if its vendor becomes unavailable or Escape is pressed.
     private void Update()
     {
-        if (IsOpen &&
-            Keyboard.current != null &&
+        if (!IsOpen)
+        {
+            return;
+        }
+
+        if (activeVendor == null || !activeVendor.CanTrade)
+        {
+            Close();
+            return;
+        }
+
+        if (Keyboard.current != null &&
             Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             Close();
         }
     }
 
-    // Opens the shop and disables gameplay controls.
-    public void Open()
+    // Opens a living vendor's shop and disables gameplay controls.
+    public void Open(ArmsDealerInteractable vendor)
     {
-        if (IsOpen || panel == null || Time.timeScale == 0f)
+        if (IsOpen || panel == null || Time.timeScale == 0f ||
+            vendor == null || !vendor.CanTrade)
         {
             return;
         }
@@ -53,7 +66,12 @@ public class DealerMenuUI : MonoBehaviour
         previousCursorLock = Cursor.lockState;
         previousCursorVisible = Cursor.visible;
         previousStates = new bool[disabledWhileOpen.Length];
+
         IsOpen = true;
+        activeVendor = vendor;
+        subscribedNpc = vendor.NPC;
+        subscribedNpc.HasDied += OnNpcDied;
+
         ShowFeedback("");
 
         for (int i = 0; i < disabledWhileOpen.Length; i++)
@@ -84,6 +102,14 @@ public class DealerMenuUI : MonoBehaviour
 
         IsOpen = false;
 
+        if (subscribedNpc != null)
+        {
+            subscribedNpc.HasDied -= OnNpcDied;
+        }
+
+        subscribedNpc = null;
+        activeVendor = null;
+
         if (panel != null)
         {
             panel.SetActive(false);
@@ -109,16 +135,30 @@ public class DealerMenuUI : MonoBehaviour
         Close();
     }
 
-    // Buys a weapon while preserving non-weapon inventory items.
-    public void BuyWeapon(SOInventoryItemWeapon weapon, int price)
+    // Buys from a living vendor using the weapon asset's price.
+    public void BuyWeapon(SOInventoryItemWeapon weapon)
     {
         if (!IsOpen || purchaseInProgress || Time.timeScale == 0f)
+        {
             return;
+        }
+        if (activeVendor == null || !activeVendor.CanTrade)
+        {
+            Close();
+            return;
+        }
 
-        if (weapon == null || price < 0 ||
-            wallet == null || inventory == null)
+        if (weapon == null || wallet == null || inventory == null)
         {
             ReportPurchaseFailure("Shop is not configured.");
+            return;
+        }
+
+        int price = weapon.Price;
+
+        if (price < 0)
+        {
+            ShowFeedback("Weapon price is invalid.");
             return;
         }
 
@@ -180,5 +220,11 @@ public class DealerMenuUI : MonoBehaviour
     {
         ShowFeedback(message);
         PurchaseFailed?.Invoke();
+    }
+
+    // Closes the shop immediately when its NPC dies.
+    private void OnNpcDied(HitData hitData)
+    {
+        Close();
     }
 }

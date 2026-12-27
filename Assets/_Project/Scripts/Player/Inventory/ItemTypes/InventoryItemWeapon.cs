@@ -11,7 +11,7 @@ public class InventoryItemWeapon : InventoryItem
         get => isAttacking;
         set
         {
-            isAttacking = value;
+            isAttacking = value && IsDrawn;
             if (isAttacking)
             {
                 // ...
@@ -22,7 +22,36 @@ public class InventoryItemWeapon : InventoryItem
             }
         }
     }
-    
+
+    private bool isDrawn = true;
+
+    public bool IsDrawn => isDrawn;
+    public bool CanBeHidden => asset.CanBeHidden;
+
+    public event Action<bool> DrawStateChanged;
+
+    // Changes visibility and stops weapon use when hidden.
+    public void SetDrawn(bool drawn)
+    {
+        if (!drawn && !CanBeHidden)
+            return;
+
+        if (isDrawn == drawn)
+            return;
+
+        if (!drawn)
+            OnDisarmed();
+
+        isDrawn = drawn;
+        DrawStateChanged?.Invoke(isDrawn);
+    }
+
+    // Toggles drawn state for concealable weapons.
+    public void ToggleDrawn()
+    {
+        SetDrawn(!isDrawn);
+    }
+
     private AttackVariant attackVariant;
     public AttackVariant AttackVariant => attackVariant;
 
@@ -46,10 +75,12 @@ public class InventoryItemWeapon : InventoryItem
     public int MaxAttacksSinceStartedAttacking => maxAttacksSinceStartedAttacking;
     public event Action AttackPerformed;
 
+    // Initializes runtime weapon data from its asset.
     public InventoryItemWeapon(SOInventoryItemWeapon asset) : base(asset)
     {
         if (asset != null)
         {
+            this.asset = asset;
             attackVariant = asset.AttackVariant;
             reloadTime = asset.ReloadTime;
             cooldownTime = asset.CooldownTime;
@@ -57,9 +88,13 @@ public class InventoryItemWeapon : InventoryItem
             maxAttacksSinceStartedAttacking = asset.MaxAttacksSinceStartedAttacking;
         }
     }
-    
+
+    // Updates attack cooldown and reload progress while drawn.
     public void UpdateWeapon(float deltaTime, Vector3 cameraPosition, Vector3 cameraForwardDirection)
     {
+        if (!IsDrawn)
+            return;
+
         //Debug.Log($"Is attacking: {isAttacking} Is reloading: {isReloading}");
         currentCooldownTime = Mathf.Max(currentCooldownTime - deltaTime, 0f);
         if (isReloading)
@@ -90,6 +125,7 @@ public class InventoryItemWeapon : InventoryItem
         }
     }
 
+    // Performs an attack and notifies listeners.
     private void PerformAttack(Vector3 origin, Vector3 direction)
     {
         AttackVariant.Attack(origin, direction);
@@ -97,26 +133,33 @@ public class InventoryItemWeapon : InventoryItem
         AttackPerformed?.Invoke();
     }
 
+    // Starts reloading only while the weapon is drawn.
     public void StartReload()
     {
+        if (!IsDrawn)
+            return;
+
         isReloading = true;
         IsAttacking = false;
         currentReloadTime = ReloadTime;
         Debug.Log("Starting reload");
     }
-    
+
+    // Refills the weapon's magazine.
     private void FinishReload()
     {
         loadedAmmo = ClipSize;
         Debug.Log("Finished reload");
     }
 
+    // Cancels the current reload.
     public void InterruptReload()
     {
         isReloading = false;
         Debug.Log("Interrupted reload");
     }
 
+    // Stops attacking and cancels reloading.
     public void OnDisarmed()
     {
         IsAttacking = false;
