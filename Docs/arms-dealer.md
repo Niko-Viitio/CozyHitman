@@ -6,13 +6,33 @@
 - The menu displays the weapon icon, name, price and Buy button.
 - Displayed prices and purchase payments use SOInventoryItemWeapon.Price.
 - Purchases use PlayerWallet.
-- Buying replaces existing weapons and preserves non-weapon items.
-- An existing weapon can be replaced even when every slot is occupied.
-- A first weapon purchase requires an empty slot.
-- Failed purchases leave the balance and inventory unchanged.
-- Feedback reports success, insufficient funds or insufficient space.
+- Buying requires an empty slot and no weapons in the inventory.
+- Any InventoryItemWeapon in any slot blocks purchasing another weapon.
+- This includes picked-up and purchased weapons, whether selected,
+  unselected, drawn or hidden.
+- A blocked purchase shows "You already own a weapon."
+- Purchases do not replace existing weapons.
+- Rejected purchases leave money, inventory, ammunition and draw state
+  unchanged.
+- Non-weapon items are preserved.
+- Feedback reports success, an already owned weapon,
+  insufficient funds or insufficient space.
 - Close or Escape closes the menu.
 - Gameplay controls are disabled while shopping and restored on close.
+
+## Purchase validation
+
+DealerMenuUI checks the vendor and shop configuration before buying.
+
+It then checks for an owned weapon before checking available space,
+funds or processing payment.
+
+PlayerInventory.HasWeapon checks all inventory slots.
+After validation, the purchased weapon is added through TryAddItem.
+The shop does not use TryReplaceWeapon.
+
+This restriction applies to purchases. It does not change the rules
+for picking up weapons from the world.
 
 ## Scene setup
 
@@ -60,16 +80,44 @@ TestPistol.Price is set to 50 for sandbox testing.
 
 ## Manual testing
 
-- Purchase with sufficient funds: money is deducted and a weapon is added.
-- Purchase again: the previous weapon is replaced; other items remain.
-- Insufficient funds: balance and inventory remain unchanged.
-- Full inventory without weapons: purchase fails without spending money.
-- Close the menu and verify that gameplay controls are restored.
+### Successful purchase
+
+1. Start without a weapon, with an empty slot and sufficient funds.
+2. Open the shop and buy the pistol.
+3. Verify that the asset price is deducted and one weapon is added.
+4. Verify that non-weapon items remain unchanged.
+
+### Weapon already owned
+
+1. After buying a pistol, attempt another purchase.
+2. Expect "You already own a weapon."
+3. Verify that the balance, inventory, selected slot, ammunition
+   and draw state remain unchanged by the rejected purchase.
+4. Restart and pick up a pistol from the world before shopping.
+5. Verify that purchasing is blocked.
+6. Repeat with the weapon unselected, hidden and drawn.
+7. Verify that the restriction also applies when all slots are occupied.
+
+### Other purchase failures
+
+- Without an owned weapon, try buying with insufficient funds:
+  money and inventory must remain unchanged.
+- Fill all slots with non-weapon items:
+  buying must show "Not enough inventory space." without spending money.
+
+### Asset prices
+
+1. Without an owned weapon, set TestPistol.Price to 30 before Play Mode.
+2. Verify that the shop displays $30 and buying changes $100 to $70.
+3. Stop Play Mode, set Price to 150 and restart without an owned weapon.
+4. Verify that the shop displays $150 and rejects the purchase
+   without changing money or inventory.
+5. Restore TestPistol.Price to 50 after testing.
+
+### Vendor and menu lifecycle
+
+- Close with Close or Escape and verify that gameplay controls
+  and cursor state are restored.
 - Kill the vendor: the shop cannot reopen, but money can be looted once.
 - Kill the vendor while shopping: the menu closes, controls return,
   and the balance and inventory remain unchanged.
-- Set TestPistol.Price to 30 before Play Mode:
-  the shop displays $30 and a purchase changes $100 to $70.
-- Set Price to 150 and restart:
-  the shop displays $150 and rejects the purchase without changes.
-- Restore TestPistol.Price to 50 after testing.
