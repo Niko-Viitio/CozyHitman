@@ -22,4 +22,4 @@ A 3D single-player FPS hitman game made with Unity 6000.3.8f1 (URP).
 - Docs/: Technical documentation
 
 ## Team
-Jimi, Roni, Valtteri, Aleksi, Konsta, Aleksei, Julia
+Jimi, Roni, Valtteri, Aleksi, Konsta, Aleksei, Julia, Anna, Iina, Artem

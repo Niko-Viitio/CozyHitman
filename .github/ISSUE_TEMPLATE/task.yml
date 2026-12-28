@@ -7,7 +7,8 @@ body:
       value: |
         Check the existing issues first, so nobody does the same task twice.
         Keep tasks small (about 1-3 days of work). Split bigger features into several issues.
-        After creating: assign yourself, set the milestone, and change the label to `documentation` if it's docs only.
+        After creating, in the right sidebar: assign yourself, set the milestone, and add **one `area:` label**
+        (e.g. `area: vehicles`). Change `enhancement` to `documentation` if it's docs only.
 
   - type: textarea
     id: goal
@@ -36,25 +37,6 @@ body:
       placeholder: e.g. Police walk their patrol route in my sandbox.
     validations:
       required: true
-
-  - type: dropdown
-    id: area
-    attributes:
-      label: Area
-      multiple: true
-      options:
-        - Player movement
-        - Interaction / inventory
-        - NPC
-        - Vehicles
-        - Contracts / HEAT
-        - UI
-        - Weather / time of day
-        - Audio
-        - Weapons
-        - Core / project settings
-        - Docs
-        - Other
 
   - type: textarea
     id: notes
