@@ -6,6 +6,7 @@ body:
     attributes:
       value: |
         Check the existing issues first, so the same bug isn't reported twice.
+        After creating, add **one `area:` label** in the right sidebar (e.g. `area: vehicles`), so the owner of that area sees it.
 
   - type: textarea
     id: what-happened

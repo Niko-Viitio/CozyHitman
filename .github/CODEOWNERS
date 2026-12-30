@@ -12,10 +12,18 @@
 # Vehicles
 /Assets/_Project/Scripts/Vehicles/              @NiemiJimi
 /Assets/_Project/Prefabs/Vehicles/              @NiemiJimi
+/Assets/_Project/Configs/Vehicles/              @NiemiJimi
+/Docs/Vehicles/                                 @NiemiJimi
 
-# Player movement
-/Assets/_Project/Scripts/Player/                @Alrop
-/Assets/_Project/Prefabs/Player/                @Alrop
+# Car radio (#98). Comes after Vehicles, so it overrides it.
+# Put the radio's scripts in this folder, or change the path to where they are.
+/Assets/_Project/Scripts/Vehicles/Radio/        @JuliaVovenko
+
+# Player (movement, player data)
+/Assets/_Project/Scripts/Player/                @Alrop @jelmiz1
+/Assets/_Project/Prefabs/Player/                @Alrop @jelmiz1
+/Assets/_Project/Data/PlayerData/               @Alrop @jelmiz1
+/Docs/PlayerData.md                             @Alrop @jelmiz1
 
 # Interaction, inventory, audio
 # (comes after Player, so Interaction overrides the Player rule)
@@ -23,15 +31,26 @@
 /Assets/_Project/Scripts/Player/Inventory/      @JuliaVovenko
 /Assets/_Project/Data/Inventory/                @JuliaVovenko
 /Assets/_Project/Audio/                         @JuliaVovenko
+/Docs/interaction-system.md                     @JuliaVovenko
+/Docs/inventory-system.md                       @JuliaVovenko
 
-# NPC
-/Assets/_Project/Scripts/NPC/                   @ialko007
-/Assets/_Project/Prefabs/NPC/                   @ialko007
+# NPC (including the arms dealer)
+/Assets/_Project/Scripts/NPC/                   @ialko007 @JuliaVovenko
+/Assets/_Project/Prefabs/NPC/                   @ialko007 @JuliaVovenko
+/Docs/NPC*/                                     @ialko007 @JuliaVovenko
+/Docs/arms-dealer.md                            @ialko007 @JuliaVovenko
+
+# Combat (attacks, damage, hits)
+/Assets/_Project/Scripts/Combat/                @ialko007
+/Docs/Combat/                                   @ialko007
+/Docs/Combat/weapon-draw-hide.md                @JuliaVovenko
 
 # Contracts and HEAT
 /Assets/_Project/Scripts/Contracts/             @jelmiz1
 /Assets/_Project/Prefabs/Contracts/             @jelmiz1
 /Assets/_Project/Scripts/Heat/                  @jelmiz1
+/Docs/DocsWantedState.md                        @jelmiz1
+/Docs/ContractDocs.txt                          @jelmiz1
 
 # UI
 /Assets/_Project/Scripts/UI/                    @KonstaKK
@@ -41,5 +60,16 @@
 # Weather and time of day
 /Assets/_Project/Scripts/TimeOfDay/             @RoniS02
 
-# Personal sandboxes: no owner, so nobody is asked to review
+# Personal sandboxes: the sandbox folder itself has no owner...
 /Assets/_Project/Scenes/Sandbox/
+# ...but if a pull request changes someone else's sandbox (Unity often
+# saves a scene just because it was opened), its owner is asked to look.
+/Assets/_Project/Scenes/Sandbox/Sandbox_Aleksei*    @ialko007
+/Assets/_Project/Scenes/Sandbox/Sandbox_Aleksei/    @ialko007
+/Assets/_Project/Scenes/Sandbox/Sandbox_Aleksi*     @Alrop
+/Assets/_Project/Scenes/Sandbox/Sandbox_Jimi*       @NiemiJimi
+/Assets/_Project/Scenes/Sandbox/Sandbox_Julia*      @JuliaVovenko
+/Assets/_Project/Scenes/Sandbox/Sandbox_Julia/      @JuliaVovenko
+/Assets/_Project/Scenes/Sandbox/Sandbox_Konsta*     @KonstaKK
+/Assets/_Project/Scenes/Sandbox/Sandbox_Roni*       @RoniS02
+/Assets/_Project/Scenes/Sandbox/Sandbox_Valtteri*   @jelmiz1
