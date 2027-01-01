@@ -12,15 +12,47 @@ Markdown editors are recommended for reading this. Try Obsidian, for example.
 ## Properties
 ### _public_ `Color` color
 Temporary test appearance property. Used to replace `Renderer`'s material.
+### _public_ `AppearancePreset` Preset
+AppearancePreset set on instance creation.
 
 ## Methods
 ### _public_ `void` Generate(`NonPlayableCharacter` character)
-Creates a random appearance for given `character`.
-### _public_ AppearanceManager(`NonPlayableCharacter` character, `bool` dontGenerateRandom = false) _(constructor)_
-Creates a new appearance manager instance. Set `dontGenerateRandom` to true if you want to set up appearance manually.
+Creates a random appearance for given `character`, using current preset.
+### _public_ AppearanceManager(`AppearancePreset` preset = null) _(constructor)_
+Creates a new appearance manager instance with given appearance preset set.
 ### _public_ `void` Apply(`NonPlayableCharacter` character)
-Applies properties to given `character`.
+Applies properties to given `character`. Requires `character.AppearanceParent` be non-null.
 
+
+# AppearancePreset
+> Inherits `ScriptableObject`
+
+## Properties
+### _public_ `AppearancePresetEntry` entry
+
+## Methods
+### _public_ `List<GameObject>` GetModels()
+Returns a list of prefab game objects that should be instantiated on a player character for appearance. Uses `entry.Get()`.
+
+
+# AppearancePresetEntry
+> Inherits `ScriptableObject`
+
+An entry that contains a game object prefab as a piece of an appearance that can be added to `AppearancePreset` to be used for randomized appearance generation. It can also contain sub-entries, from which it will randomly pick a random amount of items. Amount is defined by a random value between 0 and 1 scaled by `appendEntriesFromList`.
+
+## Properties
+### _public_ `float` weight
+A weight used for randomized entry picking if this entry is 
+### _public_ `GameObject` model
+A game object prefab that is going to be instantiated and added to a character.
+### _public_ `AnimationCurve` appendEntriesFromList
+Curve modifier from which amount of chosen sub-entries will be picked on `Get`. `Get` runs `appendEntriesFromList.Evaluate` with an argument of a random float value between 0 and 1 and then floored (rounded down).
+### _public_ `List<AppearancePresetEntry>` entries
+A list of sub-entries. During `Get` call, it will randomly pick from 0 to multiple entries (depends on `appendEntriesFromList.Evaluate` run results), run their `Get` and append their returned lists to `Get` results. Entries may repeat during picking.
+
+## Methods
+### _public_ `List<GameObject>` Get()
+Returns a list with `model`, if it is not null, and cumulative sub-entries `Get()` results. If `model` is null and `entries` is empty or `appendEntriesFromList.Evaluate` returns 0, then list is going to be empty.
 
 # Bark
 > Inherits `MonoBehaviour`
@@ -45,12 +77,16 @@ Planned actions.
 A pointer within `List<Task>`.
 ### _private_ `EmotionalState` emotionalState
 Current emotional state of the character.
+### _private_ `Persona` persona
+Contains player persona. Unused now. May be used later on behavior generation tweaking (make a character more doubtful, nervous, slow-walking. etc.).
+### _public_ `bool` IsChasing
+Used inside `NonPlayableCharacter` but placed here because such state should rather belong to behavior manager.
 
 ## Methods
-### _public_ BehaviorManager(`NonPlayableCharacter` character, `List<Task>` _tasks)
-Creates an instance of `BehaviorManager` based on given tasks.
-### _public_ BehaviorManager(`NonPlayableCharacter` character, `int` generatedTasksAmount)
-Creates an instance of `BehaviorManager` and generates random tasks of given amount for it.
+### _public_ BehaviorManager(`NonPlayableCharacter` character, `Persona` persona)
+Creates an instance of `BehaviorManager`.
+### _public_ BehaviorManager(`NonPlayableCharacter` character, `Persona` persona, `IEnumerable<Task>` predefinedTasks)
+Creates an instance of `BehaviorManager` and immediately assigns given tasks.
 ### _public_ `Task?` GetCurrentTask()
 Returns current NPC's task or null.
 ### _public_ `List<Task>` GetTasks()
@@ -61,6 +97,8 @@ If current task can be completed (or if `force` flag is on), increases `currentT
 Clears `tasks`.
 ### _public_ `void` AddTask(`Task` task)
 Appends `task` to `tasks`.
+### _public_ `void` AddTasks(`IEnumerable<Task>` tasks)
+Appends tasks from enumerable `tasks` to `this.tasks`.
 ### _public_ `void` Scare(`Vector3` scarePoint, `float` distanceToGetAway, `bool` overwritesCurrentScare = false)
 Replaces existing tasks with an immediate evasion task (to get away from given point as fast as possible). If `overwritesCurrentScare` is false, it cannot scare an already scared NPC.
 ### _public_ `void` Scare(`GameObject` scareObject, `float` distanceToGetAway, `bool` overwritesCurrentScare = false)
@@ -71,6 +109,8 @@ Replaces existing tasks with an immediate evasion task (to get away from given o
 Sets `emotionalState` to `EmotionalState.Normal`.
 ### _public_ `EmotionalState` GetEmotionalState()
 Returns `emotionalState`.
+### _public_ _static_ `Task[]` GenerateTasks(`int` amount = 5, `bool` loopAtTheEnd = false)
+Creates and returns an array of tasks of a given amount + 1 `GoToTask` in the end if `loopAtTheEnd` is true. Return array is not necessarily of the `amount` length, it may be longer.
 
 
 # MoveTask
@@ -105,6 +145,8 @@ Requires `NavMeshAgent` component.
 ## Properties
 ### _private_ `NavMeshAgent` navAgent
 ### _private_ `Persona` persona
+### _public_ `Persona` Persona
+Readonly `persona` alias.
 ### _private_ `BehaviorManager` behavior
 ### _\[SerializeField\]_ _private_ `float` defaultDistanceToGetAway
 When scared, this distance is used to estimate how far should this NPC run to evade its source of scare.
@@ -122,10 +164,28 @@ Prefab that is used for bark (short phrase) instantiation.
 When instantiated, a `Bark` will spawn with given offset from NPC's transform.
 ### _private_ `Bark` currentBark
 An inner variable used for tracking currently exiting bark. There should be only one active bark per NPC.
+### _\[SerializeField, Min(0)\]_ _private_ `int` lootMoney
+Amount of money when looting dead body.
+### _private_ `bool` hasBeenLooted
+Repeated looting guard.
 ### _public_ `string` InteractionPrompt
 See `IInteractable`.
+### _\[SerializeField\]_ _private_ `float` health
+See `IDamageable`.
+### _public_ _event_ `System.Action<HitData>` HasDied
+See `IDamageable`.
+### _private_ `bool` isDead
+Repeated death guard.
+### _public_ `bool` IsDead
+Readonly `isDead` alias.
+### _\[SerializeField\]_ _private_ `Transform` appearanceParent
+Child gameobject that should be assigned for containing appearance elements. This game object should not contain any other additional child objects - they will be cleared the moment appearance is rebuilt.
+### _public_ `Transform` AppearanceParent
+Readonly `appearanceParent` alias.
 
 ## Methods
+### _public_ `void` ApplyPersona()
+Applies `persona` settings.
 ### _public_ `void` ApplyPersona(`Persona` newPersona)
 Overrides current `persona` with `newPersona` and reapplies all its settings.
 ### _public_ `void` Scare(`Vector3` scarePoint, `float` distanceToGetAway)
@@ -144,10 +204,14 @@ Alias of `BehaviorManager.GetTasks()` for `behavior`.
 Alias of `BehaviorManager.GetCurrentTask()` for `behavior`.
 ### _public_ `voic` SetNavMeshAgentAvoidancePriority(`int` priority)
 Self-explainatory.
-### _public_ `void` Interact
+### _public_ `void` Interact(`PlayerInteractor` interactor)
 See `IInteractable`. Creates a bark if bark doesn't exist yet.
-### _private_ `void` CreateBark
+### _private_ `void` CreateBark()
 Instantiates `barkPrefab` with a random string from `barksWhen*` (depends on emotional state).
+### _public_ `void` TakeHit(`HitData` hitData)
+See `IDamageable`.
+### _private_ `void` OnWantedStateChanged(`bool` wantedState)
+Reacts to player's wanted state change. For example, police starts to chase player.
 
 # NPCManager
 > Inherits `Monobehavior`.

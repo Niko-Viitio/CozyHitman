@@ -46,5 +46,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPC.NPCManager
   randomSpawnRadius: 100
   prefab: {fileID: 5168901313056281418, guid: e4dab8af007c0fc8596bba26d362a868, type: 3}
-  minimumNPCAmount: 30
+  minimumNpcAmounts:
+    citizen: 30
+    police: 4
+  NpcAppearancePresets:
+    citizen: {fileID: 11400000, guid: 081343dd719738604a7cf9dbc865d424, type: 2}
+    police: {fileID: 11400000, guid: 06b47e558edac7c74a687c33f5d542f2, type: 2}
   autoSpawn: 1

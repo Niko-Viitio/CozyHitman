@@ -37,6 +37,7 @@ Transform:
   m_Children:
   - {fileID: 5314726540181293819}
   - {fileID: 3360552640962270564}
+  - {fileID: 6274023180847261939}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1128685633715085941
@@ -195,7 +196,9 @@ MonoBehaviour:
   - I don't want to talk to you!!!
   barkPrefab: {fileID: 8574316762750240239, guid: de71f6bf1655f9420bdbce59bd0927b4, type: 3}
   barkSpawnOffset: {x: 0, y: 2, z: 0}
+  lootMoney: 25
   health: 100
+  appearanceParent: {fileID: 6274023180847261939}
 --- !u!1 &4129551626162074670
 GameObject:
   m_ObjectHideFlags: 0
@@ -324,6 +327,38 @@ MonoBehaviour:
   visionAngle: 90
   visionLength: 20
   indicator: {fileID: 6908576852543334416}
+  SeesThePlayer: 0
+--- !u!1 &5147199744340155609
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6274023180847261939}
+  m_Layer: 0
+  m_Name: AppearanceParent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6274023180847261939
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5147199744340155609}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3663170311393896757}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6908576852543334416
 GameObject:
   m_ObjectHideFlags: 0
