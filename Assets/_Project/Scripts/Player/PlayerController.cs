@@ -316,18 +316,24 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
     }
 
-    // Applies incoming damage and raises the death event.
+    // Applies incoming damage and raises the death event once.
     public void TakeHit(HitData hitData)
     {
-        health -= -hitData.inflictedDamage;
-        playerUi.AddToHealth((int)-hitData.inflictedDamage);
-        if (health <= 0 && !isDead)
+        if (isDead)
         {
-            HasDied?.Invoke(hitData);
+            return;
+        }
+
+        health -= hitData.inflictedDamage;
+        playerUi.AddToHealth((int)-hitData.inflictedDamage);
+
+        if (health <= 0)
+        {
             isDead = true;
+            HasDied?.Invoke(hitData);
+
             //TODO what being dead means
             Debug.Log("Player has died, now what?");
-            
         }
     }
 

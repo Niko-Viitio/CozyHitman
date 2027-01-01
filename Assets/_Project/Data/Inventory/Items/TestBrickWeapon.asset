@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18397ee16bdb49acb54e1763d2eaf34c, type: 3}
+  m_Name: TestBrickWeapon
+  m_EditorClassIdentifier: Assembly-CSharp::SOInventoryItemWeapon
+  displayName: Brick
+  icon: {fileID: 21300000, guid: 8b4b72a6f02934543a260ad8fc76a411, type: 3}
+  heldItemPrefab: {fileID: 5013415511724786921, guid: ce823cf609d2cac4aa32f2437d11fbe5, type: 3}
+  attackVariant:
+    baseDamage: 50
+    maxDistance: 2
+    consequentHitPowerCoefficient: 0
+  killMethod: 
+  noiseRadius: 0
+  canBeHidden: 0
+  price: 0
+  reloadTime: 0
+  cooldownTime: 0.7
+  clipSize: 0
+  maxAttacksSinceStartedAttacking: 1
+  attackClips:
+  - {fileID: 8300000, guid: 6446c69ccc65ca54688020f74f7a5cb8, type: 3}
+  - {fileID: 8300000, guid: 62617f987df0ed0488d30c6362d4c9ed, type: 3}
+  impactClips:
+  - {fileID: 8300000, guid: 699fa9ab9abe39640ab6541ecf801275, type: 3}
+  - {fileID: 8300000, guid: 815b4f363ba73dc49a3c2fc6a07d04b1, type: 3}
