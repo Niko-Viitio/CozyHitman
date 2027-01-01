@@ -4,7 +4,8 @@ using UnityEngine;
 public class InventoryItemWeapon : InventoryItem
 {
     private SOInventoryItemWeapon asset;
-    
+    public SOInventoryItemWeapon Asset => asset;
+
     private bool isAttacking = false;
     public bool IsAttacking
     {
@@ -74,6 +75,7 @@ public class InventoryItemWeapon : InventoryItem
     private int maxAttacksSinceStartedAttacking;
     public int MaxAttacksSinceStartedAttacking => maxAttacksSinceStartedAttacking;
     public event Action AttackPerformed;
+    public event Action<AttackResults> AttackResolved;
 
     // Initializes runtime weapon data from its asset.
     public InventoryItemWeapon(SOInventoryItemWeapon asset) : base(asset)
@@ -125,12 +127,14 @@ public class InventoryItemWeapon : InventoryItem
         }
     }
 
-    // Performs an attack and notifies listeners.
+    // Performs an attack and notifies listeners of its result.
     private void PerformAttack(Vector3 origin, Vector3 direction)
     {
-        AttackVariant.Attack(origin, direction);
+        AttackResults results = AttackVariant.Attack(origin, direction);
+
         attacksSinceStartedAttacking++;
         AttackPerformed?.Invoke();
+        AttackResolved?.Invoke(results);
     }
 
     // Starts reloading only while the weapon is drawn.

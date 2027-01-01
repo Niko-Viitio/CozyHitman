@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 namespace Vehicles
 {
@@ -20,6 +21,9 @@ namespace Vehicles
         public IVehicleOccupant Occupant { get; private set; }
         public VehicleSeat CurrentSeat { get; private set; }
         public bool HasOccupant => Occupant != null;
+
+        public event Action OccupantEntered;
+        public event Action OccupantExited;
 
         private VehicleController controller;
         private IVehicleInput driverInput;
@@ -47,6 +51,7 @@ namespace Vehicles
             //---REMEMBER WHO GOT IN, THEN SEAT THEM---
             Occupant = occupant;
             SitIn(seat);
+            OccupantEntered?.Invoke();
             return true;
         }
 
@@ -91,6 +96,7 @@ namespace Vehicles
             }
         }
 
+        // Releases the occupant and reports a successful exit.
         public void Exit()
         {
             //---CHECK IF THE VEHICLE HAS SOMEONE INSIDE IT---
@@ -116,7 +122,8 @@ namespace Vehicles
 
             //---TELL THE OCCUPANT WHERE TO STAND---
             occupant.OnExitVehicle(exitpoint.position, exitRotation);
-          
+            OccupantExited?.Invoke();
+
         }
 
         public void SwitchSeats()

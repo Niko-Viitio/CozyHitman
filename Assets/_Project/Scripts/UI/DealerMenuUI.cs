@@ -1,3 +1,4 @@
+using System;
 using NPC;
 using TMPro;
 using UnityEngine;
@@ -20,6 +21,8 @@ public class DealerMenuUI : MonoBehaviour
     private NonPlayableCharacter subscribedNpc;
 
     public bool IsOpen { get; private set; }
+
+    public event Action PurchaseFailed;
 
     // Hides the shop panel on startup.
     private void Awake()
@@ -147,7 +150,7 @@ public class DealerMenuUI : MonoBehaviour
 
         if (weapon == null || wallet == null || inventory == null)
         {
-            ShowFeedback("Shop is not configured.");
+            ReportPurchaseFailure("Shop is not configured.");
             return;
         }
 
@@ -171,13 +174,13 @@ public class DealerMenuUI : MonoBehaviour
 
             if (!inventory.CanReceiveWeapon())
             {
-                ShowFeedback("Not enough inventory space.");
+                ReportPurchaseFailure("Not enough inventory space.");
                 return;
             }
 
             if (wallet.Balance < price)
             {
-                ShowFeedback("Not enough money.");
+                ReportPurchaseFailure("Not enough money.");
                 return;
             }
 
@@ -186,7 +189,7 @@ public class DealerMenuUI : MonoBehaviour
 
             if (price > 0 && !wallet.TrySpendMoney(price))
             {
-                ShowFeedback("Payment failed.");
+                ReportPurchaseFailure("Payment failed.");
                 return;
             }
 
@@ -197,7 +200,7 @@ public class DealerMenuUI : MonoBehaviour
                     wallet.TryAddMoney(price);
                 }
 
-                ShowFeedback("Not enough inventory space.");
+                ReportPurchaseFailure("Not enough inventory space.");
                 return;
             }
 
@@ -216,6 +219,13 @@ public class DealerMenuUI : MonoBehaviour
         {
             feedbackText.text = message;
         }
+    }
+
+    // Displays a purchase failure and notifies feedback listeners.
+    private void ReportPurchaseFailure(string message)
+    {
+        ShowFeedback(message);
+        PurchaseFailed?.Invoke();
     }
 
     // Closes the shop immediately when its NPC dies.

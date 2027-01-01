@@ -27,3 +27,8 @@ MonoBehaviour:
   cooldownTime: 0.2
   clipSize: 12
   maxAttacksSinceStartedAttacking: 3
+  attackClips:
+  - {fileID: 8300000, guid: 87ed981d0fcf31e45a33a8fa9e4d708f, type: 3}
+  - {fileID: 8300000, guid: bb257e81eea2e104f81109d2345d6ccd, type: 3}
+  - {fileID: 8300000, guid: 6c6842ac2b37dbe4b98e4865f89ff4a0, type: 3}
+  impactClips: []

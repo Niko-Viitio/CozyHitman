@@ -49,6 +49,7 @@ namespace NPC
 
         [SerializeField] private float health = 100f;
         public event System.Action<HitData> HasDied;
+        public event System.Action<bool> VocalizationRequested;
         private bool isDead = false;
         public bool IsDead => isDead;
 
@@ -131,6 +132,7 @@ namespace NPC
             persona.Apply(this);
         }
 
+        // Starts an accepted scare reaction and requests alarmed audio.
         public void Scare(Vector3 scarePoint, float? distanceToGetAway = null, bool overwritesCurrentScare = false)
         {
             if (isDead)
@@ -141,6 +143,7 @@ namespace NPC
             if (behavior.GetEmotionalState() == BehaviorManager.EmotionalState.Scared && !overwritesCurrentScare) return;
             behavior.Scare(scarePoint, distanceToGetAway ?? defaultDistanceToGetAway);
             behavior.AddTask(new DespawnTask());
+            VocalizationRequested?.Invoke(true);
             ApplyCurrentTask();
         }
 
@@ -154,6 +157,7 @@ namespace NPC
             Scare(scareObject.transform, distanceToGetAway, overwritesCurrentScare);
         }
 
+        // Starts an accepted scare reaction and requests alarmed audio.
         public void Scare(Transform scareObjectTransform, float? distanceToGetAway = null, bool overwritesCurrentScare = false)
         {
             if (isDead)
@@ -164,6 +168,7 @@ namespace NPC
             if (behavior.GetEmotionalState() == BehaviorManager.EmotionalState.Scared && !overwritesCurrentScare) return;
             behavior.Scare(scareObjectTransform, distanceToGetAway ?? defaultDistanceToGetAway);
             behavior.AddTask(new DespawnTask());
+            VocalizationRequested?.Invoke(true);
             ApplyCurrentTask();
         }
 
@@ -237,6 +242,7 @@ namespace NPC
             interactor.ShowFeedback($"Collected ${lootMoney}");
         }
 
+        // Creates a text reaction and requests matching vocal audio.
         private void CreateBark()
         {
             Bark bark = Instantiate(barkPrefab, transform.position + barkSpawnOffset, Quaternion.identity);
@@ -253,10 +259,13 @@ namespace NPC
             if (stringsBank.Count > 0)
             {
                 string text = stringsBank[Random.Range(0, stringsBank.Count)];
-                barkPrefab.SetText(text);
+                bark.SetText(text);
             }
             bark.transform.parent = transform;
             currentBark = bark;
+            VocalizationRequested?.Invoke(
+                behavior.GetEmotionalState() ==
+                BehaviorManager.EmotionalState.Scared);
         }
         public void TakeHit(HitData hitData)
         {
@@ -274,6 +283,11 @@ namespace NPC
                 HasDied?.Invoke(hitData);
             }
         }
+
+        
+
     }
 }
+
+
 

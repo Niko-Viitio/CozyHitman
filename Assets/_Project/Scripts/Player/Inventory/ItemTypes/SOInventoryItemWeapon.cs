@@ -40,4 +40,11 @@ public class SOInventoryItemWeapon : SOInventoryItem
     // N = N-attack burst
     [SerializeField] private int maxAttacksSinceStartedAttacking = 0;
     public int MaxAttacksSinceStartedAttacking => maxAttacksSinceStartedAttacking;
+
+    [Header("Weapon audio")]
+    [SerializeField] private AudioClip[] attackClips;
+    [SerializeField] private AudioClip[] impactClips;
+
+    public AudioClip[] AttackClips => attackClips;
+    public AudioClip[] ImpactClips => impactClips;
 }
